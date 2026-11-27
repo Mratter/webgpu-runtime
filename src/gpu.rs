@@ -31,6 +31,57 @@ pub struct Gpu {
     dispatched: std::cell::Cell<u64>,
 }
 
+/// An immutable inference graph and its device-local weights. Training uses a mutable Program.
+pub struct InferenceSession {
+    program: Program,
+    weights: Option<(wgpu::Device, HashMap<String, Value>)>,
+}
+
+impl InferenceSession {
+    pub fn new(program: Program) -> Self {
+        Self {
+            program,
+            weights: None,
+        }
+    }
+
+    pub fn program(&self) -> &Program {
+        &self.program
+    }
+
+    pub async fn run(&mut self, gpu: &Gpu, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+        gpu.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let result = async {
+            if !self
+                .weights
+                .as_ref()
+                .is_some_and(|(device, _)| *device == gpu.device)
+            {
+                let mut weights = HashMap::new();
+                for (name, tensor) in &self.program.initializers {
+                    weights.insert(name.clone(), gpu.constant(tensor)?);
+                }
+                self.weights = Some((gpu.device.clone(), weights));
+            }
+            gpu.execute(
+                &self.program,
+                inputs,
+                Passes::default(),
+                None,
+                None,
+                self.weights.as_ref().map(|(_, weights)| weights),
+            )
+            .await
+        }
+        .await;
+        if let Some(err) = gpu.device.pop_error_scope().await {
+            self.weights = None;
+            return Err(Error::Invalid(format!("WebGPU validation: {err}")));
+        }
+        result
+    }
+}
+
 #[derive(Clone)]
 pub(crate) struct Value {
     pub dtype: i32,
@@ -374,7 +425,9 @@ impl Gpu {
         passes: Passes,
     ) -> Result<Vec<Tensor>> {
         self.device.push_error_scope(wgpu::ErrorFilter::Validation);
-        let result = self.execute(program, inputs, passes, None, None).await;
+        let result = self
+            .execute(program, inputs, passes, None, None, None)
+            .await;
         if let Some(err) = self.device.pop_error_scope().await {
             return Err(Error::Invalid(format!("WebGPU validation: {err}")));
         }
@@ -401,6 +454,7 @@ impl Gpu {
                 },
                 Some(&mut shapes),
                 None,
+                None,
             )
             .await;
         if let Some(err) = self.device.pop_error_scope().await {
@@ -419,7 +473,7 @@ impl Gpu {
         self.device.push_error_scope(wgpu::ErrorFilter::Validation);
         let mut peak = 0;
         let result = self
-            .execute(program, inputs, passes, None, Some(&mut peak))
+            .execute(program, inputs, passes, None, Some(&mut peak), None)
             .await;
         if let Some(err) = self.device.pop_error_scope().await {
             return Err(Error::Invalid(err.to_string()));
@@ -435,11 +489,16 @@ impl Gpu {
         passes: Passes,
         mut trace: Option<&mut crate::ir::Shapes>,
         mut peak: Option<&mut u64>,
+        weights: Option<&HashMap<String, Value>>,
     ) -> Result<Vec<Tensor>> {
         program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
-        for (name, t) in &program.initializers {
-            values.insert(name, self.constant(t)?);
+        if let Some(weights) = weights {
+            values.extend(weights.iter().map(|(name, v)| (name, v.clone())));
+        } else {
+            for (name, t) in &program.initializers {
+                values.insert(name, self.constant(t)?);
+            }
         }
         for (name, t) in program.inputs.iter().zip(&inputs) {
             values.insert(name, self.upload(t)?);

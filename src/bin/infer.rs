@@ -1,7 +1,7 @@
 use prost::Message;
 use std::{env, fs, path::Path, time::Instant};
 use tensor_runtime::{
-    gpu::Gpu,
+    gpu::{Gpu, InferenceSession},
     ir::Program,
     onnx::{Model, TensorProto},
     tensor::Tensor,
@@ -39,14 +39,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if repeats == Some(0) {
         return Err("repeat count must be positive".into());
     }
+    let mut session = InferenceSession::new(program);
     let mut samples = Vec::new();
     let mut outputs = Vec::new();
     for i in 0..repeats.map_or(1, |n| n + 1) {
         let batch = inputs.clone();
         let start = Instant::now();
         outputs = match &gpu {
-            Some(g) => pollster::block_on(g.run(&program, batch))?,
-            None => program.run(batch)?,
+            Some(g) => pollster::block_on(session.run(g, batch))?,
+            None => session.program().run(batch)?,
         };
         let seconds = start.elapsed().as_secs_f64();
         if repeats.is_none() || i > 0 {
@@ -54,7 +55,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     if let Some(shapes) = &inferred {
-        for (name, t) in program.output_names().iter().zip(&outputs) {
+        for (name, t) in session.program().output_names().iter().zip(&outputs) {
             if shapes[name] != t.shape {
                 return Err(format!("inferred shape of {name} differs from actual").into());
             }

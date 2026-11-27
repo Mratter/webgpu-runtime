@@ -1,5 +1,5 @@
 use crate::{
-    gpu::Gpu,
+    gpu::{Gpu, InferenceSession},
     ir::Program,
     onnx::{Model, TensorProto},
     tensor::Tensor,
@@ -46,7 +46,7 @@ pub fn preview(bytes: &[u8]) -> Result<String, JsValue> {
 }
 
 #[wasm_bindgen]
-pub struct BrowserModel(Program);
+pub struct BrowserModel(InferenceSession);
 
 #[wasm_bindgen]
 impl BrowserModel {
@@ -60,11 +60,12 @@ impl BrowserModel {
         if !output.is_empty() {
             p.outputs = vec![output.into()];
         }
-        Ok(Self(p))
+        Ok(Self(InferenceSession::new(p)))
     }
     #[wasm_bindgen(getter)]
     pub fn inputs(&self) -> js_sys::Array {
         self.0
+            .program()
             .input_names()
             .iter()
             .map(|s| JsValue::from_str(s))
@@ -73,13 +74,13 @@ impl BrowserModel {
 
     /// Host-visible float outputs for comparisons with other browser runtimes.
     pub async fn predict_all(
-        &self,
+        &mut self,
         runtime: &BrowserRuntime,
         inputs: js_sys::Array,
     ) -> Result<js_sys::Array, JsValue> {
-        let ys = runtime
+        let ys = self
             .0
-            .run(&self.0, decode_inputs(inputs)?)
+            .run(&runtime.0, decode_inputs(inputs)?)
             .await
             .map_err(js_error)?;
         let result = js_sys::Array::new();
@@ -101,12 +102,12 @@ impl BrowserModel {
     }
 
     pub async fn predict(
-        &self,
+        &mut self,
         runtime: &BrowserRuntime,
         inputs: js_sys::Array,
     ) -> Result<Vec<u8>, JsValue> {
         let tensors = decode_inputs(inputs)?;
-        let y = runtime.0.run(&self.0, tensors).await.map_err(js_error)?;
+        let y = self.0.run(&runtime.0, tensors).await.map_err(js_error)?;
         Ok(y[0].to_proto().encode_to_vec())
     }
 }
