@@ -14,10 +14,56 @@ fn elementwise(op: &Op) -> bool {
 pub(super) fn chain<'a>(
     gpu: &Gpu,
     first: &'a Instruction,
-    following: std::iter::Peekable<std::slice::Iter<'a, Instruction>>,
+    mut following: std::iter::Peekable<std::slice::Iter<'a, Instruction>>,
     values: &HashMap<&String, Value>,
     readers: &HashMap<&String, usize>,
 ) -> Result<Option<(Value, Vec<&'a Instruction>)>> {
+    if let Op::Conv(spec) = &first.op {
+        let Some(bn) = following.next() else {
+            return Ok(None);
+        };
+        let Op::BatchNorm {
+            epsilon,
+            train: false,
+            ..
+        } = &bn.op
+        else {
+            return Ok(None);
+        };
+        if readers.get(&first.outputs[0]) != Some(&1)
+            || first.outputs[0] != bn.inputs[0]
+            || bn.outputs.len() != 1
+            || first.inputs.len() + bn.inputs.len() - 1
+                >= gpu.device.limits().max_storage_buffers_per_shader_stage as usize
+        {
+            return Ok(None);
+        }
+        let conv = first.inputs.iter().map(|n| &values[n]).collect::<Vec<_>>();
+        let params = bn.inputs[1..]
+            .iter()
+            .map(|n| &values[n])
+            .collect::<Vec<_>>();
+        if conv.iter().chain(&params).any(|v| v.dtype != 1) {
+            return Ok(None);
+        }
+        let mut nodes = vec![first, bn];
+        if readers.get(&bn.outputs[0]) == Some(&1)
+            && let Some(next) = following.next()
+            && matches!(next.op, Op::Unary(Unary::Relu, ..))
+            && next.inputs[0] == bn.outputs[0]
+        {
+            nodes.push(next);
+        }
+        let out = crate::wgsl::spatial(
+            gpu,
+            &conv,
+            spec,
+            None,
+            false,
+            Some((&params, *epsilon, nodes.len() == 3)),
+        )?;
+        return Ok(Some((out, nodes)));
+    }
     if !elementwise(&first.op)
         || readers.get(&first.outputs[0]) != Some(&1)
         || !following

@@ -93,28 +93,39 @@ fn tiled_product(
 ) -> Result<Value> {
     let [batches, m, n, k] = dims;
     let (rows, cols) = (m.div_ceil(32).max(1), n.div_ceil(32).max(1));
+    let mut products = String::new();
+    for t in 0..8 {
+        products.push_str(&format!(
+            "{{let p={}u+lane%8u*4u;let v=vec4<f32>(rhs[p],rhs[p+1u],rhs[p+2u],rhs[p+3u]);",
+            32 * t
+        ));
+        for r in 0..4 {
+            products.push_str(&format!("s{r}+=lhs[lane/8u*32u+{}u]*v;", r * 8 + t));
+        }
+        products.push('}');
+    }
+    let mut stores = String::new();
+    for r in 0..4 {
+        stores.push_str(&format!("{{let row=row0+lane/8u*4u+{r}u;if row<{m}u {{"));
+        for c in 0..4 {
+            stores.push_str(&format!("{{let col=col0+lane%8u*4u+{c}u;if col<{n}u {{let sum=s{r}[{c}u];dst[(batch*{m}u+row)*{n}u+col]={finish};}}}}"));
+        }
+        stores.push_str("}}");
+    }
     let body = format!("
         let batch=tile/{cols}u/{rows}u;
         let row0=tile/{cols}u%{rows}u*32u;let col0=tile%{cols}u*32u;
-        var sums:array<vec4<f32>,4>;
+        var s0=vec4<f32>(0.);var s1=s0;var s2=s0;var s3=s0;
         for(var base=0u;base<{k}u;base+=8u){{
             for(var q=lane;q<256u;q+=64u){{
                 {{let row=row0+q/8u;let j=base+q%8u;var x=0.;if row<{m}u && j<{k}u {{{left}}}lhs[q]=x;}}
                 {{let col=col0+q%32u;let j=base+q/32u;var x=0.;if col<{n}u && j<{k}u {{{right}}}rhs[q]=x;}}
             }}
             workgroupBarrier();
-            for(var t=0u;t<8u;t++){{
-                let p=t*32u+lane%8u*4u;
-                let v=vec4<f32>(rhs[p],rhs[p+1u],rhs[p+2u],rhs[p+3u]);
-                for(var r=0u;r<4u;r++){{sums[r]+=lhs[(lane/8u*4u+r)*8u+t]*v;}}
-            }}
+            {products}
             workgroupBarrier();
         }}
-        for(var r=0u;r<4u;r++){{let row=row0+lane/8u*4u+r;
-            for(var c=0u;c<4u;c++){{let col=col0+lane%8u*4u+c;
-                if row<{m}u && col<{n}u {{dst[(batch*{m}u+row)*{n}u+col]=sums[r][c]{finish};}}
-            }}
-        }}");
+        {stores}");
     gpu.tiled(args, shape, &body, (batches * rows * cols) as u64)
 }
 
@@ -588,7 +599,7 @@ pub(crate) fn execute(
                     [batches, m, n, k],
                     &format!("x=a0[(({ai})*{m}u+row)*{k}u+j];"),
                     &format!("x=a1[(({bi})*{k}u+j)*{n}u+col];"),
-                    "",
+                    "sum",
                 );
             }
             // Keep four adjacent columns in registers and reuse each right-hand
@@ -1121,7 +1132,14 @@ pub(crate) fn execute(
             let output = plan.fractions.len();
             let input = volume(dims)?.max(1);
             let extra = if *max {
-                spatial(gpu, &[a], window, Some((true, *global, *ceil, *pad)), true)?
+                spatial(
+                    gpu,
+                    &[a],
+                    window,
+                    Some((true, *global, *ceil, *pad)),
+                    true,
+                    None,
+                )?
             } else {
                 upload(plan.fractions)?
             };
@@ -1133,7 +1151,7 @@ pub(crate) fn execute(
             return gpu.dispatch(&[args[1],&starts,&positions,&extra],a.shape.clone(),&format!("let pos=i%{input}u;let base=i/{input}u*{output}u;var sum=0.;for(var k=bitcast<u32>(a1[pos]);k<bitcast<u32>(a1[pos+1u]);k++){{let j=bitcast<u32>(a2[k]);{add}}}dst[i]=sum;"));
         }
         Op::ConvGradient(spec, wrt) => return convolution_gradient(gpu, args, spec, *wrt),
-        Op::Conv(spec) => return spatial(gpu, args, spec, None, false),
+        Op::Conv(spec) => return spatial(gpu, args, spec, None, false, None),
         Op::Pool {
             window,
             max,
@@ -1148,6 +1166,7 @@ pub(crate) fn execute(
                 window,
                 Some((*max, *global, *ceil, *include_pad)),
                 false,
+                None,
             );
         }
         _ => return Err(Error::Unsupported(format!("GPU {op:?}"))),
@@ -1158,12 +1177,13 @@ pub(crate) fn execute(
     gpu.dispatch(args, shape, &body)
 }
 
-fn spatial(
+pub(crate) fn spatial(
     gpu: &Gpu,
     args: &[&Value],
     spec: &crate::conv::Conv,
     pool: Option<(bool, bool, bool, bool)>,
     winner: bool,
+    norm: Option<(&[&Value], f32, bool)>,
 ) -> Result<Value> {
     let [batch, channels, input @ ..] = args[0].shape.as_slice() else {
         return Err(Error::Invalid("spatial input rank".into()));
@@ -1194,6 +1214,31 @@ fn spatial(
             return Err(Error::Invalid("Conv group, kernel or bias shape".into()));
         }
         (*f, *c, k)
+    };
+    let mut buffers = args.to_vec();
+    if let Some((parameters, _, _)) = norm {
+        if parameters.len() != 4 || parameters.iter().any(|p| p.shape != [filters]) {
+            return Err(Error::Invalid("BatchNorm parameter shape".into()));
+        }
+        buffers.extend_from_slice(parameters);
+    }
+    let finish = |x: &str, ch: &str| match norm {
+        None => x.to_owned(),
+        Some((_, eps, relu)) => {
+            let j = args.len();
+            let value = format!(
+                "(({x})-a{}[{ch}])*inverseSqrt(a{}[{ch}]+from_bits({}u))*a{j}[{ch}]+a{}[{ch}]",
+                j + 2,
+                j + 3,
+                eps.to_bits(),
+                j + 1
+            );
+            if relu {
+                format!("max({value},0.)")
+            } else {
+                value
+            }
+        }
     };
     let w = spec.window(input, kernel, ceil)?;
     let shape = [[*batch, filters].as_slice(), &w.shape].concat();
@@ -1233,14 +1278,21 @@ fn spatial(
     if pool.is_none() && spec.groups == 1 && filters >= 32 && out >= 32 && per >= 16 {
         return tiled_product(
             gpu,
-            args,
+            &buffers,
             shape,
             [*batch, filters, out, per * taps],
             &format!("x=a1[row*{}u+j];", per * taps),
             &format!(
                 "let pos=col;let tap=j%{taps}u;{coords} if inside {{x=a0[(batch*{channels}u+j/{taps}u)*{plane}u+at];}}"
             ),
-            if args.len() == 3 { "+a2[row]" } else { "" },
+            &finish(
+                if args.len() == 3 {
+                    "sum+a2[row]"
+                } else {
+                    "sum"
+                },
+                "row",
+            ),
         );
     }
     // Adjacent output channels share the same input window. Each invocation
@@ -1263,12 +1315,13 @@ fn spatial(
                 }}
             }} }}
             let base=(batch*{filters}u+f)*{out}u+pos;
-            for(var j=0u;j<4u;j++){{dst[base+j*{out}u]=sums[j];}}",
+            for(var j=0u;j<4u;j++){{dst[base+j*{out}u]={};}}",
             (filters / 4).max(1),
             (filters / 4).max(1),
-            (filters / spec.groups).max(1)
+            (filters / spec.groups).max(1),
+            finish("sums[j]", "f+j")
         );
-        return gpu.dispatch_blocks(args, shape, &body, 4);
+        return gpu.dispatch_blocks(&buffers, shape, &body, 4);
     }
     let mut body =
         format!("let pos=i%{out}u; let f=i/{out}u%{f}u; let batch=i/{out}u/{f}u; var count=0u;");
@@ -1300,9 +1353,9 @@ fn spatial(
     } else {
         let init = if args.len() == 3 { "a2[f]" } else { "0.0" };
         body+=&format!("var acc={init}; let g=f/{}u; for(var tap=0u;tap<{taps}u;tap++){{{coords}
-            if inside {{for(var c=0u;c<{per}u;c++){{acc+=a0[(batch*{channels}u+g*{per}u+c)*{plane}u+at]*a1[(f*{per}u+c)*{taps}u+tap];}}}} }} dst[i]=acc;",(filters/spec.groups).max(1));
+            if inside {{for(var c=0u;c<{per}u;c++){{acc+=a0[(batch*{channels}u+g*{per}u+c)*{plane}u+at]*a1[(f*{per}u+c)*{taps}u+tap];}}}} }} dst[i]={};",(filters/spec.groups).max(1),finish("acc","f"));
     }
-    gpu.dispatch(args, shape, &body)
+    gpu.dispatch(&buffers, shape, &body)
 }
 
 fn convolution_gradient(

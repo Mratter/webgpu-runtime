@@ -108,6 +108,15 @@ pub fn reduce(
         .collect();
     let mut strides = vec![0; rank];
     let size = volume(&shape)?;
+    if size == 0 {
+        if !matches!(op, Reduction::Min | Reduction::Max) {
+            input.data.floats()?;
+        }
+        return Ok(Tensor {
+            shape,
+            data: input.data.select(std::iter::empty()),
+        });
+    }
     let mut stride = 1;
     for d in (0..rank).rev() {
         if !mask[d] {
@@ -149,12 +158,6 @@ pub fn reduce(
         }
     }
     let data = input.data.floats()?;
-    if size == 0 {
-        return Ok(Tensor {
-            shape,
-            data: data.pack(Vec::new()),
-        });
-    }
     // Accumulate in f64 on the reference backend, including the denominator for Mean.
     let initial = match op {
         Reduction::Prod => 1.0,

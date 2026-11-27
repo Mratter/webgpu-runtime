@@ -61,6 +61,8 @@ for backend in ("runtime-native", "pytorch-cuda", "runtime", "ort-webgpu"):
             backend,
         )
 run(python, "oracle/pass_effects.py")
+run(python, "oracle/native_profile.py", "results/native-profile-final.json")
+run(python, "oracle/repeat_native.py", "gpt2/model.onnx")
 run(sys.executable, "scripts/report.py")
 if failed:
     raise SystemExit("Failed checks\n" + "\n".join(failed))
