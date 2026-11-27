@@ -6,6 +6,7 @@ mod loss;
 pub mod matrix;
 mod normalize;
 pub mod onnx;
+mod pool;
 pub mod reduce;
 pub mod shape;
 mod slice;

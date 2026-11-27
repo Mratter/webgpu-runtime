@@ -43,6 +43,8 @@ pub fn trilu(t: &Tensor, k: Option<&Tensor>, upper: bool) -> Result<Tensor> {
     }
     let data = match &t.data {
         Data::F32(v) => Data::F32(masked(v, mask)),
+        Data::F16(v) => Data::F16(masked(v, mask)),
+        Data::F64(v) => Data::F64(masked(v, mask)),
         Data::I64(v) => Data::I64(masked(v, mask)),
         Data::I32(v) => Data::I32(masked(v, mask)),
         Data::Bool(v) => Data::Bool(masked(v, mask)),
@@ -177,6 +179,8 @@ pub fn arg_extreme(t: &Tensor, index: i64, keep: bool, last: bool, max: bool) ->
             let base = i / step * width * step + i % step;
             match &t.data {
                 Data::F32(v) => best(v, base, width, step, last, max),
+                Data::F16(v) => best(v, base, width, step, last, max),
+                Data::F64(v) => best(v, base, width, step, last, max),
                 Data::I64(v) => best(v, base, width, step, last, max),
                 Data::I32(v) => best(v, base, width, step, last, max),
                 Data::Bool(v) => best(v, base, width, step, last, max),

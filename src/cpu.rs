@@ -5,12 +5,15 @@ use crate::{
 };
 
 impl Program {
-    pub fn run(&self, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+    pub(crate) fn validate_inputs(&self, inputs: &[Tensor]) -> Result<()> {
         if inputs.len() != self.inputs.len() {
             return Err(Error::Invalid("graph input count".into()));
         }
-        let mut values = self.initializers.clone();
-        values.extend(self.inputs.iter().cloned().zip(inputs));
+        let values: std::collections::HashMap<_, _> = self
+            .initializers
+            .iter()
+            .chain(self.inputs.iter().zip(inputs))
+            .collect();
         let mut symbols = std::collections::HashMap::new();
         for declaration in &self.declarations {
             let tensor = &values[&declaration.name];
@@ -54,9 +57,32 @@ impl Program {
                 }
             }
         }
+        Ok(())
+    }
+    pub fn run(&self, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+        self.validate_inputs(&inputs)?;
+        let mut values = self.initializers.clone();
+        values.extend(self.inputs.iter().cloned().zip(inputs));
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let outputs = match n.op {
+                Op::Pool {
+                    ref window,
+                    max,
+                    global,
+                    ceil,
+                    include_pad,
+                    columns,
+                } => crate::pool::pool(
+                    args[0],
+                    window,
+                    max,
+                    global,
+                    ceil,
+                    include_pad,
+                    columns,
+                    n.outputs.len() == 2,
+                )?,
                 Op::Split {
                     axis,
                     ref lengths,
@@ -181,6 +207,8 @@ fn select_where(condition: &Tensor, yes: &Tensor, no: &Tensor) -> Result<Tensor>
     }
     let data = match (&yes.data, &no.data) {
         (Data::F32(a), Data::F32(b)) => Data::F32(choose(choices, a, b)),
+        (Data::F64(a), Data::F64(b)) => Data::F64(choose(choices, a, b)),
+        (Data::F16(a), Data::F16(b)) => Data::F16(choose(choices, a, b)),
         (Data::I32(a), Data::I32(b)) => Data::I32(choose(choices, a, b)),
         (Data::I64(a), Data::I64(b)) => Data::I64(choose(choices, a, b)),
         (Data::Bool(a), Data::Bool(b)) => Data::Bool(choose(choices, a, b)),
@@ -365,6 +393,18 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             (Op::Unary(f, alpha, beta), Data::F32(v)) => {
                 Data::F32(v.iter().map(|&x| f.apply(x, *alpha, *beta)).collect())
             }
+            (Op::Unary(f, alpha, beta), Data::F64(v)) => Data::F64(
+                v.iter()
+                    .map(|&x| f.apply64(x, (*alpha).into(), (*beta).into()))
+                    .collect(),
+            ),
+            (Op::Unary(f, alpha, beta), Data::F16(v)) => Data::F16(
+                v.iter()
+                    .map(|x| half::f16::from_f32(f.apply(x.to_f32(), *alpha, *beta)))
+                    .collect(),
+            ),
+            (Op::IsNaN, Data::F64(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
+            (Op::IsNaN, Data::F16(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::IsNaN, Data::F32(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::Not, Data::Bool(v)) => Data::Bool(v.iter().map(|x| !x).collect()),
             (Op::Unary(Unary::Neg, ..), Data::I32(v)) => {
@@ -420,6 +460,20 @@ fn elementwise(op: &Op, a: &Tensor, b: &Tensor) -> Result<Tensor> {
                 })
                 .collect::<Result<_>>()?,
         ),
+        (Op::Binary(f), Data::F64(a), Data::F64(b)) => {
+            Data::F64(pairs.map(|(i, j)| f.apply64(a[i], b[j])).collect())
+        }
+        (Op::Compare(f), Data::F64(a), Data::F64(b)) => {
+            Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect())
+        }
+        (Op::Binary(f), Data::F16(a), Data::F16(b)) => Data::F16(
+            pairs
+                .map(|(i, j)| half::f16::from_f32(f.apply(a[i].to_f32(), b[j].to_f32())))
+                .collect(),
+        ),
+        (Op::Compare(f), Data::F16(a), Data::F16(b)) => {
+            Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect())
+        }
         (Op::Binary(f), Data::F32(a), Data::F32(b)) => {
             Data::F32(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect())
         }

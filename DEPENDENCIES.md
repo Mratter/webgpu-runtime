@@ -9,3 +9,5 @@ Cargo.lock pins the Rust dependencies. Run `cargo tree --locked` to see which cr
 | proc-macro2, quote, syn, unicode-ident | Parse Rust syntax and generate tokens for the derive macros. |
 
 The check script uses PowerShell, Python 3.11 or newer (standard library), and the Rust MSVC toolchain installed with rustup. The test inputs come from the official ONNX release named in scripts/onnx.json. scripts/fetch.py checks the archive hash and the extracted files on each run.
+
+The `half` crate stores and converts IEEE binary16 values. Numerical kernels live in the runtime. `wgpu` provides native and browser compute devices, the WGSL validator, and native shader translation. `bytemuck` views typed storage as bytes for buffer transfers. `pollster` drives GPU futures in native command-line tools.

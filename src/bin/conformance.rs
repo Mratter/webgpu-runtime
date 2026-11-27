@@ -45,13 +45,13 @@ fn directories(dir: &Path) -> Result<Vec<PathBuf>> {
 const ATOL: f64 = 1e-6;
 const RTOL: f64 = 1e-5;
 
-fn close(actual: f32, expected: f32) -> bool {
+fn close(actual: impl Into<f64>, expected: impl Into<f64>) -> bool {
+    let (actual, expected) = (actual.into(), expected.into());
     actual == expected
         || (actual.is_nan() && expected.is_nan())
         || (actual.is_finite()
             && expected.is_finite()
-            && (f64::from(actual) - f64::from(expected)).abs()
-                <= ATOL + RTOL * f64::from(expected).abs())
+            && (actual - expected).abs() <= ATOL + RTOL * expected.abs())
 }
 
 fn compare(actual: &Tensor, expected: &Tensor) -> Result<()> {
@@ -59,6 +59,16 @@ fn compare(actual: &Tensor, expected: &Tensor) -> Result<()> {
         return Err(format!("shape {:?}, expected {:?}", actual.shape, expected.shape).into());
     }
     match (&actual.data, &expected.data) {
+        (Data::F64(a), Data::F64(b)) if a.len() == b.len() => {
+            if let Some(i) = (0..a.len()).find(|&i| !close(a[i], b[i])) {
+                return Err(format!("element {i}: {}, expected {}", a[i], b[i]).into());
+            }
+        }
+        (Data::F16(a), Data::F16(b)) if a.len() == b.len() => {
+            if let Some(i) = (0..a.len()).find(|&i| !close(a[i].to_f32(), b[i].to_f32())) {
+                return Err(format!("element {i}: {}, expected {}", a[i], b[i]).into());
+            }
+        }
         (Data::F32(a), Data::F32(b)) if a.len() == b.len() => {
             if let Some(i) = (0..a.len()).find(|&i| !close(a[i], b[i])) {
                 return Err(format!("element {i}: {}, expected {}", a[i], b[i]).into());

@@ -41,81 +41,87 @@ pub enum Unary {
     ThresholdedRelu,
     Selu,
 }
-impl Unary {
-    pub fn apply(self, x: f32, alpha: f32, beta: f32) -> f32 {
-        match self {
-            Self::Abs => x.abs(),
-            Self::Acos => x.acos(),
-            Self::Acosh => x.acosh(),
-            Self::Asin => x.asin(),
-            Self::Asinh => x.asinh(),
-            Self::Atan => x.atan(),
-            Self::Atanh => x.atanh(),
-            Self::Ceil => x.ceil(),
-            Self::Cos => x.cos(),
-            Self::Cosh => x.cosh(),
-            Self::Exp => x.exp(),
-            Self::Floor => x.floor(),
-            Self::Log => x.ln(),
-            Self::Neg => -x,
-            Self::Reciprocal => 1.0 / x,
-            Self::Relu => {
-                if x < 0.0 {
-                    0.0
-                } else {
-                    x
+macro_rules! unary_float {
+    ($name:ident, $ty:ty) => {
+        pub fn $name(self, x: $ty, alpha: $ty, beta: $ty) -> $ty {
+            match self {
+                Self::Abs => x.abs(),
+                Self::Acos => x.acos(),
+                Self::Acosh => x.acosh(),
+                Self::Asin => x.asin(),
+                Self::Asinh => x.asinh(),
+                Self::Atan => x.atan(),
+                Self::Atanh => x.atanh(),
+                Self::Ceil => x.ceil(),
+                Self::Cos => x.cos(),
+                Self::Cosh => x.cosh(),
+                Self::Exp => x.exp(),
+                Self::Floor => x.floor(),
+                Self::Log => x.ln(),
+                Self::Neg => -x,
+                Self::Reciprocal => 1.0 / x,
+                Self::Relu => {
+                    if x < 0.0 {
+                        0.0
+                    } else {
+                        x
+                    }
                 }
-            }
-            Self::Round => x.round_ties_even(),
-            Self::Sign => {
-                if x == 0.0 {
-                    x
-                } else if x.is_nan() {
-                    f32::NAN
-                } else {
-                    x.signum()
+                Self::Round => x.round_ties_even(),
+                Self::Sign => {
+                    if x == 0.0 {
+                        x
+                    } else if x.is_nan() {
+                        <$ty>::NAN
+                    } else {
+                        x.signum()
+                    }
                 }
-            }
-            Self::Sin => x.sin(),
-            Self::Sinh => x.sinh(),
-            Self::Sqrt => x.sqrt(),
-            Self::Tan => x.tan(),
-            Self::Tanh => x.tanh(),
-            Self::Sigmoid => {
-                if x >= 0.0 {
-                    1.0 / (1.0 + (-x).exp())
-                } else {
-                    x.exp() / (1.0 + x.exp())
+                Self::Sin => x.sin(),
+                Self::Sinh => x.sinh(),
+                Self::Sqrt => x.sqrt(),
+                Self::Tan => x.tan(),
+                Self::Tanh => x.tanh(),
+                Self::Sigmoid => {
+                    if x >= 0.0 {
+                        1.0 / (1.0 + (-x).exp())
+                    } else {
+                        x.exp() / (1.0 + x.exp())
+                    }
                 }
-            }
-            Self::Softplus => x.max(0.0) + (-x.abs()).exp().ln_1p(),
-            Self::Softsign => x / (1.0 + x.abs()),
-            Self::Elu => {
-                if x < 0.0 {
-                    alpha * x.exp_m1()
-                } else {
-                    x
+                Self::Softplus => x.max(0.0) + (-x.abs()).exp().ln_1p(),
+                Self::Softsign => x / (1.0 + x.abs()),
+                Self::Elu => {
+                    if x < 0.0 {
+                        alpha * x.exp_m1()
+                    } else {
+                        x
+                    }
                 }
-            }
-            Self::LeakyRelu => {
-                if x < 0.0 {
-                    alpha * x
-                } else {
-                    x
+                Self::LeakyRelu => {
+                    if x < 0.0 {
+                        alpha * x
+                    } else {
+                        x
+                    }
                 }
-            }
-            Self::HardSigmoid => (alpha * x + beta).clamp(0.0, 1.0),
-            Self::HardSwish => x * (x / 6.0 + 0.5).clamp(0.0, 1.0),
-            Self::ThresholdedRelu => {
-                if x > alpha {
-                    x
-                } else {
-                    0.0
+                Self::HardSigmoid => (alpha * x + beta).clamp(0.0, 1.0),
+                Self::HardSwish => x * (x / 6.0 + 0.5).clamp(0.0, 1.0),
+                Self::ThresholdedRelu => {
+                    if x > alpha {
+                        x
+                    } else {
+                        0.0
+                    }
                 }
+                Self::Selu => beta * if x > 0.0 { x } else { alpha * x.exp_m1() },
             }
-            Self::Selu => beta * if x > 0.0 { x } else { alpha * x.exp_m1() },
         }
-    }
+    };
+}
+impl Unary {
+    unary_float!(apply, f32);
+    unary_float!(apply64, f64);
 }
 #[derive(Debug, Clone, Copy)]
 pub enum Binary {
@@ -128,6 +134,30 @@ pub enum Binary {
     Div,
     Pow,
     PRelu,
+}
+macro_rules! binary_float {
+    ($name:ident, $ty:ty) => {
+        pub fn $name(self, a: $ty, b: $ty) -> $ty {
+            match self {
+                Self::Max | Self::Min if a.is_nan() || b.is_nan() => <$ty>::NAN,
+                Self::Max => a.max(b),
+                Self::Min => a.min(b),
+                Self::Mod { .. } => a % b,
+                Self::Add => a + b,
+                Self::Sub => a - b,
+                Self::Mul => a * b,
+                Self::Div => a / b,
+                Self::Pow => a.powf(b),
+                Self::PRelu => {
+                    if a < 0.0 {
+                        a * b
+                    } else {
+                        a
+                    }
+                }
+            }
+        }
+    };
 }
 impl Binary {
     pub fn integer(self, a: i64, b: i64) -> Result<i64> {
@@ -153,26 +183,8 @@ impl Binary {
         })
     }
 
-    pub fn apply(self, a: f32, b: f32) -> f32 {
-        match self {
-            Self::Max | Self::Min if a.is_nan() || b.is_nan() => f32::NAN,
-            Self::Max => a.max(b),
-            Self::Min => a.min(b),
-            Self::Mod { .. } => a % b,
-            Self::Add => a + b,
-            Self::Sub => a - b,
-            Self::Mul => a * b,
-            Self::Div => a / b,
-            Self::Pow => a.powf(b),
-            Self::PRelu => {
-                if a < 0.0 {
-                    a * b
-                } else {
-                    a
-                }
-            }
-        }
-    }
+    binary_float!(apply, f32);
+    binary_float!(apply64, f64);
 }
 #[derive(Debug, Clone, Copy)]
 pub enum Compare {
@@ -253,6 +265,14 @@ pub enum Op {
     Gather {
         axis: i64,
         elements: bool,
+    },
+    Pool {
+        window: crate::conv::Conv,
+        max: bool,
+        global: bool,
+        ceil: bool,
+        include_pad: bool,
+        columns: bool,
     },
     Conv(crate::conv::Conv),
     MatMul,
@@ -371,6 +391,24 @@ impl Instruction {
             "Cast" => &["to", "saturate"],
             "CastLike" => &["saturate"],
             "Concat" | "Gather" | "GatherElements" => &["axis"],
+            "MaxPool" => &[
+                "kernel_shape",
+                "strides",
+                "dilations",
+                "pads",
+                "auto_pad",
+                "ceil_mode",
+                "storage_order",
+            ],
+            "AveragePool" => &[
+                "kernel_shape",
+                "strides",
+                "dilations",
+                "pads",
+                "auto_pad",
+                "ceil_mode",
+                "count_include_pad",
+            ],
             "Conv" => &[
                 "kernel_shape",
                 "pads",
@@ -569,6 +607,14 @@ impl Instruction {
                 axis: attr(n, "axis", 2)?.map_or(0, |a| a.i),
                 elements: n.op == "GatherElements",
             },
+            "GlobalMaxPool" | "GlobalAveragePool" | "MaxPool" | "AveragePool" => Op::Pool {
+                window: crate::conv::Conv::load(n)?,
+                max: n.op.contains("Max"),
+                global: n.op.starts_with("Global"),
+                ceil: attr(n, "ceil_mode", 2)?.is_some_and(|a| a.i == 1),
+                include_pad: attr(n, "count_include_pad", 2)?.is_some_and(|a| a.i == 1),
+                columns: attr(n, "storage_order", 2)?.is_some_and(|a| a.i == 1),
+            },
             "Conv" => Op::Conv(crate::conv::Conv::load(n)?),
             "MatMul" => Op::MatMul,
             "Gemm" if version >= 7 => Op::Gemm {
@@ -764,6 +810,7 @@ impl Instruction {
             _ => 1..=1,
         };
         let output_arity = match op {
+            Op::Pool { max: true, .. } => 1..=2,
             Op::Split { .. } => 1..=usize::MAX,
             Op::Loss {
                 from_logits: true, ..

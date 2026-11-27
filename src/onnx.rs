@@ -120,6 +120,8 @@ pub struct TensorProto {
     pub ints: Vec<i32>,
     #[prost(int64, repeated, tag = "7")]
     pub longs: Vec<i64>,
+    #[prost(double, repeated, tag = "10")]
+    pub doubles: Vec<f64>,
     #[prost(string, tag = "8")]
     pub name: String,
     #[prost(bytes = "vec", optional, tag = "9")]

@@ -3,6 +3,8 @@ use crate::{Error, Result, onnx::TensorProto};
 #[derive(Clone, Debug, PartialEq)]
 pub enum Data {
     F32(Vec<f32>),
+    F64(Vec<f64>),
+    F16(Vec<half::f16>),
     I64(Vec<i64>),
     I32(Vec<i32>),
     Bool(Vec<bool>),
@@ -12,6 +14,8 @@ impl Data {
     pub fn dtype(&self) -> i32 {
         match self {
             Self::F32(_) => 1,
+            Self::F64(_) => 11,
+            Self::F16(_) => 10,
             Self::I32(_) => 6,
             Self::I64(_) => 7,
             Self::Bool(_) => 9,
@@ -22,20 +26,27 @@ impl Data {
         if i64::from(self.dtype()) == to {
             return Ok(self.clone());
         }
-        Ok(match (self, to) {
-            (Self::F32(v), 6) => Self::I32(v.iter().map(|&x| x as i32).collect()),
-            (Self::F32(v), 7) => Self::I64(v.iter().map(|&x| x as i64).collect()),
-            (Self::F32(v), 9) => Self::Bool(v.iter().map(|&x| x != 0.0).collect()),
-            (Self::I32(v), 1) => Self::F32(v.iter().map(|&x| x as f32).collect()),
-            (Self::I32(v), 7) => Self::I64(v.iter().map(|&x| x as i64).collect()),
-            (Self::I32(v), 9) => Self::Bool(v.iter().map(|&x| x != 0).collect()),
-            (Self::I64(v), 1) => Self::F32(v.iter().map(|&x| x as f32).collect()),
-            (Self::I64(v), 6) => Self::I32(v.iter().map(|&x| x as i32).collect()),
-            (Self::I64(v), 9) => Self::Bool(v.iter().map(|&x| x != 0).collect()),
-            (Self::Bool(v), 1) => Self::F32(v.iter().map(|&x| u8::from(x) as f32).collect()),
-            (Self::Bool(v), 6) => Self::I32(v.iter().map(|&x| i32::from(x)).collect()),
-            (Self::Bool(v), 7) => Self::I64(v.iter().map(|&x| i64::from(x)).collect()),
-            _ => return Err(Error::Unsupported(format!("Cast to tensor data type {to}"))),
+        macro_rules! convert {
+            ($values:expr) => {{
+                let values = $values;
+                match to {
+                    1 => Self::F32(values.map(|x| x as f32).collect()),
+                    6 => Self::I32(values.map(|x| x as i32).collect()),
+                    7 => Self::I64(values.map(|x| x as i64).collect()),
+                    9 => Self::Bool(values.map(|x| x as f64 != 0.0).collect()),
+                    10 => Self::F16(values.map(|x| half::f16::from_f64(x as f64)).collect()),
+                    11 => Self::F64(values.map(|x| x as f64).collect()),
+                    _ => return Err(Error::Unsupported(format!("Cast to tensor data type {to}"))),
+                }
+            }};
+        }
+        Ok(match self {
+            Self::F32(v) => convert!(v.iter().copied()),
+            Self::F64(v) => convert!(v.iter().copied()),
+            Self::F16(v) => convert!(v.iter().map(|x| x.to_f32())),
+            Self::I32(v) => convert!(v.iter().copied()),
+            Self::I64(v) => convert!(v.iter().copied()),
+            Self::Bool(v) => convert!(v.iter().map(|&x| u8::from(x))),
         })
     }
 
@@ -46,6 +57,8 @@ impl Data {
     ) -> Result<()> {
         match (self, other) {
             (Self::F32(a), Self::F32(b)) => a.extend_from_slice(&b[range]),
+            (Self::F16(a), Self::F16(b)) => a.extend_from_slice(&b[range]),
+            (Self::F64(a), Self::F64(b)) => a.extend_from_slice(&b[range]),
             (Self::I32(a), Self::I32(b)) => a.extend_from_slice(&b[range]),
             (Self::I64(a), Self::I64(b)) => a.extend_from_slice(&b[range]),
             (Self::Bool(a), Self::Bool(b)) => a.extend_from_slice(&b[range]),
@@ -56,6 +69,8 @@ impl Data {
     pub(crate) fn select(&self, indices: impl Iterator<Item = usize>) -> Self {
         match self {
             Self::F32(v) => Self::F32(indices.map(|i| v[i]).collect()),
+            Self::F16(v) => Self::F16(indices.map(|i| v[i]).collect()),
+            Self::F64(v) => Self::F64(indices.map(|i| v[i]).collect()),
             Self::I32(v) => Self::I32(indices.map(|i| v[i]).collect()),
             Self::I64(v) => Self::I64(indices.map(|i| v[i]).collect()),
             Self::Bool(v) => Self::Bool(indices.map(|i| v[i]).collect()),
@@ -107,6 +122,19 @@ impl Tensor {
         let data = match (p.dtype, &p.raw) {
             (1, Some(raw)) => Data::F32(raw_values(raw, size, f32::from_le_bytes)?),
             (1, None) => Data::F32(p.floats.clone()),
+            (10, Some(raw)) => Data::F16(raw_values(raw, size, half::f16::from_le_bytes)?),
+            (10, None) => Data::F16(
+                p.ints
+                    .iter()
+                    .map(|&x| {
+                        u16::try_from(x)
+                            .map(half::f16::from_bits)
+                            .map_err(|_| Error::Invalid("float16 bits".into()))
+                    })
+                    .collect::<Result<_>>()?,
+            ),
+            (11, Some(raw)) => Data::F64(raw_values(raw, size, f64::from_le_bytes)?),
+            (11, None) => Data::F64(p.doubles.clone()),
             (6, Some(raw)) => Data::I32(raw_values(raw, size, i32::from_le_bytes)?),
             (6, None) => Data::I32(p.ints.clone()),
             (7, Some(raw)) => Data::I64(raw_values(raw, size, i64::from_le_bytes)?),
@@ -138,6 +166,8 @@ impl Tensor {
         let size = volume(&self.shape)?;
         let len = match &self.data {
             Data::F32(v) => v.len(),
+            Data::F16(v) => v.len(),
+            Data::F64(v) => v.len(),
             Data::I64(v) => v.len(),
             Data::I32(v) => v.len(),
             Data::Bool(v) => v.len(),
@@ -218,4 +248,25 @@ fn raw_tensor_lengths_are_exact() {
     assert_eq!(Tensor::decode(&p).unwrap().data, Data::F32(vec![0.25]));
     p.dims[0] = 2;
     assert!(Tensor::decode(&p).is_err());
+}
+
+#[test]
+fn half_cast_rounds_ties_and_preserves_special_values() {
+    let x = Data::F64(vec![
+        1.0 + 2f64.powi(-11),
+        1.0 + 3.0 * 2f64.powi(-11),
+        2f64.powi(-24),
+        -0.0,
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+        f64::NAN,
+    ]);
+    let Data::F16(v) = x.cast(10).unwrap() else {
+        panic!()
+    };
+    assert_eq!(
+        v[..6].iter().map(|x| x.to_bits()).collect::<Vec<_>>(),
+        [0x3c00, 0x3c02, 1, 0x8000, 0x7c00, 0xfc00]
+    );
+    assert!(v[6].is_nan());
 }

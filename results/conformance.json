@@ -2610,8 +2610,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_1d_default",
       "operators": [
@@ -2620,8 +2619,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_ceil",
       "operators": [
@@ -2630,8 +2628,8 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "reason": "test_data_set_0 output 0: element 0: 0.15105554, expected 0.1511",
+        "status": "failed"
       },
       "name": "test_averagepool_2d_ceil_last_window_starts_on_pad",
       "operators": [
@@ -2640,8 +2638,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_default",
       "operators": [
@@ -2650,8 +2647,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_dilations",
       "operators": [
@@ -2660,8 +2656,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_pads",
       "operators": [
@@ -2670,8 +2665,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute count_include_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_pads_count_include_pad",
       "operators": [
@@ -2680,8 +2674,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_precomputed_pads",
       "operators": [
@@ -2690,8 +2683,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute count_include_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_precomputed_pads_count_include_pad",
       "operators": [
@@ -2700,8 +2692,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_precomputed_same_upper",
       "operators": [
@@ -2710,8 +2701,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_precomputed_strides",
       "operators": [
@@ -2720,8 +2710,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_same_lower",
       "operators": [
@@ -2730,8 +2719,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_same_upper",
       "operators": [
@@ -2740,8 +2728,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_2d_strides",
       "operators": [
@@ -2750,8 +2737,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_default",
       "operators": [
@@ -2760,8 +2746,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_dilations_large_count_include_pad_is_0_ceil_mode_is_False",
       "operators": [
@@ -2770,8 +2755,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_dilations_large_count_include_pad_is_0_ceil_mode_is_True",
       "operators": [
@@ -2780,8 +2764,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_dilations_large_count_include_pad_is_1_ceil_mode_is_False",
       "operators": [
@@ -2790,8 +2773,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_dilations_large_count_include_pad_is_1_ceil_mode_is_True",
       "operators": [
@@ -2800,8 +2782,7 @@
     },
     {
       "cpu": {
-        "reason": "AveragePool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_averagepool_3d_dilations_small",
       "operators": [
@@ -3242,8 +3223,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_DOUBLE_to_FLOAT",
       "operators": [
@@ -3252,8 +3232,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_DOUBLE_to_FLOAT16",
       "operators": [
@@ -3262,8 +3241,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_FLOAT16_to_DOUBLE",
       "operators": [
@@ -3272,8 +3250,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_FLOAT16_to_FLOAT",
       "operators": [
@@ -3282,7 +3259,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 23",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_FLOAT4E2M1",
@@ -3292,7 +3269,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 17",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_FLOAT8E4M3FN",
@@ -3302,7 +3279,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 18",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_FLOAT8E4M3FNUZ",
@@ -3312,7 +3289,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 19",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_FLOAT8E5M2",
@@ -3322,7 +3299,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 20",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_FLOAT8E5M2FNUZ",
@@ -3332,7 +3309,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 22",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_INT4",
@@ -3342,7 +3319,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 21",
         "status": "unsupported"
       },
       "name": "test_cast_FLOAT16_to_UINT4",
@@ -3462,8 +3439,7 @@
     },
     {
       "cpu": {
-        "reason": "Cast to tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_FLOAT_to_DOUBLE",
       "operators": [
@@ -3472,8 +3448,7 @@
     },
     {
       "cpu": {
-        "reason": "Cast to tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_cast_FLOAT_to_FLOAT16",
       "operators": [
@@ -3632,7 +3607,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 17",
         "status": "unsupported"
       },
       "name": "test_cast_no_saturate_FLOAT16_to_FLOAT8E4M3FN",
@@ -3642,7 +3617,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 18",
         "status": "unsupported"
       },
       "name": "test_cast_no_saturate_FLOAT16_to_FLOAT8E4M3FNUZ",
@@ -3652,7 +3627,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 19",
         "status": "unsupported"
       },
       "name": "test_cast_no_saturate_FLOAT16_to_FLOAT8E5M2",
@@ -3662,7 +3637,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
+        "reason": "Cast to tensor data type 20",
         "status": "unsupported"
       },
       "name": "test_cast_no_saturate_FLOAT16_to_FLOAT8E5M2FNUZ",
@@ -3732,8 +3707,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_DOUBLE_to_FLOAT",
       "operators": [
@@ -3742,8 +3716,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_DOUBLE_to_FLOAT16",
       "operators": [
@@ -3752,8 +3725,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_DOUBLE_to_FLOAT16_expanded",
       "operators": [
@@ -3762,8 +3734,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_DOUBLE_to_FLOAT_expanded",
       "operators": [
@@ -3772,8 +3743,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT16_to_DOUBLE",
       "operators": [
@@ -3782,8 +3752,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT16_to_DOUBLE_expanded",
       "operators": [
@@ -3792,8 +3761,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT16_to_FLOAT",
       "operators": [
@@ -3802,8 +3770,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT16_to_FLOAT_expanded",
       "operators": [
@@ -3912,8 +3879,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT_to_DOUBLE",
       "operators": [
@@ -3922,8 +3888,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT_to_DOUBLE_expanded",
       "operators": [
@@ -3932,8 +3897,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT_to_FLOAT16",
       "operators": [
@@ -3942,8 +3906,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_castlike_FLOAT_to_FLOAT16_expanded",
       "operators": [
@@ -6120,8 +6083,7 @@
     },
     {
       "cpu": {
-        "reason": "GlobalAveragePool",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_globalaveragepool",
       "operators": [
@@ -6130,8 +6092,7 @@
     },
     {
       "cpu": {
-        "reason": "GlobalAveragePool",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_globalaveragepool_precomputed",
       "operators": [
@@ -6140,8 +6101,7 @@
     },
     {
       "cpu": {
-        "reason": "GlobalMaxPool",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_globalmaxpool",
       "operators": [
@@ -6150,8 +6110,7 @@
     },
     {
       "cpu": {
-        "reason": "GlobalMaxPool",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_globalmaxpool_precomputed",
       "operators": [
@@ -6976,8 +6935,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_isnan_float16",
       "operators": [
@@ -8706,8 +8664,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_float16",
       "operators": [
@@ -8725,8 +8682,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_float64",
       "operators": [
@@ -8831,8 +8787,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_1d_default",
       "operators": [
@@ -8841,8 +8796,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_ceil",
       "operators": [
@@ -8851,8 +8805,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_ceil_output_size_reduce_by_one",
       "operators": [
@@ -8861,8 +8814,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_default",
       "operators": [
@@ -8871,8 +8823,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute dilations",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_dilations",
       "operators": [
@@ -8881,8 +8832,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_pads",
       "operators": [
@@ -8891,8 +8841,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_precomputed_pads",
       "operators": [
@@ -8901,8 +8850,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_precomputed_same_upper",
       "operators": [
@@ -8911,8 +8859,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_precomputed_strides",
       "operators": [
@@ -8921,8 +8868,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_same_lower",
       "operators": [
@@ -8931,8 +8877,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_same_upper",
       "operators": [
@@ -8941,8 +8886,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_2d_strides",
       "operators": [
@@ -8951,7 +8895,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "name": "test_maxpool_2d_uint8",
@@ -8961,8 +8905,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_3d_default",
       "operators": [
@@ -8971,8 +8914,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute dilations",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_3d_dilations",
       "operators": [
@@ -8981,8 +8923,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute dilations",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_3d_dilations_use_ref_impl",
       "operators": [
@@ -8991,8 +8932,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute ceil_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_3d_dilations_use_ref_impl_large",
       "operators": [
@@ -9001,8 +8941,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_with_argmax_2d_precomputed_pads",
       "operators": [
@@ -9011,8 +8950,7 @@
     },
     {
       "cpu": {
-        "reason": "MaxPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_maxpool_with_argmax_2d_precomputed_strides",
       "operators": [
@@ -9087,8 +9025,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_float16",
       "operators": [
@@ -9106,8 +9043,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_float64",
       "operators": [
@@ -9251,8 +9187,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_mixed_sign_float16",
       "operators": [
@@ -9270,8 +9205,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_mixed_sign_float64",
       "operators": [
@@ -11186,7 +11120,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_example",
@@ -11196,7 +11130,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_example_expanded",
@@ -11210,7 +11144,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_random",
@@ -11220,7 +11154,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_random_expanded",
@@ -11234,7 +11168,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_example",
@@ -11244,7 +11178,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_example_expanded",
@@ -11258,7 +11192,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_random",
@@ -11268,7 +11202,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_random_expanded",
@@ -11291,7 +11225,7 @@
     },
     {
       "cpu": {
-        "reason": "Cast to tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_empty_set_expanded",
@@ -11305,7 +11239,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_example",
@@ -11315,7 +11249,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_example_expanded",
@@ -11329,7 +11263,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_random",
@@ -11339,7 +11273,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_random_expanded",
@@ -11353,7 +11287,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_example",
@@ -11363,7 +11297,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_example_expanded",
@@ -11377,7 +11311,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float LogSumExp reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_random",
@@ -11387,7 +11321,7 @@
     },
     {
       "cpu": {
-        "reason": "tensor data type 11",
+        "reason": "non-float Sum reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_random_expanded",
@@ -16531,10 +16465,10 @@
     }
   ],
   "cpu": {
-    "failed": 0,
-    "passed": 788,
+    "failed": 1,
+    "passed": 854,
     "total": 1450,
-    "unsupported": 662
+    "unsupported": 595
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -16545,7 +16479,6 @@
     "Add": 11,
     "AffineGrid": 4,
     "Attention": 47,
-    "AveragePool": 20,
     "Bernoulli": 3,
     "BitShift": 8,
     "BitwiseAnd": 4,
@@ -16553,8 +16486,8 @@
     "BitwiseOr": 4,
     "BitwiseXor": 4,
     "BlackmanWindow": 2,
-    "Cast": 83,
-    "CastLike": 33,
+    "Cast": 71,
+    "CastLike": 27,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
@@ -16584,8 +16517,6 @@
     "Gather": 3,
     "GatherND": 3,
     "Gelu": 4,
-    "GlobalAveragePool": 2,
-    "GlobalMaxPool": 2,
     "Greater": 3,
     "GridSample": 18,
     "GroupNormalization": 2,
@@ -16597,7 +16528,6 @@
     "ImageDecoder": 9,
     "InstanceNormalization": 2,
     "IsInf": 4,
-    "IsNaN": 1,
     "LRN": 2,
     "LSTM": 4,
     "Less": 2,
@@ -16606,14 +16536,14 @@
     "LpPool": 8,
     "MatMul": 4,
     "MatMulInteger": 1,
-    "Max": 17,
-    "MaxPool": 19,
+    "Max": 15,
+    "MaxPool": 1,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Min": 11,
+    "Min": 9,
     "Mish": 1,
-    "Mod": 8,
+    "Mod": 6,
     "Mul": 7,
     "NonMaxSuppression": 9,
     "NonZero": 1,
