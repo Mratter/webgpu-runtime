@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 source = Path("E:/TinyLM")
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(source))
-from tinylm.model import Transformer
+from tinylm.model import Transformer  # noqa: E402 (loaded from the owner's checkout)
 
 root = ROOT / "data/tinylm"
 run = json.loads((root / "train.json").read_text())
@@ -24,10 +24,9 @@ torch.set_num_threads(4)
 torch.backends.cuda.matmul.allow_tf32 = False
 torch.backends.cudnn.allow_tf32 = False
 model = Transformer(config)
-assert (
-    hashlib.file_digest((root / "model.onnx").open("rb"), "sha256").hexdigest()
-    == run["model_sha256"]
-)
+with (root / "model.onnx").open("rb") as file:
+    if hashlib.file_digest(file, "sha256").hexdigest() != run["model_sha256"]:
+        raise ValueError("TinyLM export differs from the CPU training reference")
 weights = {
     t.name: torch.from_numpy(onnx.numpy_helper.to_array(t).copy())
     for t in onnx.load(root / "model.onnx").graph.initializer
@@ -55,7 +54,8 @@ with torch.no_grad():
         for n in ("out", "down"):
             getattr(b, n).weight.copy_(weight(n).T)
         b.drop = SharedDropout()
-assert not weights
+if weights:
+    raise ValueError(f"Unmapped trainable weights: {list(weights)}")
 model.cuda().train()
 opt = torch.optim.AdamW(
     model.parameters(), lr=run["lr"], foreach=False, weight_decay=0.01

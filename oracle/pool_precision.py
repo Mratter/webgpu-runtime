@@ -2,6 +2,8 @@
 
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 
 import numpy as np
 import onnx
@@ -39,11 +41,36 @@ window = padded[
     )
 ]
 tol = suite["float_comparison"]
+outputs = {}
+for backend in ("cpu", "webgpu"):
+    with tempfile.TemporaryDirectory(dir=ROOT / "data") as target:
+        subprocess.run(
+            [
+                ROOT / "target/release/infer.exe",
+                backend,
+                folder / "model.onnx",
+                dataset,
+                target,
+            ],
+            check=True,
+            capture_output=True,
+        )
+        outputs[backend] = onnx.numpy_helper.to_array(
+            onnx.load_tensor(Path(target) / "output_0.pb")
+        )
 means = np.empty(stored.shape, np.float64)
 for index in np.ndindex(stored.shape):
     padded = np.pad(x[index[:2]].astype(np.float64), padding, constant_values=fill)
-    slices = tuple(slice(i*s, i*s+k*d, d) for i,s,k,d in zip(
-        index[2:],attrs["strides"],kernel,attrs.get("dilations",[1]*len(kernel)),strict=True))
+    slices = tuple(
+        slice(i * s, i * s + k * d, d)
+        for i, s, k, d in zip(
+            index[2:],
+            attrs["strides"],
+            kernel,
+            attrs.get("dilations", [1] * len(kernel)),
+            strict=True,
+        )
+    )
     means[index] = np.nanmean(padded[slices])
 record = dict(
     suite=suite["suite"],
@@ -53,6 +80,7 @@ record = dict(
     first_window=window.tolist(),
     first_mean_float64=float(np.nanmean(window)),
     means_float64=means.tolist(),
+    runtime={k: v.tolist() for k, v in outputs.items()},
     expected=stored.tolist(),
     oracle_output=actual.tolist(),
     atol=tol["atol"],
@@ -62,17 +90,31 @@ record = dict(
     ),
 )
 (ROOT / "results/pool-precision.json").write_text(json.dumps(record, indent=2) + "\n")
-rows = ["# AveragePool expected values", "", f"`{case}` from ONNX {suite['suite']['tag']}. Each channel has one output window.",
-        "", "| Channel | Stored float32 | ONNX Runtime CPU | Mean in float64 |",
-        "|---:|---:|---:|---:|"]
-for i,(expected,value,mean) in enumerate(zip(stored.flat,actual.flat,means.flat,strict=True)):
-    rows.append(f"| {i} | {float(expected)!r} | {float(value)!r} | {float(mean)!r} |")
-rows += ["", f"The absolute tolerance is {tol['atol']:g} and the relative tolerance is {tol['rtol']:g}. "
-         "ONNX Runtime agrees with the padded-window means within this tolerance. The stored expectations look rounded to four decimal places. "
-         "The second channel also differs from ordinary four-place rounding of the supplied input. "
-         "An upstream report can reproduce the discrepancy from the pinned input and expected output. Both backend runs retain the failure.",
-         "", "[Input window and attributes](pool-precision.json) · [Reproduce](../oracle/pool_precision.py)"]
-(ROOT / "results/averagepool.md").write_text("\n".join(rows)+"\n",encoding="utf-8")
+rows = [
+    "# AveragePool expected values",
+    "",
+    f"`{case}` from ONNX {suite['suite']['tag']}. Each channel has one output window.",
+    "",
+    "| Channel | Stored float32 | Runtime CPU | Runtime WebGPU | ONNX Runtime CPU | Mean in float64 |",
+    "|---:|---:|---:|---:|---:|---:|",
+]
+for i, (expected, value, mean) in enumerate(
+    zip(stored.flat, actual.flat, means.flat, strict=True)
+):
+    rows.append(
+        f"| {i} | {float(expected)!r} | {float(outputs['cpu'].flat[i])!r} | "
+        f"{float(outputs['webgpu'].flat[i])!r} | {float(value)!r} | {float(mean)!r} |"
+    )
+rows += [
+    "",
+    f"The absolute tolerance is {tol['atol']:g} and the relative tolerance is {tol['rtol']:g}. "
+    "ONNX Runtime agrees with the padded-window means within this tolerance. The stored expectations look rounded to four decimal places. "
+    "The second channel also differs from ordinary four-place rounding of the supplied input. "
+    "An upstream report can reproduce the discrepancy from the pinned input and expected output. Both backend runs retain the failure.",
+    "",
+    "[Input window and attributes](pool-precision.json) · [Reproduce](../oracle/pool_precision.py)",
+]
+(ROOT / "results/averagepool.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
 print(
     case,
     record["first_mean_float64"],
