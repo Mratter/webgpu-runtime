@@ -1,6 +1,6 @@
 use crate::{
     Error, Result,
-    ir::{Logical, Op, Program},
+    ir::{Binary, Logical, Op, Program, Unary},
     tensor::{Data, Tensor, broadcast, broadcast_strides, offset, volume},
 };
 
@@ -187,6 +187,21 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Variadic { binary, mean } => {
+            let mut result = a.clone();
+            for next in &args[1..] {
+                result = elementwise(&Op::Binary(*binary), &result, next)?;
+            }
+            if *mean {
+                let Data::F32(v) = &mut result.data else {
+                    return Err(Error::Unsupported("non-float Mean".into()));
+                };
+                for value in v {
+                    *value /= args.len() as f32;
+                }
+            }
+            return Ok(result);
+        }
         Op::Where => return select_where(a, args[1], args[2]),
         Op::Slice {
             has_axes,
@@ -296,6 +311,24 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             }
             (Op::IsNaN, Data::F32(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::Not, Data::Bool(v)) => Data::Bool(v.iter().map(|x| !x).collect()),
+            (Op::Unary(Unary::Neg, ..), Data::I32(v)) => {
+                Data::I32(v.iter().map(|x| x.wrapping_neg()).collect())
+            }
+            (Op::Unary(Unary::Neg, ..), Data::I64(v)) => {
+                Data::I64(v.iter().map(|x| x.wrapping_neg()).collect())
+            }
+            (Op::Unary(Unary::Abs, ..), Data::I32(v)) => {
+                Data::I32(v.iter().map(|x| x.wrapping_abs()).collect())
+            }
+            (Op::Unary(Unary::Abs, ..), Data::I64(v)) => {
+                Data::I64(v.iter().map(|x| x.wrapping_abs()).collect())
+            }
+            (Op::Unary(Unary::Sign, ..), Data::I32(v)) => {
+                Data::I32(v.iter().map(|x| x.signum()).collect())
+            }
+            (Op::Unary(Unary::Sign, ..), Data::I64(v)) => {
+                Data::I64(v.iter().map(|x| x.signum()).collect())
+            }
             _ => return Err(Error::Unsupported(format!("input dtype for {op:?}"))),
         };
         return Ok(Tensor {
@@ -303,12 +336,34 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             data,
         });
     }
-    let b = args[1];
+    elementwise(op, a, args[1])
+}
+
+fn elementwise(op: &Op, a: &Tensor, b: &Tensor) -> Result<Tensor> {
     let shape = broadcast(&a.shape, &b.shape)?;
+    if matches!(op, Op::Binary(Binary::PRelu)) && shape != a.shape {
+        return Err(Error::Invalid("PRelu slope cannot expand input".into()));
+    }
     let sa = broadcast_strides(&a.shape, &shape)?;
     let sb = broadcast_strides(&b.shape, &shape)?;
     let pairs = (0..volume(&shape)?).map(|i| (offset(i, &shape, &sa), offset(i, &shape, &sb)));
     let data = match (op, &a.data, &b.data) {
+        (Op::Binary(Binary::Mod { fmod: false }), Data::F32(_), _) => {
+            return Err(Error::Invalid("floating Mod requires fmod=1".into()));
+        }
+        (Op::Binary(f), Data::I64(a), Data::I64(b)) => Data::I64(
+            pairs
+                .map(|(i, j)| f.integer(a[i], b[j]))
+                .collect::<Result<_>>()?,
+        ),
+        (Op::Binary(f), Data::I32(a), Data::I32(b)) => Data::I32(
+            pairs
+                .map(|(i, j)| {
+                    f.integer(i64::from(a[i]), i64::from(b[j]))
+                        .map(|v| v as i32)
+                })
+                .collect::<Result<_>>()?,
+        ),
         (Op::Binary(f), Data::F32(a), Data::F32(b)) => {
             Data::F32(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect())
         }

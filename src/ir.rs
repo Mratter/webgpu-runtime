@@ -119,6 +119,9 @@ impl Unary {
 }
 #[derive(Debug, Clone, Copy)]
 pub enum Binary {
+    Mod { fmod: bool },
+    Max,
+    Min,
     Add,
     Sub,
     Mul,
@@ -127,8 +130,35 @@ pub enum Binary {
     PRelu,
 }
 impl Binary {
+    pub fn integer(self, a: i64, b: i64) -> Result<i64> {
+        Ok(match self {
+            Self::Add => a.wrapping_add(b),
+            Self::Sub => a.wrapping_sub(b),
+            Self::Mul => a.wrapping_mul(b),
+            Self::Div if b != 0 => a.wrapping_div(b),
+            Self::Mod { fmod } if b != 0 => {
+                let r = a.wrapping_rem(b);
+                if fmod || r == 0 || (r < 0) == (b < 0) {
+                    r
+                } else {
+                    r + b
+                }
+            }
+            Self::Div | Self::Mod { .. } => {
+                return Err(Error::Invalid("integer divisor is zero".into()));
+            }
+            Self::Max => a.max(b),
+            Self::Min => a.min(b),
+            _ => return Err(Error::Unsupported(format!("integer {self:?}"))),
+        })
+    }
+
     pub fn apply(self, a: f32, b: f32) -> f32 {
         match self {
+            Self::Max | Self::Min if a.is_nan() || b.is_nan() => f32::NAN,
+            Self::Max => a.max(b),
+            Self::Min => a.min(b),
+            Self::Mod { .. } => a % b,
             Self::Add => a + b,
             Self::Sub => a - b,
             Self::Mul => a * b,
@@ -171,6 +201,10 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Variadic {
+        binary: Binary,
+        mean: bool,
+    },
     Loss {
         aggregate: crate::loss::Aggregation,
         ignore: Option<i64>,
@@ -299,6 +333,7 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Mod" => &["fmod"],
             "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
                 &["reduction", "ignore_index"]
             }
@@ -378,6 +413,20 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Max" | "Min" | "Sum" | "Mean" if version >= 8 => {
+                let binary = match n.op.as_str() {
+                    "Max" => Binary::Max,
+                    "Min" => Binary::Min,
+                    _ => Binary::Add,
+                };
+                Op::Variadic {
+                    binary,
+                    mean: n.op == "Mean",
+                }
+            }
+            "Mod" => Op::Binary(Binary::Mod {
+                fmod: attr(n, "fmod", 2)?.is_some_and(|a| a.i != 0),
+            }),
             "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
                 use crate::loss::Aggregation;
                 let aggregate = match attr(n, "reduction", 3)?
@@ -610,6 +659,7 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Variadic { .. } => 1..=usize::MAX,
             Op::Loss { .. } => 2..=3,
             Op::LayerNorm { rms: true, .. } => 2..=2,
             Op::LayerNorm { rms: false, .. } => 2..=3,

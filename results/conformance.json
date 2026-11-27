@@ -815,7 +815,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_attn_mask_expanded",
@@ -906,7 +906,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_attn_mask_expanded",
@@ -977,7 +977,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_expanded",
@@ -1017,7 +1017,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_scaled_expanded",
@@ -1057,7 +1057,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_softcap_expanded",
@@ -1098,7 +1098,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_with_past_and_present_expanded",
@@ -1128,7 +1128,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_expanded",
@@ -1178,7 +1178,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_attn_mask_expanded",
@@ -1249,7 +1249,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_expanded",
@@ -1289,7 +1289,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_scaled_expanded",
@@ -1329,7 +1329,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_softcap_expanded",
@@ -1370,7 +1370,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_with_past_and_present_expanded",
@@ -1410,7 +1410,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_scaled_expanded",
@@ -1450,7 +1450,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_softcap_expanded",
@@ -1491,7 +1491,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_expanded",
@@ -1541,7 +1541,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_bias_expanded",
@@ -1571,7 +1571,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_expanded",
@@ -1611,7 +1611,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softcap_expanded",
@@ -1652,7 +1652,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softmax_expanded",
@@ -1712,7 +1712,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_attn_mask_bool_expanded",
@@ -1742,7 +1742,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_attn_mask_expanded",
@@ -1833,7 +1833,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_attn_mask_expanded",
@@ -1904,7 +1904,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_expanded",
@@ -1944,7 +1944,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_scaled_expanded",
@@ -1984,7 +1984,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_softcap_expanded",
@@ -2025,7 +2025,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_with_past_and_present_expanded",
@@ -2055,7 +2055,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_expanded",
@@ -2105,7 +2105,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_attn_mask_expanded",
@@ -2176,7 +2176,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_expanded",
@@ -2216,7 +2216,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_scaled_expanded",
@@ -2256,7 +2256,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_softcap_expanded",
@@ -2297,7 +2297,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_with_past_and_present_expanded",
@@ -2337,7 +2337,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_scaled_expanded",
@@ -2377,7 +2377,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_softcap_expanded",
@@ -2418,7 +2418,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_expanded",
@@ -2468,7 +2468,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_qk_matmul_bias_expanded",
@@ -2498,7 +2498,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_qk_matmul_expanded",
@@ -2548,7 +2548,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_bias_expanded",
@@ -2578,7 +2578,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_expanded",
@@ -2618,7 +2618,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_softcap_expanded",
@@ -2659,7 +2659,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "Tile",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_softmax_expanded",
@@ -4213,7 +4213,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_and_pad_expanded",
@@ -4241,7 +4241,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_axes_chw_expanded",
@@ -4270,7 +4270,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_axes_hwc_expanded",
@@ -4289,7 +4289,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_expanded",
@@ -4317,7 +4317,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_negative_axes_hwc_expanded",
@@ -4346,7 +4346,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "Pad",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_pad_expanded",
@@ -5488,7 +5488,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "Clip",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_expanded",
@@ -5519,7 +5519,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "Clip",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_max_adjusted_expanded",
@@ -5550,7 +5550,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "Clip",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_min_adjusted_expanded",
@@ -6071,8 +6071,7 @@
     },
     {
       "cpu": {
-        "reason": "Sum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_gelu_tanh_1_expanded",
       "operators": [
@@ -6097,8 +6096,7 @@
     },
     {
       "cpu": {
-        "reason": "Sum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_gelu_tanh_2_expanded",
       "operators": [
@@ -6500,8 +6498,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Div)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_group_normalization_epsilon_expanded",
       "operators": [
@@ -6530,8 +6527,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Div)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_group_normalization_example_expanded",
       "operators": [
@@ -6786,8 +6782,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_hardsigmoid_default_expanded_ver18",
       "operators": [
@@ -6810,8 +6805,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_hardsigmoid_example_expanded_ver18",
       "operators": [
@@ -6825,8 +6819,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_hardsigmoid_expanded_ver18",
       "operators": [
@@ -7096,8 +7089,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis0_expanded",
       "operators": [
@@ -7121,8 +7113,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis0_expanded_ver18",
       "operators": [
@@ -7155,8 +7146,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis1_expanded",
       "operators": [
@@ -7180,8 +7170,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis1_expanded_ver18",
       "operators": [
@@ -7214,8 +7203,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_1_expanded",
       "operators": [
@@ -7240,8 +7228,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_1_expanded_ver18",
       "operators": [
@@ -7275,8 +7262,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_2_expanded",
       "operators": [
@@ -7301,8 +7287,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_2_expanded_ver18",
       "operators": [
@@ -7336,8 +7321,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis0_epsilon_expanded",
       "operators": [
@@ -7361,8 +7345,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis0_epsilon_expanded_ver18",
       "operators": [
@@ -7395,8 +7378,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis1_epsilon_expanded",
       "operators": [
@@ -7420,8 +7402,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis1_epsilon_expanded_ver18",
       "operators": [
@@ -7454,8 +7435,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis2_epsilon_expanded",
       "operators": [
@@ -7479,8 +7459,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis2_epsilon_expanded_ver18",
       "operators": [
@@ -7513,8 +7492,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_1_epsilon_expanded",
       "operators": [
@@ -7539,8 +7517,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_1_epsilon_expanded_ver18",
       "operators": [
@@ -7574,8 +7551,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_2_epsilon_expanded",
       "operators": [
@@ -7600,8 +7576,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_2_epsilon_expanded_ver18",
       "operators": [
@@ -7635,8 +7610,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_3_epsilon_expanded",
       "operators": [
@@ -7661,8 +7635,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_3_epsilon_expanded_ver18",
       "operators": [
@@ -7696,8 +7669,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis0_expanded",
       "operators": [
@@ -7721,8 +7693,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis0_expanded_ver18",
       "operators": [
@@ -7755,8 +7726,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis1_expanded",
       "operators": [
@@ -7780,8 +7750,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis1_expanded_ver18",
       "operators": [
@@ -7814,8 +7783,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis2_expanded",
       "operators": [
@@ -7839,8 +7807,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis2_expanded_ver18",
       "operators": [
@@ -7873,8 +7840,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis3_expanded",
       "operators": [
@@ -7898,8 +7864,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis3_expanded_ver18",
       "operators": [
@@ -7932,8 +7897,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_1_expanded",
       "operators": [
@@ -7958,8 +7922,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_1_expanded_ver18",
       "operators": [
@@ -7993,8 +7956,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_2_expanded",
       "operators": [
@@ -8019,8 +7981,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_2_expanded_ver18",
       "operators": [
@@ -8054,8 +8015,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_3_expanded",
       "operators": [
@@ -8080,8 +8040,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_3_expanded_ver18",
       "operators": [
@@ -8115,8 +8074,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_4_expanded",
       "operators": [
@@ -8141,8 +8099,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_4_expanded_ver18",
       "operators": [
@@ -8176,8 +8133,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_default_axis_expanded",
       "operators": [
@@ -8202,8 +8158,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtype for Unary(Neg, 0.0, 0.0)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_default_axis_expanded_ver18",
       "operators": [
@@ -8836,8 +8791,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_example",
       "operators": [
@@ -8846,7 +8800,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 10",
         "status": "unsupported"
       },
       "name": "test_max_float16",
@@ -8856,8 +8810,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_float32",
       "operators": [
@@ -8866,7 +8819,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_max_float64",
@@ -8876,7 +8829,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       },
       "name": "test_max_int16",
@@ -8886,8 +8839,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_int32",
       "operators": [
@@ -8896,8 +8848,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_int64",
       "operators": [
@@ -8906,7 +8857,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 3",
         "status": "unsupported"
       },
       "name": "test_max_int8",
@@ -8916,8 +8867,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_one_input",
       "operators": [
@@ -8926,8 +8876,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_max_two_inputs",
       "operators": [
@@ -8936,7 +8885,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 4",
         "status": "unsupported"
       },
       "name": "test_max_uint16",
@@ -8946,7 +8895,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 12",
         "status": "unsupported"
       },
       "name": "test_max_uint32",
@@ -8956,7 +8905,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "name": "test_max_uint64",
@@ -8966,7 +8915,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "name": "test_max_uint8",
@@ -9186,8 +9135,7 @@
     },
     {
       "cpu": {
-        "reason": "Mean",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mean_example",
       "operators": [
@@ -9196,8 +9144,7 @@
     },
     {
       "cpu": {
-        "reason": "Mean",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mean_one_input",
       "operators": [
@@ -9206,8 +9153,7 @@
     },
     {
       "cpu": {
-        "reason": "Mean",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mean_two_inputs",
       "operators": [
@@ -9226,8 +9172,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_example",
       "operators": [
@@ -9236,7 +9181,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 10",
         "status": "unsupported"
       },
       "name": "test_min_float16",
@@ -9246,8 +9191,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_float32",
       "operators": [
@@ -9256,7 +9200,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_min_float64",
@@ -9266,7 +9210,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       },
       "name": "test_min_int16",
@@ -9276,8 +9220,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_int32",
       "operators": [
@@ -9286,8 +9229,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_int64",
       "operators": [
@@ -9296,7 +9238,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 3",
         "status": "unsupported"
       },
       "name": "test_min_int8",
@@ -9306,8 +9248,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_one_input",
       "operators": [
@@ -9316,8 +9257,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_min_two_inputs",
       "operators": [
@@ -9326,7 +9266,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 4",
         "status": "unsupported"
       },
       "name": "test_min_uint16",
@@ -9336,7 +9276,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 12",
         "status": "unsupported"
       },
       "name": "test_min_uint32",
@@ -9346,7 +9286,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "name": "test_min_uint64",
@@ -9356,7 +9296,7 @@
     },
     {
       "cpu": {
-        "reason": "Min",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "name": "test_min_uint8",
@@ -9387,8 +9327,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_broadcast",
       "operators": [
@@ -9397,8 +9336,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod attribute fmod",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_int64_fmod",
       "operators": [
@@ -9407,7 +9345,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod attribute fmod",
+        "reason": "tensor data type 10",
         "status": "unsupported"
       },
       "name": "test_mod_mixed_sign_float16",
@@ -9417,8 +9355,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod attribute fmod",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_mixed_sign_float32",
       "operators": [
@@ -9427,7 +9364,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod attribute fmod",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_mod_mixed_sign_float64",
@@ -9437,7 +9374,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       },
       "name": "test_mod_mixed_sign_int16",
@@ -9447,8 +9384,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_mixed_sign_int32",
       "operators": [
@@ -9457,8 +9393,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mod_mixed_sign_int64",
       "operators": [
@@ -9467,7 +9402,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 3",
         "status": "unsupported"
       },
       "name": "test_mod_mixed_sign_int8",
@@ -9477,7 +9412,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 4",
         "status": "unsupported"
       },
       "name": "test_mod_uint16",
@@ -9487,7 +9422,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 12",
         "status": "unsupported"
       },
       "name": "test_mod_uint32",
@@ -9497,7 +9432,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "name": "test_mod_uint64",
@@ -9507,7 +9442,7 @@
     },
     {
       "cpu": {
-        "reason": "Mod",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "name": "test_mod_uint8",
@@ -9698,8 +9633,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_ii_expanded",
       "operators": [
@@ -9729,8 +9663,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_mean_weight_negative_ii_expanded",
       "operators": [
@@ -9788,8 +9721,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_weight_ii_expanded",
       "operators": [
@@ -9843,8 +9775,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_no_weight_reduction_mean_ii_expanded",
       "operators": [
@@ -10000,8 +9931,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_ii_expanded",
       "operators": [
@@ -10031,8 +9961,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3_none_no_weight_negative_ii_expanded",
       "operators": [
@@ -10060,8 +9989,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Sub)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3_sum_weight_high_ii_expanded",
       "operators": [
@@ -10567,7 +10495,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
+        "reason": "integer Pow",
         "status": "unsupported"
       },
       "name": "test_pow_types_int32_int32",
@@ -10587,7 +10515,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
+        "reason": "integer Pow",
         "status": "unsupported"
       },
       "name": "test_pow_types_int64_int64",
@@ -12251,8 +12179,7 @@
     },
     {
       "cpu": {
-        "reason": "Max",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_relu_expanded_ver18",
       "operators": [
@@ -15941,8 +15868,7 @@
     },
     {
       "cpu": {
-        "reason": "Sum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sum_example",
       "operators": [
@@ -15951,8 +15877,7 @@
     },
     {
       "cpu": {
-        "reason": "Sum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sum_one_input",
       "operators": [
@@ -15961,8 +15886,7 @@
     },
     {
       "cpu": {
-        "reason": "Sum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sum_two_inputs",
       "operators": [
@@ -16767,9 +16691,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 553,
+    "passed": 629,
     "total": 1450,
-    "unsupported": 897
+    "unsupported": 821
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -16777,7 +16701,7 @@
     "rtol": 0.00001
   },
   "operators_in_unsupported_cpu_cases": {
-    "Add": 134,
+    "Add": 91,
     "AffineGrid": 4,
     "And": 47,
     "ArgMax": 16,
@@ -16791,17 +16715,17 @@
     "BitwiseOr": 4,
     "BitwiseXor": 4,
     "BlackmanWindow": 2,
-    "Cast": 210,
-    "CastLike": 39,
+    "Cast": 163,
+    "CastLike": 33,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
     "Clip": 15,
     "Col2Im": 5,
     "Compress": 4,
-    "Concat": 105,
-    "Constant": 154,
-    "ConstantOfShape": 89,
+    "Concat": 65,
+    "Constant": 101,
+    "ConstantOfShape": 51,
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "Cos": 6,
@@ -16811,18 +16735,16 @@
     "DepthToSpace": 2,
     "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 138,
+    "Div": 94,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
-    "Equal": 60,
+    "Equal": 53,
     "Erf": 3,
     "Exp": 9,
     "EyeLike": 3,
-    "Flatten": 38,
     "GRU": 4,
-    "Gather": 12,
-    "GatherElements": 7,
+    "Gather": 8,
     "GatherND": 3,
     "Gelu": 4,
     "GlobalAveragePool": 2,
@@ -16847,17 +16769,15 @@
     "LpPool": 8,
     "MatMul": 51,
     "MatMulInteger": 1,
-    "Max": 27,
+    "Max": 17,
     "MaxPool": 19,
     "MaxUnpool": 2,
-    "Mean": 3,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Min": 20,
+    "Min": 11,
     "Mish": 1,
-    "Mod": 60,
-    "Mul": 139,
-    "Neg": 27,
+    "Mod": 55,
+    "Mul": 87,
     "NonMaxSuppression": 9,
     "NonZero": 1,
     "Not": 47,
@@ -16865,22 +16785,21 @@
     "OptionalGetElement": 4,
     "OptionalHasElement": 7,
     "Pad": 12,
-    "Pow": 10,
+    "Pow": 8,
     "QLinearConv": 1,
     "QLinearMatMul": 8,
     "QuantizeLinear": 14,
     "RNN": 4,
     "RandomUniformLike": 3,
     "Range": 31,
-    "Reciprocal": 38,
     "ReduceLogSumExp": 8,
     "ReduceMax": 4,
-    "ReduceMean": 59,
+    "ReduceMean": 19,
     "ReduceMin": 4,
-    "ReduceSum": 15,
+    "ReduceSum": 9,
     "RegexFullMatch": 3,
     "Relu": 2,
-    "Reshape": 99,
+    "Reshape": 59,
     "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -16895,31 +16814,31 @@
     "SequenceInsert": 2,
     "SequenceLength": 6,
     "SequenceMap": 6,
-    "Shape": 120,
+    "Shape": 80,
     "Shrink": 2,
-    "Size": 61,
-    "Slice": 63,
+    "Size": 23,
+    "Slice": 18,
     "Softmax": 47,
     "SpaceToDepth": 2,
     "Split": 24,
     "SplitToSequence": 3,
-    "Sqrt": 110,
-    "Squeeze": 54,
+    "Sqrt": 68,
+    "Squeeze": 47,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
-    "Sub": 73,
-    "Sum": 7,
-    "Tanh": 10,
+    "Sub": 26,
+    "Sum": 2,
+    "Tanh": 8,
     "TfIdfVectorizer": 7,
     "Tile": 49,
     "TopK": 7,
     "Transpose": 58,
     "Trilu": 24,
     "Unique": 6,
-    "Unsqueeze": 19,
+    "Unsqueeze": 12,
     "Upsample": 1,
-    "Where": 56,
+    "Where": 49,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,
     "ai.onnx.ml::LabelEncoder": 4,
