@@ -1,0 +1,111 @@
+use crate::{Error, Result, onnx::TensorProto};
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Data {
+    F32(Vec<f32>),
+    I64(Vec<i64>),
+    I32(Vec<i32>),
+    Bool(Vec<bool>),
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tensor {
+    pub shape: Vec<usize>,
+    pub data: Data,
+}
+
+pub fn volume(shape: &[usize]) -> Result<usize> {
+    if shape.contains(&0) { return Ok(0); }
+    shape.iter().try_fold(1usize, |size, &dim| size.checked_mul(dim))
+        .ok_or_else(|| Error::Invalid("tensor size overflow".into()))
+}
+
+fn raw_values<const N: usize, T>(raw: &[u8], size: usize, decode: impl Fn([u8; N]) -> T) -> Result<Vec<T>> {
+    if size.checked_mul(N) != Some(raw.len()) {return Err(Error::Invalid("raw tensor byte count".into()));}
+    Ok(raw.chunks_exact(N).map(|chunk| decode(chunk.try_into().unwrap())).collect())
+}
+
+impl Tensor {
+    pub fn decode(p: &TensorProto) -> Result<Self> {
+        if p.location != 0 {return Err(Error::Unsupported("external tensor data".into()));}
+        let shape = p.dims.iter().map(|&d| usize::try_from(d).map_err(|_| Error::Invalid("negative dimension".into())))
+            .collect::<Result<Vec<_>>>()?;
+        let size = volume(&shape)?;
+        let data = match (p.dtype, &p.raw) {
+            (1, Some(raw)) => Data::F32(raw_values(raw, size, f32::from_le_bytes)?),
+            (1, None) => Data::F32(p.floats.clone()),
+            (6, Some(raw)) => Data::I32(raw_values(raw, size, i32::from_le_bytes)?),
+            (6, None) => Data::I32(p.ints.clone()),
+            (7, Some(raw)) => Data::I64(raw_values(raw, size, i64::from_le_bytes)?),
+            (7, None) => Data::I64(p.longs.clone()),
+            (9, raw) => {
+                let values = match raw {
+                    Some(bytes) => bytes.iter().map(|&b| i32::from(b)).collect(),
+                    None => p.ints.clone(),
+                };
+                Data::Bool(values.into_iter().map(|v| match v {
+                    0 => Ok(false), 1 => Ok(true), _ => Err(Error::Invalid("invalid bool".into()))
+                }).collect::<Result<_>>()?)
+            },
+            (dtype, _) => return Err(Error::Unsupported(format!("tensor data type {dtype}"))),
+        };
+        let len = match &data {Data::F32(v)=>v.len(), Data::I64(v)=>v.len(), Data::I32(v)=>v.len(), Data::Bool(v)=>v.len()};
+        if len != size {return Err(Error::Invalid(format!("tensor has {len} values, expected {size}")));}
+        Ok(Self {shape, data})
+    }
+}
+
+/// Align trailing axes. A singleton can also expand to an empty dimension.
+pub fn broadcast(a: &[usize], b: &[usize]) -> Result<Vec<usize>> {
+    let rank = a.len().max(b.len());
+    let mut shape = vec![1; rank];
+    for dims in [a, b] {
+        for (dest, &dim) in shape[rank-dims.len()..].iter_mut().zip(dims) {
+            if *dest == 1 { *dest = dim; }
+            else if dim != 1 && *dest != dim { return Err(Error::Invalid(format!("cannot broadcast {a:?} and {b:?}"))); }
+        }
+    }
+    Ok(shape)
+}
+
+/// Stride zero repeats an input coordinate along a broadcast axis.
+pub fn broadcast_strides(input: &[usize], output: &[usize]) -> Result<Vec<usize>> {
+    if input.len() > output.len() {return Err(Error::Invalid("broadcast rank".into()));}
+    let mut strides = vec![0; output.len()];
+    let mut step = 1usize;
+    for (i, &dim) in input.iter().enumerate().rev() {
+        let axis = output.len() - input.len() + i;
+        if dim != 1 {
+            if dim != output[axis] {return Err(Error::Invalid("broadcast dimension".into()));}
+            strides[axis] = step;
+        }
+        step = step.checked_mul(dim).ok_or_else(|| Error::Invalid("stride overflow".into()))?;
+    }
+    Ok(strides)
+}
+
+pub fn offset(mut flat: usize, shape: &[usize], strides: &[usize]) -> usize {
+    let mut at = 0;
+    for (&dim,&stride) in shape.iter().zip(strides).rev() {
+        at += flat % dim * stride;
+        flat /= dim;
+    }
+    at
+}
+
+#[test]
+fn empty_and_scalar_broadcast() {
+    assert_eq!(broadcast(&[2,0], &[1]).unwrap(), [2,0]);
+    assert_eq!(broadcast(&[], &[3]).unwrap(), [3]);
+    assert!(broadcast(&[0], &[2]).is_err());
+    assert_eq!(volume(&[]).unwrap(), 1);
+    assert!(volume(&[usize::MAX,2]).is_err());
+}
+
+#[test]
+fn raw_tensor_lengths_are_exact() {
+    let mut p = TensorProto {dims:vec![1], dtype:1, raw:Some(0.25f32.to_le_bytes().to_vec()), ..Default::default()};
+    assert_eq!(Tensor::decode(&p).unwrap().data, Data::F32(vec![0.25]));
+    p.dims[0]=2;
+    assert!(Tensor::decode(&p).is_err());
+}

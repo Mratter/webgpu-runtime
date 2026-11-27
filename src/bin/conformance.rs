@@ -7,7 +7,7 @@ use std::{
     fs,
     path::{Path, PathBuf},
 };
-use tensor_runtime::onnx::{Graph, Model};
+use tensor_runtime::{ir::Program, onnx::{Model, TensorProto}, tensor::{Data,Tensor}};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -38,22 +38,62 @@ fn directories(dir: &Path) -> Result<Vec<PathBuf>> {
     Ok(paths)
 }
 
-fn evaluate(_model: &Model, _graph: &Graph, _dir: &Path) -> Result<Outcome> {
-    Ok(Outcome::Unsupported("CPU interpreter pending".into()))
+const ATOL:f64=1e-6;
+const RTOL:f64=1e-5;
+
+fn close(actual:f32, expected:f32)->bool {
+    actual==expected || (actual.is_nan() && expected.is_nan()) ||
+        (actual.is_finite() && expected.is_finite() &&
+        (f64::from(actual)-f64::from(expected)).abs() <= ATOL+RTOL*f64::from(expected).abs())
+}
+
+fn compare(actual:&Tensor,expected:&Tensor)->Result<()> {
+    if actual.shape != expected.shape {return Err(format!("shape {:?}, expected {:?}",actual.shape,expected.shape).into());}
+    match (&actual.data,&expected.data) {
+        (Data::F32(a),Data::F32(b)) if a.len()==b.len() => {
+            if let Some(i)=(0..a.len()).find(|&i|!close(a[i],b[i])) { return Err(format!("element {i}: {}, expected {}",a[i],b[i]).into()); }
+        },
+        (a,b) if a==b=>(),
+        _=>return Err("data type, length or exact value mismatch".into())
+    }
+    Ok(())
+}
+
+fn fixture(set:&Path, prefix:&str, i:usize)->Result<Tensor> {
+    let path=set.join(format!("{prefix}_{i}.pb"));
+    Ok(Tensor::decode(&TensorProto::decode(&fs::read(path)?[..])?)?)
+}
+
+fn evaluate(model: &Model, dir: &Path) -> Result<Outcome> {
+    let program=Program::load(model)?;
+    let sets=directories(dir)?;
+    if sets.is_empty() || program.outputs.is_empty() {return Err("missing dataset or graph output".into());}
+    for set in sets {
+        let files=fs::read_dir(&set)?.collect::<std::io::Result<Vec<_>>>()?;
+        if files.len()!=program.inputs.len()+program.outputs.len() {return Err(format!("fixture count in {}",set.display()).into());}
+        let inputs=(0..program.inputs.len()).map(|i|fixture(&set,"input",i)).collect::<Result<_>>()?;
+        let outputs=program.run(inputs)?;
+        if outputs.len()!=program.outputs.len() {return Err("output count mismatch".into());}
+        for (i,actual) in outputs.iter().enumerate() {
+            let expected=fixture(&set,"output",i)?;
+            compare(actual,&expected).map_err(|err|format!("{} output {i}: {err}",set.file_name().unwrap().to_string_lossy()))?;
+        }
+    }
+    Ok(Outcome::Passed)
 }
 
 fn run_case(dir: &Path) -> Case {
     let mut operators = BTreeSet::new();
-    let run = || -> Result<Outcome> {
+    let mut run = || -> Result<Outcome> {
         let model = Model::decode(&fs::read(dir.join("model.onnx"))?[..])?;
         let graph = model.graph.as_ref().ok_or("missing graph")?;
         operators.extend(graph.nodes.iter().map(|node| node.operator()));
-        evaluate(&model, graph, dir)
+        evaluate(&model, dir)
     };
-    let cpu = {
-        let mut run = run;
-        run().unwrap_or_else(|err| Outcome::Failed(err.to_string()))
-    };
+    let cpu = run().unwrap_or_else(|err| match err.downcast_ref::<tensor_runtime::Error>() {
+        Some(tensor_runtime::Error::Unsupported(reason))=>Outcome::Unsupported(reason.clone()),
+        _=>Outcome::Failed(err.to_string())
+    });
     Case {
         name: dir.file_name().unwrap().to_string_lossy().into_owned(),
         operators,
@@ -113,7 +153,7 @@ fn main() -> Result<()> {
         "| Backend | Passed | Total | Unsupported | Failed |\n|---|---:|---:|---:|---:|\n| CPU | {} | {} | {} | {} |\n| WebGPU (unimplemented) | 0 | {} | {} | 0 |\n",
         cpu.passed, cpu.total, cpu.unsupported, cpu.failed, cpu.total, cpu.total
     );
-    let report = serde_json::json!({"suite": pin, "cpu": cpu,
+    let report = serde_json::json!({"suite": pin, "cpu": cpu, "float_comparison":{"atol":ATOL,"rtol":RTOL,"equal_nan":true},
         "webgpu": {"state": "unimplemented", "passed": 0, "total": cpu.total, "unsupported": cpu.total, "failed": 0},
         "operators_in_unsupported_cpu_cases": limited, "cases": cases});
     fs::create_dir_all(results)?;
@@ -127,6 +167,16 @@ fn main() -> Result<()> {
         return Err("some CPU cases failed".into());
     }
     Ok(())
+}
+
+#[test]
+fn floating_point_special_values() {
+    assert!(close(f32::NAN,f32::NAN));
+    assert!(close(f32::INFINITY,f32::INFINITY));
+    assert!(!close(1.0,f32::INFINITY));
+    assert!(!close(f32::NEG_INFINITY,f32::INFINITY));
+    assert!(!close(1.0,f32::NAN));
+    assert!(!close(0.05,0.0));
 }
 
 #[test]
