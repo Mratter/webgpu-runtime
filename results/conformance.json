@@ -5521,7 +5521,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
+        "reason": "Min",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_expanded",
@@ -5552,7 +5552,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
+        "reason": "Min",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_max_adjusted_expanded",
@@ -5583,7 +5583,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
+        "reason": "Min",
         "status": "unsupported"
       },
       "name": "test_dynamicquantizelinear_min_adjusted_expanded",
@@ -8457,8 +8457,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_0",
       "operators": [
@@ -8467,8 +8466,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_0_expanded",
       "operators": [
@@ -8482,8 +8480,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_0_expanded_ver18",
       "operators": [
@@ -8497,8 +8494,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_1",
       "operators": [
@@ -8507,8 +8503,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_1_expanded",
       "operators": [
@@ -8522,8 +8517,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_1_expanded_ver18",
       "operators": [
@@ -8537,8 +8531,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_2",
       "operators": [
@@ -8547,8 +8540,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_2_expanded",
       "operators": [
@@ -8562,8 +8554,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_axis_2_expanded_ver18",
       "operators": [
@@ -8577,8 +8568,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_default_axis",
       "operators": [
@@ -8587,8 +8577,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_default_axis_expanded",
       "operators": [
@@ -8602,8 +8591,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_default_axis_expanded_ver18",
       "operators": [
@@ -8617,8 +8605,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_example_1",
       "operators": [
@@ -8627,8 +8614,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_example_1_expanded",
       "operators": [
@@ -8642,8 +8628,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_example_1_expanded_ver18",
       "operators": [
@@ -8657,8 +8642,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_large_number",
       "operators": [
@@ -8667,8 +8651,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_large_number_expanded",
       "operators": [
@@ -8682,8 +8665,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_large_number_expanded_ver18",
       "operators": [
@@ -8697,8 +8679,7 @@
     },
     {
       "cpu": {
-        "reason": "LogSoftmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_negative_axis",
       "operators": [
@@ -8707,8 +8688,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_negative_axis_expanded",
       "operators": [
@@ -8722,8 +8702,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_logsoftmax_negative_axis_expanded_ver18",
       "operators": [
@@ -9695,8 +9674,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_mvn_expanded",
       "operators": [
@@ -11053,8 +11031,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_default_axes_keepdims_example",
       "operators": [
@@ -11063,8 +11040,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_default_axes_keepdims_example_expanded",
       "operators": [
@@ -11074,8 +11050,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_default_axes_keepdims_random",
       "operators": [
@@ -11084,8 +11059,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_default_axes_keepdims_random_expanded",
       "operators": [
@@ -11095,8 +11069,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_do_not_keepdims_example",
       "operators": [
@@ -11105,8 +11078,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_do_not_keepdims_example_expanded",
       "operators": [
@@ -11116,8 +11088,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_do_not_keepdims_random",
       "operators": [
@@ -11126,8 +11097,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_do_not_keepdims_random_expanded",
       "operators": [
@@ -11137,8 +11107,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_empty_set",
       "operators": [
@@ -11147,8 +11116,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_empty_set_expanded",
       "operators": [
@@ -11158,8 +11126,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_keep_dims_example",
       "operators": [
@@ -11168,8 +11135,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_keep_dims_example_expanded",
       "operators": [
@@ -11179,8 +11145,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_keep_dims_random",
       "operators": [
@@ -11189,8 +11154,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_keep_dims_random_expanded",
       "operators": [
@@ -11200,8 +11164,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_negative_axes_keep_dims_example",
       "operators": [
@@ -11210,8 +11173,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_negative_axes_keep_dims_example_expanded",
       "operators": [
@@ -11221,8 +11183,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL1 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_negative_axes_keep_dims_random",
       "operators": [
@@ -11231,8 +11192,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l1_negative_axes_keep_dims_random_expanded",
       "operators": [
@@ -11242,8 +11202,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_default_axes_keepdims_example",
       "operators": [
@@ -11252,7 +11211,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_default_axes_keepdims_example_expanded",
@@ -11266,8 +11225,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_default_axes_keepdims_random",
       "operators": [
@@ -11276,7 +11234,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_default_axes_keepdims_random_expanded",
@@ -11290,8 +11248,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_do_not_keepdims_example",
       "operators": [
@@ -11300,7 +11257,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_do_not_keepdims_example_expanded",
@@ -11314,8 +11271,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_do_not_keepdims_random",
       "operators": [
@@ -11324,7 +11280,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_do_not_keepdims_random_expanded",
@@ -11338,8 +11294,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_empty_set",
       "operators": [
@@ -11348,7 +11303,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_empty_set_expanded",
@@ -11362,8 +11317,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_keep_dims_example",
       "operators": [
@@ -11372,7 +11326,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_keep_dims_example_expanded",
@@ -11386,8 +11340,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_keep_dims_random",
       "operators": [
@@ -11396,7 +11349,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_keep_dims_random_expanded",
@@ -11410,8 +11363,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_negative_axes_keep_dims_example",
       "operators": [
@@ -11420,7 +11372,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_negative_axes_keep_dims_example_expanded",
@@ -11434,8 +11386,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceL2 attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_l2_negative_axes_keep_dims_random",
       "operators": [
@@ -11444,7 +11395,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_reduce_l2_negative_axes_keep_dims_random_expanded",
@@ -11458,8 +11409,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_asc_axes",
       "operators": [
@@ -11468,8 +11418,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_asc_axes_expanded",
       "operators": [
@@ -11479,8 +11428,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_default",
       "operators": [
@@ -11489,8 +11437,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_default_expanded",
       "operators": [
@@ -11500,8 +11447,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_desc_axes",
       "operators": [
@@ -11510,8 +11456,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_desc_axes_expanded",
       "operators": [
@@ -11521,8 +11466,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_empty_set",
       "operators": [
@@ -11531,8 +11475,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_empty_set_expanded",
       "operators": [
@@ -11542,7 +11485,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_example",
@@ -11566,7 +11509,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_default_axes_keepdims_random",
@@ -11590,7 +11533,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_example",
@@ -11614,7 +11557,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_do_not_keepdims_random",
@@ -11638,8 +11581,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_exp_empty_set",
       "operators": [
@@ -11662,7 +11604,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_example",
@@ -11686,7 +11628,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_keepdims_random",
@@ -11710,7 +11652,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_example",
@@ -11734,7 +11676,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSumExp attribute keepdims",
+        "reason": "tensor data type 11",
         "status": "unsupported"
       },
       "name": "test_reduce_log_sum_exp_negative_axes_keepdims_random",
@@ -11758,8 +11700,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceLogSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_negative_axes",
       "operators": [
@@ -11768,8 +11709,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_log_sum_negative_axes_expanded",
       "operators": [
@@ -11779,7 +11719,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
+        "reason": "non-float Max reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_max_bool_inputs",
@@ -11789,8 +11729,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_default_axes_keepdim_example",
       "operators": [
@@ -11799,8 +11738,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_default_axes_keepdims_random",
       "operators": [
@@ -11809,8 +11747,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_do_not_keepdims_example",
       "operators": [
@@ -11819,8 +11756,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_do_not_keepdims_random",
       "operators": [
@@ -11829,8 +11765,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_empty_set",
       "operators": [
@@ -11839,8 +11774,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_keepdims_example",
       "operators": [
@@ -11849,8 +11783,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_keepdims_random",
       "operators": [
@@ -11859,8 +11792,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_negative_axes_keepdims_example",
       "operators": [
@@ -11869,8 +11801,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_max_negative_axes_keepdims_random",
       "operators": [
@@ -11879,8 +11810,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_default_axes_keepdims_example",
       "operators": [
@@ -11889,8 +11819,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_default_axes_keepdims_random",
       "operators": [
@@ -11899,8 +11828,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_do_not_keepdims_example",
       "operators": [
@@ -11909,8 +11837,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_do_not_keepdims_random",
       "operators": [
@@ -11919,8 +11846,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_keepdims_example",
       "operators": [
@@ -11929,8 +11855,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_keepdims_random",
       "operators": [
@@ -11939,8 +11864,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_negative_axes_keepdims_example",
       "operators": [
@@ -11949,8 +11873,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMean attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_mean_negative_axes_keepdims_random",
       "operators": [
@@ -11959,7 +11882,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
+        "reason": "non-float Min reduction",
         "status": "unsupported"
       },
       "name": "test_reduce_min_bool_inputs",
@@ -11969,8 +11892,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_default_axes_keepdims_example",
       "operators": [
@@ -11979,8 +11901,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_default_axes_keepdims_random",
       "operators": [
@@ -11989,8 +11910,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_do_not_keepdims_example",
       "operators": [
@@ -11999,8 +11919,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_do_not_keepdims_random",
       "operators": [
@@ -12009,8 +11928,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_empty_set",
       "operators": [
@@ -12019,8 +11937,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_keepdims_example",
       "operators": [
@@ -12029,8 +11946,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_keepdims_random",
       "operators": [
@@ -12039,8 +11955,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_negative_axes_keepdims_example",
       "operators": [
@@ -12049,8 +11964,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMin attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_min_negative_axes_keepdims_random",
       "operators": [
@@ -12059,8 +11973,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_default_axes_keepdims_example",
       "operators": [
@@ -12069,8 +11982,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_default_axes_keepdims_random",
       "operators": [
@@ -12079,8 +11991,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_do_not_keepdims_example",
       "operators": [
@@ -12089,8 +12000,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_do_not_keepdims_random",
       "operators": [
@@ -12099,8 +12009,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_empty_set",
       "operators": [
@@ -12109,8 +12018,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_keepdims_example",
       "operators": [
@@ -12119,8 +12027,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_keepdims_random",
       "operators": [
@@ -12129,8 +12036,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_negative_axes_keepdims_example",
       "operators": [
@@ -12139,8 +12045,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceProd attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_prod_negative_axes_keepdims_random",
       "operators": [
@@ -12149,8 +12054,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_default_axes_keepdims_example",
       "operators": [
@@ -12159,8 +12063,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_default_axes_keepdims_random",
       "operators": [
@@ -12169,8 +12072,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_do_not_keepdims_example",
       "operators": [
@@ -12179,8 +12081,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_do_not_keepdims_random",
       "operators": [
@@ -12189,8 +12090,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_empty_axes_input_noop",
       "operators": [
@@ -12199,8 +12099,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_empty_axes_input_noop_example",
       "operators": [
@@ -12209,8 +12108,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_empty_set",
       "operators": [
@@ -12219,8 +12117,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_empty_set_non_reduced_axis_zero",
       "operators": [
@@ -12229,8 +12126,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_keepdims_example",
       "operators": [
@@ -12239,8 +12135,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_keepdims_random",
       "operators": [
@@ -12249,8 +12144,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_negative_axes_keepdims_example",
       "operators": [
@@ -12259,8 +12153,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_negative_axes_keepdims_random",
       "operators": [
@@ -12269,8 +12162,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_default_axes_keepdims_example",
       "operators": [
@@ -12279,8 +12171,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_default_axes_keepdims_example_expanded",
       "operators": [
@@ -12290,8 +12181,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_default_axes_keepdims_random",
       "operators": [
@@ -12300,8 +12190,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_default_axes_keepdims_random_expanded",
       "operators": [
@@ -12311,8 +12200,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_do_not_keepdims_example",
       "operators": [
@@ -12321,8 +12209,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_do_not_keepdims_example_expanded",
       "operators": [
@@ -12332,8 +12219,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_do_not_keepdims_random",
       "operators": [
@@ -12342,8 +12228,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_do_not_keepdims_random_expanded",
       "operators": [
@@ -12353,8 +12238,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_empty_set",
       "operators": [
@@ -12363,8 +12247,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_empty_set_expanded",
       "operators": [
@@ -12374,8 +12257,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_keepdims_example",
       "operators": [
@@ -12384,8 +12266,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_keepdims_example_expanded",
       "operators": [
@@ -12395,8 +12276,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_keepdims_random",
       "operators": [
@@ -12405,8 +12285,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_keepdims_random_expanded",
       "operators": [
@@ -12416,8 +12295,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_negative_axes_keepdims_example",
       "operators": [
@@ -12426,8 +12304,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_negative_axes_keepdims_example_expanded",
       "operators": [
@@ -12437,8 +12314,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSumSquare attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_negative_axes_keepdims_random",
       "operators": [
@@ -12447,8 +12323,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceSum attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reduce_sum_square_negative_axes_keepdims_random_expanded",
       "operators": [
@@ -15499,8 +15374,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_0",
       "operators": [
@@ -15509,8 +15383,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_0_expanded",
       "operators": [
@@ -15524,8 +15397,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_0_expanded_ver18",
       "operators": [
@@ -15539,8 +15411,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_1",
       "operators": [
@@ -15549,8 +15420,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_1_expanded",
       "operators": [
@@ -15564,8 +15434,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_1_expanded_ver18",
       "operators": [
@@ -15579,8 +15448,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_2",
       "operators": [
@@ -15589,8 +15457,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_2_expanded",
       "operators": [
@@ -15604,8 +15471,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_axis_2_expanded_ver18",
       "operators": [
@@ -15619,8 +15485,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_default_axis",
       "operators": [
@@ -15629,8 +15494,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_default_axis_expanded",
       "operators": [
@@ -15644,8 +15508,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_default_axis_expanded_ver18",
       "operators": [
@@ -15659,8 +15522,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_example",
       "operators": [
@@ -15669,8 +15531,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_example_expanded",
       "operators": [
@@ -15684,8 +15545,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_example_expanded_ver18",
       "operators": [
@@ -15699,8 +15559,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_large_number",
       "operators": [
@@ -15709,8 +15568,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_large_number_expanded",
       "operators": [
@@ -15724,8 +15582,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_large_number_expanded_ver18",
       "operators": [
@@ -15739,8 +15596,7 @@
     },
     {
       "cpu": {
-        "reason": "Softmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_negative_axis",
       "operators": [
@@ -15749,8 +15605,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_negative_axis_expanded",
       "operators": [
@@ -15764,8 +15619,7 @@
     },
     {
       "cpu": {
-        "reason": "ReduceMax attribute keepdims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_softmax_negative_axis_expanded_ver18",
       "operators": [
@@ -17191,9 +17045,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 129,
+    "passed": 275,
     "total": 1450,
-    "unsupported": 1321
+    "unsupported": 1175
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -17201,8 +17055,8 @@
     "rtol": 0.00001
   },
   "operators_in_unsupported_cpu_cases": {
-    "Abs": 11,
-    "Add": 142,
+    "Abs": 2,
+    "Add": 141,
     "AffineGrid": 4,
     "And": 47,
     "ArgMax": 16,
@@ -17226,7 +17080,7 @@
     "Col2Im": 5,
     "Compress": 4,
     "Concat": 117,
-    "Constant": 249,
+    "Constant": 220,
     "ConstantOfShape": 92,
     "Conv": 6,
     "ConvInteger": 2,
@@ -17238,13 +17092,13 @@
     "DepthToSpace": 2,
     "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 159,
+    "Div": 144,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
     "Equal": 60,
     "Erf": 3,
-    "Exp": 45,
+    "Exp": 17,
     "Expand": 2,
     "EyeLike": 3,
     "Flatten": 47,
@@ -17272,8 +17126,8 @@
     "LSTM": 4,
     "LayerNormalization": 19,
     "Less": 26,
-    "Log": 30,
-    "LogSoftmax": 41,
+    "Log": 11,
+    "LogSoftmax": 34,
     "Loop": 11,
     "LpPool": 8,
     "MatMul": 54,
@@ -17287,7 +17141,7 @@
     "Min": 20,
     "Mish": 1,
     "Mod": 60,
-    "Mul": 173,
+    "Mul": 164,
     "Neg": 40,
     "NegativeLogLikelihoodLoss": 52,
     "NonMaxSuppression": 9,
@@ -17297,7 +17151,7 @@
     "OptionalGetElement": 4,
     "OptionalHasElement": 7,
     "Pad": 12,
-    "Pow": 12,
+    "Pow": 11,
     "QLinearConv": 1,
     "QLinearMatMul": 8,
     "QuantizeLinear": 14,
@@ -17306,16 +17160,11 @@
     "RandomUniformLike": 3,
     "Range": 31,
     "Reciprocal": 38,
-    "ReduceL1": 9,
-    "ReduceL2": 9,
-    "ReduceLogSum": 5,
-    "ReduceLogSumExp": 9,
-    "ReduceMax": 41,
-    "ReduceMean": 71,
-    "ReduceMin": 13,
-    "ReduceProd": 9,
-    "ReduceSum": 92,
-    "ReduceSumSquare": 9,
+    "ReduceLogSumExp": 8,
+    "ReduceMax": 4,
+    "ReduceMean": 62,
+    "ReduceMin": 4,
+    "ReduceSum": 29,
     "RegexFullMatch": 3,
     "Relu": 2,
     "Reshape": 143,
@@ -17337,17 +17186,17 @@
     "Shrink": 2,
     "Size": 63,
     "Slice": 82,
-    "Softmax": 54,
+    "Softmax": 47,
     "SoftmaxCrossEntropyLoss": 34,
     "SpaceToDepth": 2,
     "Split": 24,
     "SplitToSequence": 3,
-    "Sqrt": 121,
+    "Sqrt": 120,
     "Squeeze": 67,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
-    "Sub": 111,
+    "Sub": 82,
     "Sum": 7,
     "Tanh": 10,
     "TfIdfVectorizer": 7,

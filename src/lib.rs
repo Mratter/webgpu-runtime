@@ -1,13 +1,19 @@
 pub mod cpu;
 pub mod ir;
 pub mod onnx;
+pub mod reduce;
 pub mod tensor;
 
 #[derive(Debug)]
-pub enum Error { Unsupported(String), Invalid(String) }
+pub enum Error {
+    Unsupported(String),
+    Invalid(String),
+}
 impl std::fmt::Display for Error {
-    fn fmt(&self, f:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {Self::Unsupported(s)|Self::Invalid(s)=>f.write_str(s)}
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Unsupported(s) | Self::Invalid(s) => f.write_str(s),
+        }
     }
 }
 impl std::error::Error for Error {}

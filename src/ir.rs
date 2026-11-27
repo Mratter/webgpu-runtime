@@ -1,8 +1,14 @@
-use crate::{Error, Result, onnx::{Attribute, Model, Node}, tensor::Tensor};
+use crate::reduce::Reduction;
+use crate::{
+    Error, Result,
+    onnx::{Attribute, Model, Node},
+    tensor::Tensor,
+};
 use std::collections::{HashMap, HashSet};
 
 #[derive(Debug, Clone, Copy)]
-pub enum Unary { Abs,
+pub enum Unary {
+    Abs,
     Acos,
     Acosh,
     Asin,
@@ -33,10 +39,12 @@ pub enum Unary { Abs,
     HardSigmoid,
     HardSwish,
     ThresholdedRelu,
-    Selu }
+    Selu,
+}
 impl Unary {
-    pub fn apply(self, x:f32, alpha:f32, beta:f32) -> f32 {
-        match self { Self::Abs => x.abs(),
+    pub fn apply(self, x: f32, alpha: f32, beta: f32) -> f32 {
+        match self {
+            Self::Abs => x.abs(),
             Self::Acos => x.acos(),
             Self::Acosh => x.acosh(),
             Self::Asin => x.asin(),
@@ -50,92 +58,251 @@ impl Unary {
             Self::Floor => x.floor(),
             Self::Log => x.ln(),
             Self::Neg => -x,
-            Self::Reciprocal => 1.0/x,
-            Self::Relu => if x < 0.0 {0.0} else {x},
+            Self::Reciprocal => 1.0 / x,
+            Self::Relu => {
+                if x < 0.0 {
+                    0.0
+                } else {
+                    x
+                }
+            }
             Self::Round => x.round_ties_even(),
-            Self::Sign => if x == 0.0 { x } else if x.is_nan() {f32::NAN} else { x.signum() },
+            Self::Sign => {
+                if x == 0.0 {
+                    x
+                } else if x.is_nan() {
+                    f32::NAN
+                } else {
+                    x.signum()
+                }
+            }
             Self::Sin => x.sin(),
             Self::Sinh => x.sinh(),
             Self::Sqrt => x.sqrt(),
             Self::Tan => x.tan(),
             Self::Tanh => x.tanh(),
-            Self::Sigmoid => if x >= 0.0 {1.0 / (1.0 + (-x).exp())} else {x.exp() / (1.0 + x.exp())},
+            Self::Sigmoid => {
+                if x >= 0.0 {
+                    1.0 / (1.0 + (-x).exp())
+                } else {
+                    x.exp() / (1.0 + x.exp())
+                }
+            }
             Self::Softplus => x.max(0.0) + (-x.abs()).exp().ln_1p(),
-            Self::Softsign => x / (1.0+x.abs()),
-            Self::Elu => if x < 0.0 {alpha*x.exp_m1()} else {x},
-            Self::LeakyRelu => if x < 0.0 {alpha*x} else {x},
-            Self::HardSigmoid => (alpha*x+beta).clamp(0.0,1.0),
-            Self::HardSwish => x*(x/6.0+0.5).clamp(0.0,1.0),
-            Self::ThresholdedRelu => if x>alpha { x } else {0.0},
-            Self::Selu => beta * if x>0.0 {x} else {alpha*x.exp_m1()}, }
+            Self::Softsign => x / (1.0 + x.abs()),
+            Self::Elu => {
+                if x < 0.0 {
+                    alpha * x.exp_m1()
+                } else {
+                    x
+                }
+            }
+            Self::LeakyRelu => {
+                if x < 0.0 {
+                    alpha * x
+                } else {
+                    x
+                }
+            }
+            Self::HardSigmoid => (alpha * x + beta).clamp(0.0, 1.0),
+            Self::HardSwish => x * (x / 6.0 + 0.5).clamp(0.0, 1.0),
+            Self::ThresholdedRelu => {
+                if x > alpha {
+                    x
+                } else {
+                    0.0
+                }
+            }
+            Self::Selu => beta * if x > 0.0 { x } else { alpha * x.exp_m1() },
+        }
     }
 }
 #[derive(Debug, Clone, Copy)]
-pub enum Binary { Add,
+pub enum Binary {
+    Add,
     Sub,
     Mul,
     Div,
     Pow,
-    PRelu }
+    PRelu,
+}
 impl Binary {
-    pub fn apply(self, a:f32,b:f32) -> f32 { match self {Self::Add => a+b,
-            Self::Sub => a-b,
-            Self::Mul => a*b,
-            Self::Div => a/b,
+    pub fn apply(self, a: f32, b: f32) -> f32 {
+        match self {
+            Self::Add => a + b,
+            Self::Sub => a - b,
+            Self::Mul => a * b,
+            Self::Div => a / b,
             Self::Pow => a.powf(b),
-            Self::PRelu => if a<0.0 {a*b} else {a}, } }
+            Self::PRelu => {
+                if a < 0.0 {
+                    a * b
+                } else {
+                    a
+                }
+            }
+        }
+    }
 }
 #[derive(Debug, Clone, Copy)]
-pub enum Compare {Equal,
+pub enum Compare {
+    Equal,
     Less,
     LessOrEqual,
     Greater,
-    GreaterOrEqual}
+    GreaterOrEqual,
+}
 impl Compare {
-    pub fn apply<T: PartialOrd>(self, a:T,b:T) -> bool {match self {
-        Self::Equal=>a==b, Self::Less=>a<b, Self::LessOrEqual=>a<=b, Self::Greater=>a>b, Self::GreaterOrEqual=>a>=b
-    }}
+    pub fn apply<T: PartialOrd>(self, a: T, b: T) -> bool {
+        match self {
+            Self::Equal => a == b,
+            Self::Less => a < b,
+            Self::LessOrEqual => a <= b,
+            Self::Greater => a > b,
+            Self::GreaterOrEqual => a >= b,
+        }
+    }
 }
 #[derive(Debug, Clone, Copy)]
-pub enum Logical {And,
+pub enum Logical {
+    And,
     Or,
-    Xor}
+    Xor,
+}
 #[derive(Debug)]
 pub enum Op {
-    Constant(Tensor), Identity, Unary(Unary, f32, f32), Binary(Binary), Compare(Compare), Logical(Logical), Not, IsNaN,
+    Reduce {
+        kind: Reduction,
+        axes: Vec<i64>,
+        keep: bool,
+        noop: bool,
+        input_axes: bool,
+    },
+    Softmax {
+        axis: i64,
+        log: bool,
+        flatten: bool,
+    },
+    Constant(Tensor),
+    Identity,
+    Unary(Unary, f32, f32),
+    Binary(Binary),
+    Compare(Compare),
+    Logical(Logical),
+    Not,
+    IsNaN,
 }
 #[derive(Debug)]
-pub struct Instruction {pub op: Op, pub inputs: Vec<String>, pub output: String}
+pub struct Instruction {
+    pub op: Op,
+    pub inputs: Vec<String>,
+    pub output: String,
+}
 pub struct Program {
-    pub inputs: Vec<String>, pub outputs: Vec<String>, pub initializers: HashMap<String,Tensor>, pub instructions: Vec<Instruction>
+    pub inputs: Vec<String>,
+    pub outputs: Vec<String>,
+    pub initializers: HashMap<String, Tensor>,
+    pub instructions: Vec<Instruction>,
 }
 
-pub(crate) fn attr<'a>(node:&'a Node, name:&str, kind:i32) -> Result<Option<&'a Attribute>> {
-    let a=node.attrs.iter().find(|a|a.name==name);
-    if a.is_some_and(|a|a.kind!=kind) {return Err(Error::Invalid(format!("{} attribute {name} type",node.op)));}
+pub(crate) fn attr<'a>(node: &'a Node, name: &str, kind: i32) -> Result<Option<&'a Attribute>> {
+    let a = node.attrs.iter().find(|a| a.name == name);
+    if a.is_some_and(|a| a.kind != kind) {
+        return Err(Error::Invalid(format!("{} attribute {name} type", node.op)));
+    }
     Ok(a)
 }
 
 impl Instruction {
-    fn lower(n:&Node, version:i64)->Result<Self> {
-        if !n.domain.is_empty() && n.domain!="ai.onnx" {return Err(Error::Unsupported(n.operator()));}
-        let (mut alpha,mut beta)=(0.0,0.0);
-        let attrs: &[&str] = match n.op.as_str() {
-            "Constant"=>&["value"],
-            "Elu"|"ThresholdedRelu"=>{alpha=1.0; &["alpha"]},
-            "LeakyRelu"=>{alpha=0.01; &["alpha"]},
-            "HardSigmoid"=>{alpha=0.2;beta=0.5; &["alpha","beta"]},
-            "Selu"=>{alpha=1.6732632;beta=1.050701; &["alpha","gamma"]},
-            _=>&[]
-        };
-        if let Some(a)=n.attrs.iter().find(|a|!attrs.contains(&a.name.as_str())) {
-            return Err(Error::Unsupported(format!("{} attribute {}", n.operator(),a.name)));
+    fn lower(n: &Node, version: i64) -> Result<Self> {
+        if !n.domain.is_empty() && n.domain != "ai.onnx" {
+            return Err(Error::Unsupported(n.operator()));
         }
-        if let Some(a)=attr(n,"alpha",1)? {alpha=a.f;}
-        for name in ["beta","gamma"] {if let Some(a)=attr(n,name,1)? {beta=a.f;}}
+        let (mut alpha, mut beta) = (0.0, 0.0);
+        let attrs: &[&str] = match n.op.as_str() {
+            s if s.starts_with("Reduce") => {
+                if version >= if s == "ReduceSum" { 13 } else { 18 } {
+                    &["keepdims", "noop_with_empty_axes"]
+                } else {
+                    &["keepdims", "axes"]
+                }
+            }
+            "Softmax" | "LogSoftmax" => &["axis"],
+            "Constant" => &["value"],
+            "Elu" | "ThresholdedRelu" => {
+                alpha = 1.0;
+                &["alpha"]
+            }
+            "LeakyRelu" => {
+                alpha = 0.01;
+                &["alpha"]
+            }
+            "HardSigmoid" => {
+                alpha = 0.2;
+                beta = 0.5;
+                &["alpha", "beta"]
+            }
+            "Selu" => {
+                alpha = 1.6732632;
+                beta = 1.050701;
+                &["alpha", "gamma"]
+            }
+            _ => &[],
+        };
+        if let Some(a) = n.attrs.iter().find(|a| !attrs.contains(&a.name.as_str())) {
+            return Err(Error::Unsupported(format!(
+                "{} attribute {}",
+                n.operator(),
+                a.name
+            )));
+        }
+        if let Some(a) = attr(n, "alpha", 1)? {
+            alpha = a.f;
+        }
+        for name in ["beta", "gamma"] {
+            if let Some(a) = attr(n, name, 1)? {
+                beta = a.f;
+            }
+        }
         let op = match n.op.as_str() {
-            "Constant"=> Op::Constant(Tensor::decode(attr(n,"value",4)?.and_then(|a|a.tensor.as_ref()).ok_or_else(||Error::Invalid("constant value missing".into()))?)?),
-            "Identity"=>Op::Identity, "Not"=>Op::Not,"IsNaN"=>Op::IsNaN,
+            "Softmax" | "LogSoftmax" => Op::Softmax {
+                axis: attr(n, "axis", 2)?.map_or(if version < 13 { 1 } else { -1 }, |a| a.i),
+                log: n.op == "LogSoftmax",
+                flatten: version < 13,
+            },
+            "ReduceSum" | "ReduceMean" | "ReduceProd" | "ReduceMax" | "ReduceMin" | "ReduceL1"
+            | "ReduceL2" | "ReduceSumSquare" | "ReduceLogSum" | "ReduceLogSumExp" => {
+                let kind = match n.op.as_str() {
+                    "ReduceSum" => Reduction::Sum,
+                    "ReduceMean" => Reduction::Mean,
+                    "ReduceProd" => Reduction::Prod,
+                    "ReduceMax" => Reduction::Max,
+                    "ReduceMin" => Reduction::Min,
+                    "ReduceL1" => Reduction::L1,
+                    "ReduceL2" => Reduction::L2,
+                    "ReduceSumSquare" => Reduction::SumSquare,
+                    "ReduceLogSum" => Reduction::LogSum,
+                    "ReduceLogSumExp" => Reduction::LogSumExp,
+                    _ => unreachable!(),
+                };
+                Op::Reduce {
+                    kind,
+                    axes: attr(n, "axes", 7)?
+                        .map(|a| a.ints.clone())
+                        .unwrap_or_default(),
+                    keep: attr(n, "keepdims", 2)?.is_none_or(|a| a.i != 0),
+                    noop: attr(n, "noop_with_empty_axes", 2)?.is_some_and(|a| a.i != 0),
+                    input_axes: version >= if n.op == "ReduceSum" { 13 } else { 18 },
+                }
+            }
+            "Constant" => Op::Constant(Tensor::decode(
+                attr(n, "value", 4)?
+                    .and_then(|a| a.tensor.as_ref())
+                    .ok_or_else(|| Error::Invalid("constant value missing".into()))?,
+            )?),
+            "Identity" => Op::Identity,
+            "Not" => Op::Not,
+            "IsNaN" => Op::IsNaN,
             "Abs" => Op::Unary(Unary::Abs, alpha, beta),
             "Acos" => Op::Unary(Unary::Acos, alpha, beta),
             "Acosh" => Op::Unary(Unary::Acosh, alpha, beta),
@@ -182,40 +349,105 @@ impl Instruction {
             "And" => Op::Logical(Logical::And),
             "Or" => Op::Logical(Logical::Or),
             "Xor" => Op::Logical(Logical::Xor),
-            _=>return Err(Error::Unsupported(n.operator())),
+            _ => return Err(Error::Unsupported(n.operator())),
         };
-        if version < 7 && matches!(op,Op::Binary(_) | Op::Compare(_) | Op::Logical(_)) {
-            return Err(Error::Unsupported(format!("{} legacy broadcasting at opset {version}",n.op)));
+        if version < 7 && matches!(op, Op::Binary(_) | Op::Compare(_) | Op::Logical(_)) {
+            return Err(Error::Unsupported(format!(
+                "{} legacy broadcasting at opset {version}",
+                n.op
+            )));
         }
-        let arity=match op {Op::Constant(_)=>0,Op::Binary(_) | Op::Compare(_) | Op::Logical(_)=>2,_=>1};
-        if n.inputs.len()!=arity || n.outputs.len()!=1 || n.outputs[0].is_empty() {
-            return Err(Error::Invalid(format!("{} arity",n.op)));
+        let mut inputs = n.inputs.clone();
+        if matches!(
+            op,
+            Op::Reduce {
+                input_axes: true,
+                ..
+            }
+        ) && inputs.len() == 2
+            && inputs[1].is_empty()
+        {
+            inputs.pop();
         }
-        Ok(Self {op, inputs:n.inputs.clone(), output:n.outputs[0].clone()})
+        let arity = match op {
+            Op::Constant(_) => 0..=0,
+            Op::Binary(_) | Op::Compare(_) | Op::Logical(_) => 2..=2,
+            Op::Reduce {
+                input_axes: true, ..
+            } => 1..=2,
+            _ => 1..=1,
+        };
+        if !arity.contains(&inputs.len()) || n.outputs.len() != 1 || n.outputs[0].is_empty() {
+            return Err(Error::Invalid(format!("{} arity", n.op)));
+        }
+        Ok(Self {
+            op,
+            inputs,
+            output: n.outputs[0].clone(),
+        })
     }
 }
 
 impl Program {
-    pub fn load(model:&Model) -> Result<Self> {
-        let graph=model.graph.as_ref().ok_or_else(||Error::Invalid("missing graph".into()))?;
-        let mut instructions=Vec::new();
+    pub fn load(model: &Model) -> Result<Self> {
+        let graph = model
+            .graph
+            .as_ref()
+            .ok_or_else(|| Error::Invalid("missing graph".into()))?;
+        let mut instructions = Vec::new();
         for n in &graph.nodes {
-            let version=model.opsets.iter().find(|s|s.domain==n.domain).ok_or_else(||Error::Invalid(format!("missing opset for {}",n.operator())))?.version;
-            instructions.push(Instruction::lower(n,version)?);
+            let version = model
+                .opsets
+                .iter()
+                .find(|s| s.domain == n.domain)
+                .ok_or_else(|| Error::Invalid(format!("missing opset for {}", n.operator())))?
+                .version;
+            instructions.push(Instruction::lower(n, version)?);
         }
-        let mut initializers=HashMap::new();
+        let mut initializers = HashMap::new();
         for p in &graph.initializers {
-            if initializers.insert(p.name.clone(), Tensor::decode(p)?).is_some() {return Err(Error::Invalid("duplicate initializer".into()));}
+            if initializers
+                .insert(p.name.clone(), Tensor::decode(p)?)
+                .is_some()
+            {
+                return Err(Error::Invalid("duplicate initializer".into()));
+            }
         }
-        if graph.inputs.iter().chain(&graph.outputs).any(|v|v.ty.as_ref().is_none_or(|t| t.tensor.is_none())) { return Err(Error::Unsupported("non-tensor graph value".into())); }
-        let inputs:Vec<_>=graph.inputs.iter().filter(|v|!initializers.contains_key(&v.name)).map(|v|v.name.clone()).collect();
-        let outputs:Vec<_>=graph.outputs.iter().map(|v|v.name.clone()).collect();
-        let mut names:HashSet<_>=initializers.keys().chain(&inputs).collect();
-        if names.len()!=initializers.len()+inputs.len() {return Err(Error::Invalid("duplicate graph input".into()));}
+        if graph
+            .inputs
+            .iter()
+            .chain(&graph.outputs)
+            .any(|v| v.ty.as_ref().is_none_or(|t| t.tensor.is_none()))
+        {
+            return Err(Error::Unsupported("non-tensor graph value".into()));
+        }
+        let inputs: Vec<_> = graph
+            .inputs
+            .iter()
+            .filter(|v| !initializers.contains_key(&v.name))
+            .map(|v| v.name.clone())
+            .collect();
+        let outputs: Vec<_> = graph.outputs.iter().map(|v| v.name.clone()).collect();
+        let mut names: HashSet<_> = initializers.keys().chain(&inputs).collect();
+        if names.len() != initializers.len() + inputs.len() {
+            return Err(Error::Invalid("duplicate graph input".into()));
+        }
         for n in &instructions {
-            if n.inputs.iter().any(|name|!names.contains(name)) || !names.insert(&n.output) {return Err(Error::Invalid(format!("invalid graph edges at {}",n.output)));}
+            if n.inputs.iter().any(|name| !names.contains(name)) || !names.insert(&n.output) {
+                return Err(Error::Invalid(format!(
+                    "invalid graph edges at {}",
+                    n.output
+                )));
+            }
         }
-        if outputs.iter().any(|name|!names.contains(name)) {return Err(Error::Invalid("undefined graph output".into()));}
-        Ok(Self {inputs, outputs, initializers, instructions})
+        if outputs.iter().any(|name| !names.contains(name)) {
+            return Err(Error::Invalid("undefined graph output".into()));
+        }
+        Ok(Self {
+            inputs,
+            outputs,
+            initializers,
+            instructions,
+        })
     }
 }
