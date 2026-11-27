@@ -39,8 +39,30 @@ pub struct Value {
 
 #[derive(Clone, PartialEq, Message)]
 pub struct ValueType {
-    #[prost(bytes = "vec", optional, tag = "1")]
-    pub tensor: Option<Vec<u8>>,
+    #[prost(message, optional, tag = "1")]
+    pub tensor: Option<TensorType>,
+}
+
+#[derive(Clone, PartialEq, Message)]
+pub struct TensorType {
+    #[prost(int32, tag = "1")]
+    pub dtype: i32,
+    #[prost(message, optional, tag = "2")]
+    pub shape: Option<Shape>,
+}
+
+#[derive(Clone, PartialEq, Message)]
+pub struct Shape {
+    #[prost(message, repeated, tag = "1")]
+    pub dims: Vec<Dimension>,
+}
+
+#[derive(Clone, PartialEq, Message)]
+pub struct Dimension {
+    #[prost(int64, optional, tag = "1")]
+    pub fixed: Option<i64>,
+    #[prost(string, optional, tag = "2")]
+    pub symbol: Option<String>,
 }
 
 #[derive(Clone, PartialEq, Message)]

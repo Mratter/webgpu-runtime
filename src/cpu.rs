@@ -11,6 +11,49 @@ impl Program {
         }
         let mut values = self.initializers.clone();
         values.extend(self.inputs.iter().cloned().zip(inputs));
+        let mut symbols = std::collections::HashMap::new();
+        for declaration in &self.declarations {
+            let tensor = &values[&declaration.name];
+            tensor.validate()?;
+            let spec = declaration
+                .ty
+                .as_ref()
+                .and_then(|ty| ty.tensor.as_ref())
+                .expect("validated tensor declaration");
+            if spec.dtype != tensor.data.dtype() {
+                return Err(Error::Invalid(format!(
+                    "{} expects tensor type {}",
+                    declaration.name, spec.dtype
+                )));
+            }
+            if let Some(shape) = &spec.shape {
+                if shape.dims.len() != tensor.shape.len() {
+                    return Err(Error::Invalid(format!(
+                        "{} input rank mismatch",
+                        declaration.name
+                    )));
+                }
+                for (axis, (dim, &actual)) in shape.dims.iter().zip(&tensor.shape).enumerate() {
+                    let fixed_mismatch =
+                        dim.fixed.is_some_and(|n| usize::try_from(n) != Ok(actual));
+                    let symbol_mismatch = dim
+                        .symbol
+                        .as_ref()
+                        .filter(|s| !s.is_empty())
+                        .is_some_and(|s| {
+                            symbols
+                                .insert(s, actual)
+                                .is_some_and(|previous| previous != actual)
+                        });
+                    if fixed_mismatch || symbol_mismatch {
+                        return Err(Error::Invalid(format!(
+                            "{} dimension {axis} mismatch",
+                            declaration.name
+                        )));
+                    }
+                }
+            }
+        }
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let value = evaluate(&n.op, &args)?;
@@ -21,6 +64,57 @@ impl Program {
             .iter()
             .map(|name| values[name].clone())
             .collect())
+    }
+}
+
+#[test]
+fn input_contract_is_checked_before_execution() {
+    use crate::onnx::*;
+    let dim = Dimension {
+        symbol: Some("N".into()),
+        ..Default::default()
+    };
+    let input = Value {
+        name: "X".into(),
+        ty: Some(ValueType {
+            tensor: Some(TensorType {
+                dtype: 1,
+                shape: Some(Shape {
+                    dims: vec![dim.clone(), dim],
+                }),
+            }),
+        }),
+    };
+    let graph = Graph {
+        inputs: vec![input.clone()],
+        outputs: vec![input],
+        ..Default::default()
+    };
+    let model = Model {
+        graph: Some(graph),
+        ..Default::default()
+    };
+    let p = Program::load(&model).unwrap();
+    let x = Tensor {
+        shape: vec![2, 2],
+        data: Data::F32(vec![1.0; 4]),
+    };
+    assert_eq!(p.run(vec![x.clone()]).unwrap(), [x]);
+    for bad in [
+        Tensor {
+            shape: vec![1, 2],
+            data: Data::F32(vec![1.0; 2]),
+        },
+        Tensor {
+            shape: vec![2, 2],
+            data: Data::I32(vec![1; 4]),
+        },
+        Tensor {
+            shape: vec![2, 2],
+            data: Data::F32(vec![]),
+        },
+    ] {
+        assert!(p.run(vec![bad]).is_err());
     }
 }
 

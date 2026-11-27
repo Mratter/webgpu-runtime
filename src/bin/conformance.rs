@@ -78,19 +78,19 @@ fn fixture(set: &Path, prefix: &str, i: usize) -> Result<Tensor> {
 fn evaluate(model: &Model, dir: &Path) -> Result<Outcome> {
     let program = Program::load(model)?;
     let sets = directories(dir)?;
-    if sets.is_empty() || program.outputs.is_empty() {
+    if sets.is_empty() || program.output_names().is_empty() {
         return Err("missing dataset or graph output".into());
     }
     for set in sets {
         let files = fs::read_dir(&set)?.collect::<std::io::Result<Vec<_>>>()?;
-        if files.len() != program.inputs.len() + program.outputs.len() {
+        if files.len() != program.input_names().len() + program.output_names().len() {
             return Err(format!("fixture count in {}", set.display()).into());
         }
-        let inputs = (0..program.inputs.len())
+        let inputs = (0..program.input_names().len())
             .map(|i| fixture(&set, "input", i))
             .collect::<Result<_>>()?;
         let outputs = program.run(inputs)?;
-        if outputs.len() != program.outputs.len() {
+        if outputs.len() != program.output_names().len() {
             return Err("output count mismatch".into());
         }
         for (i, actual) in outputs.iter().enumerate() {

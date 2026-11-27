@@ -240,10 +240,11 @@ pub struct Instruction {
     pub output: String,
 }
 pub struct Program {
-    pub inputs: Vec<String>,
-    pub outputs: Vec<String>,
-    pub initializers: HashMap<String, Tensor>,
-    pub instructions: Vec<Instruction>,
+    pub(crate) inputs: Vec<String>,
+    pub(crate) outputs: Vec<String>,
+    pub(crate) declarations: Vec<crate::onnx::Value>,
+    pub(crate) initializers: HashMap<String, Tensor>,
+    pub(crate) instructions: Vec<Instruction>,
 }
 
 pub(crate) fn attr<'a>(node: &'a Node, name: &str, kind: i32) -> Result<Option<&'a Attribute>> {
@@ -582,6 +583,12 @@ impl Instruction {
 }
 
 impl Program {
+    pub fn input_names(&self) -> &[String] {
+        &self.inputs
+    }
+    pub fn output_names(&self) -> &[String] {
+        &self.outputs
+    }
     pub fn load(model: &Model) -> Result<Self> {
         let graph = model
             .graph
@@ -639,6 +646,7 @@ impl Program {
         Ok(Self {
             inputs,
             outputs,
+            declarations: graph.inputs.clone(),
             initializers,
             instructions,
         })

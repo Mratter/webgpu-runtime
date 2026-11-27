@@ -129,7 +129,14 @@ impl Tensor {
             }
             (dtype, _) => return Err(Error::Unsupported(format!("tensor data type {dtype}"))),
         };
-        let len = match &data {
+        let tensor = Self { shape, data };
+        tensor.validate()?;
+        Ok(tensor)
+    }
+
+    pub(crate) fn validate(&self) -> Result<()> {
+        let size = volume(&self.shape)?;
+        let len = match &self.data {
             Data::F32(v) => v.len(),
             Data::I64(v) => v.len(),
             Data::I32(v) => v.len(),
@@ -140,7 +147,7 @@ impl Tensor {
                 "tensor has {len} values, expected {size}"
             )));
         }
-        Ok(Self { shape, data })
+        Ok(())
     }
 }
 
