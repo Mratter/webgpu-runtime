@@ -201,6 +201,14 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Trilu {
+        upper: bool,
+    },
+    Split {
+        axis: i64,
+        lengths: Option<Vec<i64>>,
+        allow_tail: bool,
+    },
     Tile,
     Range,
     ArgExtreme {
@@ -341,6 +349,10 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Trilu" => &["upper"],
+            "Split" if version >= 18 => &["axis", "num_outputs"],
+            "Split" if version >= 13 => &["axis"],
+            "Split" => &["axis", "split"],
             "ArgMax" | "ArgMin" => &["axis", "keepdims", "select_last_index"],
             "Mod" => &["fmod"],
             "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
@@ -422,6 +434,23 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Trilu" => Op::Trilu {
+                upper: attr(n, "upper", 2)?.is_none_or(|a| a.i != 0),
+            },
+            "Split" => {
+                let count = attr(n, "num_outputs", 2)?.map(|a| a.i);
+                let split_input = n.inputs.get(1).is_some_and(|s| !s.is_empty());
+                if (version >= 18 && (split_input == count.is_some()))
+                    || count.is_some_and(|v| usize::try_from(v) != Ok(n.outputs.len()))
+                {
+                    return Err(Error::Invalid("Split num_outputs or sizes input".into()));
+                }
+                Op::Split {
+                    axis: attr(n, "axis", 2)?.map_or(0, |a| a.i),
+                    lengths: attr(n, "split", 7)?.map(|a| a.ints.clone()),
+                    allow_tail: count.is_some(),
+                }
+            }
             "Tile" => Op::Tile,
             "Range" => Op::Range,
             "ArgMax" | "ArgMin" => Op::ArgExtreme {
@@ -646,6 +675,12 @@ impl Instruction {
             )));
         }
         let mut inputs = n.inputs.clone();
+        if matches!(op, Op::Trilu { .. } | Op::Split { .. })
+            && inputs.len() == 2
+            && inputs[1].is_empty()
+        {
+            inputs.pop();
+        }
         if matches!(op, Op::Slice { .. }) {
             if inputs[..3].iter().any(String::is_empty) {
                 return Err(Error::Invalid("missing Slice input".into()));
@@ -676,6 +711,8 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Trilu { .. } => 1..=2,
+            Op::Split { .. } if version >= 13 => 1..=2,
             Op::Range => 3..=3,
             Op::Tile => 2..=2,
             Op::Variadic { .. } => 1..=usize::MAX,
@@ -709,6 +746,7 @@ impl Instruction {
             _ => 1..=1,
         };
         let output_arity = match op {
+            Op::Split { .. } => 1..=usize::MAX,
             Op::Loss {
                 from_logits: true, ..
             } => 1..=2,

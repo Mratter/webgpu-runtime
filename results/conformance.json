@@ -822,8 +822,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_3d_causal_expanded",
       "operators": [
@@ -912,8 +911,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_3d_diff_heads_sizes_causal_expanded",
       "operators": [
@@ -1178,8 +1176,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_3d_gqa_causal_expanded",
       "operators": [
@@ -1729,8 +1726,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_4d_causal_expanded",
       "operators": [
@@ -1819,8 +1815,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_4d_diff_heads_sizes_causal_expanded",
       "operators": [
@@ -2085,8 +2080,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_attention_4d_gqa_causal_expanded",
       "operators": [
@@ -13191,8 +13185,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_3d_input_expanded",
       "operators": [
@@ -13214,8 +13207,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_expanded",
       "operators": [
@@ -13248,8 +13240,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_interleaved_expanded",
       "operators": [
@@ -13282,8 +13273,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_no_position_ids_expanded",
       "operators": [
@@ -13315,8 +13305,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_no_position_ids_interleaved_expanded",
       "operators": [
@@ -13348,8 +13337,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_no_position_ids_rotary_dim_expanded",
       "operators": [
@@ -13381,8 +13369,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_with_interleaved_rotary_dim_expanded",
       "operators": [
@@ -13414,8 +13401,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rotary_embedding_with_rotary_dim_expanded",
       "operators": [
@@ -15315,8 +15301,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute num_outputs",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_1d_uneven_split_opset18",
       "operators": [
@@ -15325,8 +15310,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_2d_uneven_split_opset18",
       "operators": [
@@ -15335,8 +15319,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_1d_opset13",
       "operators": [
@@ -15345,8 +15328,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_1d_opset18",
       "operators": [
@@ -15355,8 +15337,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_2d",
       "operators": [
@@ -15365,8 +15346,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_2d_opset13",
       "operators": [
@@ -15375,8 +15355,7 @@
     },
     {
       "cpu": {
-        "reason": "Split",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_default_axis_opset13",
       "operators": [
@@ -15385,8 +15364,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute num_outputs",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_equal_parts_default_axis_opset18",
       "operators": [
@@ -15425,8 +15403,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_1d_opset13",
       "operators": [
@@ -15435,8 +15412,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_1d_opset18",
       "operators": [
@@ -15445,8 +15421,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_2d_opset13",
       "operators": [
@@ -15455,8 +15430,7 @@
     },
     {
       "cpu": {
-        "reason": "Split attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_2d_opset18",
       "operators": [
@@ -15465,8 +15439,7 @@
     },
     {
       "cpu": {
-        "reason": "Split",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_default_axis_opset13",
       "operators": [
@@ -15475,8 +15448,7 @@
     },
     {
       "cpu": {
-        "reason": "Split",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_variable_parts_default_axis_opset18",
       "operators": [
@@ -15485,8 +15457,7 @@
     },
     {
       "cpu": {
-        "reason": "Split",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_zero_size_splits_opset13",
       "operators": [
@@ -15495,8 +15466,7 @@
     },
     {
       "cpu": {
-        "reason": "Split",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_split_zero_size_splits_opset18",
       "operators": [
@@ -16175,8 +16145,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril",
       "operators": [
@@ -16185,8 +16154,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_neg",
       "operators": [
@@ -16195,8 +16163,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_one_row_neg",
       "operators": [
@@ -16205,8 +16172,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_out_neg",
       "operators": [
@@ -16215,8 +16181,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_out_pos",
       "operators": [
@@ -16225,8 +16190,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_pos",
       "operators": [
@@ -16235,8 +16199,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_square",
       "operators": [
@@ -16245,8 +16208,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_square_neg",
       "operators": [
@@ -16255,8 +16217,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu attribute upper",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_tril_zero",
       "operators": [
@@ -16265,8 +16226,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu",
       "operators": [
@@ -16275,8 +16235,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_neg",
       "operators": [
@@ -16285,8 +16244,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_one_row",
       "operators": [
@@ -16295,8 +16253,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_out_neg_out",
       "operators": [
@@ -16305,8 +16262,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_out_pos",
       "operators": [
@@ -16315,8 +16271,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_pos",
       "operators": [
@@ -16325,8 +16280,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_square",
       "operators": [
@@ -16335,8 +16289,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_square_neg",
       "operators": [
@@ -16345,8 +16298,7 @@
     },
     {
       "cpu": {
-        "reason": "Trilu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_triu_zero",
       "operators": [
@@ -16589,9 +16541,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 731,
+    "passed": 779,
     "total": 1450,
-    "unsupported": 719
+    "unsupported": 671
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -16599,9 +16551,8 @@
     "rtol": 0.00001
   },
   "operators_in_unsupported_cpu_cases": {
-    "Add": 25,
+    "Add": 11,
     "AffineGrid": 4,
-    "And": 6,
     "Attention": 47,
     "AveragePool": 20,
     "Bernoulli": 3,
@@ -16611,7 +16562,7 @@
     "BitwiseOr": 4,
     "BitwiseXor": 4,
     "BlackmanWindow": 2,
-    "Cast": 97,
+    "Cast": 83,
     "CastLike": 33,
     "Ceil": 2,
     "Celu": 1,
@@ -16619,9 +16570,9 @@
     "Clip": 15,
     "Col2Im": 5,
     "Compress": 4,
-    "Concat": 24,
-    "Constant": 35,
-    "ConstantOfShape": 10,
+    "Concat": 10,
+    "Constant": 21,
+    "ConstantOfShape": 4,
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "CumSum": 7,
@@ -16630,16 +16581,16 @@
     "DepthToSpace": 2,
     "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 28,
+    "Div": 14,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
-    "Equal": 12,
+    "Equal": 6,
     "Erf": 3,
     "Exp": 9,
     "EyeLike": 3,
     "GRU": 4,
-    "Gather": 8,
+    "Gather": 3,
     "GatherND": 3,
     "Gelu": 4,
     "GlobalAveragePool": 2,
@@ -16650,7 +16601,7 @@
     "HammingWindow": 2,
     "HannWindow": 2,
     "Hardmax": 7,
-    "Identity": 18,
+    "Identity": 6,
     "If": 7,
     "ImageDecoder": 9,
     "InstanceNormalization": 2,
@@ -16662,7 +16613,7 @@
     "Log": 9,
     "Loop": 11,
     "LpPool": 8,
-    "MatMul": 10,
+    "MatMul": 4,
     "MatMulInteger": 1,
     "Max": 17,
     "MaxPool": 19,
@@ -16671,11 +16622,10 @@
     "MelWeightMatrix": 1,
     "Min": 11,
     "Mish": 1,
-    "Mod": 14,
-    "Mul": 21,
+    "Mod": 8,
+    "Mul": 7,
     "NonMaxSuppression": 9,
     "NonZero": 1,
-    "Not": 6,
     "OneHot": 4,
     "OptionalGetElement": 4,
     "OptionalHasElement": 7,
@@ -16693,7 +16643,7 @@
     "ReduceSum": 9,
     "RegexFullMatch": 3,
     "Relu": 2,
-    "Reshape": 18,
+    "Reshape": 4,
     "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -16708,30 +16658,25 @@
     "SequenceInsert": 2,
     "SequenceLength": 6,
     "SequenceMap": 6,
-    "Shape": 20,
+    "Shape": 6,
     "Shrink": 2,
     "Size": 4,
-    "Slice": 18,
-    "Softmax": 6,
+    "Slice": 10,
     "SpaceToDepth": 2,
-    "Split": 24,
     "SplitToSequence": 3,
-    "Sqrt": 8,
-    "Squeeze": 6,
+    "Sqrt": 2,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
-    "Sub": 20,
+    "Sub": 12,
     "Sum": 2,
     "TfIdfVectorizer": 7,
-    "Tile": 6,
     "TopK": 7,
-    "Transpose": 17,
-    "Trilu": 24,
+    "Transpose": 4,
     "Unique": 6,
-    "Unsqueeze": 12,
+    "Unsqueeze": 4,
     "Upsample": 1,
-    "Where": 8,
+    "Where": 2,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,
     "ai.onnx.ml::LabelEncoder": 4,

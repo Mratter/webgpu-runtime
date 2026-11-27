@@ -57,6 +57,18 @@ impl Program {
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let outputs = match n.op {
+                Op::Split {
+                    axis,
+                    ref lengths,
+                    allow_tail,
+                } => {
+                    let sizes = if let Some(t) = args.get(1) {
+                        Some(crate::shape::int_vector(t)?)
+                    } else {
+                        lengths.as_deref()
+                    };
+                    crate::index::split(args[0], axis, sizes, n.outputs.len(), allow_tail)?
+                }
                 Op::Loss {
                     ref aggregate,
                     ignore,
@@ -187,6 +199,7 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Trilu { upper } => return crate::index::trilu(a, args.get(1).copied(), *upper),
         Op::Tile => return crate::index::tile(a, args[1]),
         Op::Range => return crate::index::range(args),
         Op::ArgExtreme {

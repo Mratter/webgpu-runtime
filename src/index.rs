@@ -5,6 +5,113 @@ use crate::{
     tensor::{Data, Tensor, volume},
 };
 
+// ONNX function expansions also pass one-element vectors as scalar arguments.
+fn scalar_argument(shape: &[usize]) -> bool {
+    matches!(shape, [] | [1])
+}
+
+pub fn trilu(t: &Tensor, k: Option<&Tensor>, upper: bool) -> Result<Tensor> {
+    let [.., rows, cols] = t.shape.as_slice() else {
+        return Err(Error::Invalid("Trilu requires rank >= 2".into()));
+    };
+    let k = match k {
+        None => 0,
+        Some(Tensor {
+            shape,
+            data: Data::I64(v),
+        }) if scalar_argument(shape) => v[0],
+        _ => {
+            return Err(Error::Invalid(
+                "Trilu diagonal must be an int64 scalar".into(),
+            ));
+        }
+    };
+    let mask = |i: usize| {
+        let diag = (i % cols) as i128 - (i / cols % rows) as i128;
+        if upper {
+            diag >= i128::from(k)
+        } else {
+            diag <= i128::from(k)
+        }
+    };
+    fn masked<T: Copy + Default>(values: &[T], mask: impl Fn(usize) -> bool) -> Vec<T> {
+        values
+            .iter()
+            .enumerate()
+            .map(|(i, &x)| if mask(i) { x } else { T::default() })
+            .collect()
+    }
+    let data = match &t.data {
+        Data::F32(v) => Data::F32(masked(v, mask)),
+        Data::I64(v) => Data::I64(masked(v, mask)),
+        Data::I32(v) => Data::I32(masked(v, mask)),
+        Data::Bool(v) => Data::Bool(masked(v, mask)),
+    };
+    Ok(Tensor {
+        shape: t.shape.clone(),
+        data,
+    })
+}
+
+pub fn split(
+    t: &Tensor,
+    axis_index: i64,
+    lengths: Option<&[i64]>,
+    outputs: usize,
+    allow_tail: bool,
+) -> Result<Vec<Tensor>> {
+    let d = axis(axis_index, t.shape.len())?;
+    let width = t.shape[d];
+    let lengths = if let Some(lengths) = lengths {
+        if lengths.len() != outputs {
+            return Err(Error::Invalid("Split length count".into()));
+        }
+        lengths
+            .iter()
+            .map(|&n| usize::try_from(n).map_err(|_| Error::Invalid("negative split size".into())))
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        if !allow_tail && !width.is_multiple_of(outputs) {
+            return Err(Error::Invalid("uneven equal split".into()));
+        }
+        let chunk = width.div_ceil(outputs);
+        let last = chunk
+            .checked_mul(outputs - 1)
+            .and_then(|prefix| width.checked_sub(prefix))
+            .ok_or_else(|| Error::Invalid("too many Split chunks".into()))?;
+        let mut sizes = vec![chunk; outputs];
+        sizes[outputs - 1] = last;
+        sizes
+    };
+    if lengths
+        .iter()
+        .try_fold(0usize, |prev, &n| prev.checked_add(n))
+        != Some(width)
+    {
+        return Err(Error::Invalid(
+            "Split lengths do not sum to dimension".into(),
+        ));
+    }
+    let inner = volume(&t.shape[d + 1..])?;
+    let mut start = 0;
+    let mut out = Vec::new();
+    for n in lengths {
+        let mut shape = t.shape.clone();
+        shape[d] = n;
+        let size = volume(&shape)?;
+        let map = (0..size).map(|i| {
+            let pos = i / inner;
+            (pos / n * width + start + pos % n) * inner + i % inner
+        });
+        out.push(Tensor {
+            data: t.data.select(map),
+            shape,
+        });
+        start += n;
+    }
+    Ok(out)
+}
+
 pub fn tile(t: &Tensor, repeats: &Tensor) -> Result<Tensor> {
     let repeats = int_vector(repeats)?;
     if repeats.len() != t.shape.len() {
@@ -98,8 +205,7 @@ fn integer_range(start: i64, end: i64, delta: i64) -> Result<impl ExactSizeItera
 }
 
 pub fn range(args: &[&Tensor]) -> Result<Tensor> {
-    // ONNX function expansions also pass one-element vectors as scalar arguments.
-    if args.iter().any(|t| !matches!(t.shape.as_slice(), [] | [1])) {
+    if args.iter().any(|t| !scalar_argument(&t.shape)) {
         return Err(Error::Invalid(
             "Range requires a scalar or singleton vector per input".into(),
         ));
