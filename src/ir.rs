@@ -171,6 +171,7 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Conv(crate::conv::Conv),
     MatMul,
     Gemm {
         trans_a: bool,
@@ -247,6 +248,14 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Conv" => &[
+                "kernel_shape",
+                "pads",
+                "strides",
+                "dilations",
+                "group",
+                "auto_pad",
+            ],
             "Gemm" if version >= 7 => {
                 alpha = 1.0;
                 beta = 1.0;
@@ -302,6 +311,7 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Conv" => Op::Conv(crate::conv::Conv::load(n)?),
             "MatMul" => Op::MatMul,
             "Gemm" if version >= 7 => Op::Gemm {
                 trans_a: attr(n, "transA", 2)?.is_some_and(|a| a.i != 0),
@@ -422,7 +432,8 @@ impl Instruction {
             )));
         }
         let mut inputs = n.inputs.clone();
-        if matches!(op, Op::Gemm { .. }) && inputs.len() == 3 && inputs[2].is_empty() {
+        if matches!(op, Op::Gemm { .. } | Op::Conv(_)) && inputs.len() == 3 && inputs[2].is_empty()
+        {
             inputs.pop();
         }
         if matches!(
@@ -442,7 +453,7 @@ impl Instruction {
         }
         let arity = match op {
             Op::MatMul => 2..=2,
-            Op::Gemm { .. } => 2..=3,
+            Op::Gemm { .. } | Op::Conv(_) => 2..=3,
             Op::Reshape { .. }
             | Op::Expand
             | Op::Squeeze {

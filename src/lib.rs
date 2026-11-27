@@ -1,3 +1,4 @@
+mod conv;
 pub mod cpu;
 pub mod ir;
 pub mod matrix;

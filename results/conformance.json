@@ -2889,8 +2889,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_basic_conv_with_padding",
       "operators": [
@@ -2899,8 +2898,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_basic_conv_without_padding",
       "operators": [
@@ -4898,8 +4896,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_conv_with_autopad_same",
       "operators": [
@@ -4908,8 +4905,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_conv_with_strides_and_asymmetric_padding",
       "operators": [
@@ -4918,8 +4914,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_conv_with_strides_no_padding",
       "operators": [
@@ -4928,8 +4923,7 @@
     },
     {
       "cpu": {
-        "reason": "Conv attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_conv_with_strides_padding",
       "operators": [
@@ -16982,9 +16976,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 338,
+    "passed": 344,
     "total": 1450,
-    "unsupported": 1112
+    "unsupported": 1106
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -17019,7 +17013,6 @@
     "Concat": 117,
     "Constant": 220,
     "ConstantOfShape": 92,
-    "Conv": 6,
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "Cos": 6,

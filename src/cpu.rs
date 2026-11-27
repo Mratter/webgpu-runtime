@@ -34,6 +34,7 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Conv(conv) => return conv.run(args),
         Op::MatMul => return crate::matrix::matmul(a, args[1]),
         Op::Gemm {
             trans_a,
