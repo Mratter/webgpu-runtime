@@ -28,6 +28,7 @@ pub struct Gpu {
     queue: wgpu::Queue,
     pipelines: RefCell<HashMap<String, wgpu::ComputePipeline>>,
     pub adapter: String,
+    dispatched: std::cell::Cell<u64>,
 }
 
 #[derive(Clone)]
@@ -69,6 +70,10 @@ impl Value {
 }
 
 impl Gpu {
+    pub fn dispatch_count(&self) -> u64 {
+        self.dispatched.get()
+    }
+
     pub async fn new() -> Result<Self> {
         let instance = wgpu::Instance::default();
         let adapter = instance
@@ -96,6 +101,7 @@ impl Gpu {
             device,
             queue,
             pipelines: Default::default(),
+            dispatched: Default::default(),
             adapter: format!("{} ({:?}, {:?})", info.name, info.backend, info.device_type),
         })
     }
@@ -290,6 +296,7 @@ impl Gpu {
                 pass.dispatch_workgroups(gx as u32, gy as u32, 1);
             }
             self.queue.submit([encoder.finish()]);
+            self.dispatched.set(self.dispatched.get() + 1);
         }
         out.buffer = Some(buf);
         Ok(out)

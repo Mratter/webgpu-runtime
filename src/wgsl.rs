@@ -88,6 +88,61 @@ pub(crate) fn execute(
                 format!("let x=a0[{x}]; let y=a1[{y}]; dst[i]={expr};"),
             )
         }
+        Op::Tile => {
+            let repeats = args[1].int_vector()?;
+            if repeats.len() != a.shape.len() {
+                return Err(Error::Invalid("Tile repeats rank".into()));
+            }
+            let mut shape = Vec::new();
+            for (&d, &n) in a.shape.iter().zip(repeats) {
+                shape.push(
+                    usize::try_from(n)
+                        .ok()
+                        .and_then(|n| d.checked_mul(n))
+                        .ok_or_else(|| Error::Invalid("Tile dimension".into()))?,
+                );
+            }
+            let mut terms = vec!["0u".to_owned()];
+            for (d, &width) in a.shape.iter().enumerate() {
+                let step = volume(&shape[d + 1..])?.max(1);
+                let stride = volume(&a.shape[d + 1..])?;
+                terms.push(format!("(i/{step}u%{}u)*{stride}u", width.max(1)));
+            }
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words()],
+                    shape,
+                    &format!("dst[i]=a0[{}];", terms.join("+")),
+                )?
+                .with_dtype(a.dtype));
+        }
+        Op::Variadic { binary, mean } => {
+            if args.iter().any(|v| v.dtype != 1) {
+                return Err(Error::Unsupported("GPU variadic type".into()));
+            }
+            let mut shape = a.shape.clone();
+            for v in &args[1..] {
+                shape = broadcast(&shape, &v.shape)?;
+            }
+            let mut expr = String::new();
+            for (j, v) in args.iter().enumerate() {
+                let val = format!("a{j}[{}]", index(&v.shape, &shape, "i")?);
+                expr = if j == 0 {
+                    val
+                } else {
+                    match binary {
+                        Binary::Max => format!("max({expr},{val})"),
+                        Binary::Min => format!("min({expr},{val})"),
+                        Binary::Add => format!("({expr}+{val})"),
+                        _ => return Err(Error::Unsupported("GPU variadic op".into())),
+                    }
+                };
+            }
+            if *mean {
+                expr = format!("{expr}/f32({}u)", args.len());
+            }
+            (shape, format!("dst[i]={expr};"))
+        }
         Op::Gemm {
             trans_a,
             trans_b,
@@ -436,7 +491,12 @@ pub(crate) fn execute(
                 L2 => ("0.0", "acc+=x*x;", "sqrt(acc)".into()),
                 SumSquare => ("0.0", "acc+=x*x;", "acc".into()),
                 LogSum => ("0.0", "acc+=x;", "log(acc)".into()),
-                LogSumExp => return Err(Error::Unsupported("GPU ReduceLogSumExp".into())),
+                LogSumExp => {
+                    let body = format!(
+                        "let base={base};var peak=from_bits(0xff800000u);for(var k=0u;k<{count}u;k++){{peak=max(peak,a0[base+({j})]);}}var acc=0.;for(var k=0u;k<{count}u;k++){{acc+=exp(a0[base+({j})]-peak);}}dst[i]=select(peak+log(acc),peak,abs(peak)==from_bits(0x7f800000u));"
+                    );
+                    return gpu.dispatch(&args[..1], shape, &body);
+                }
             };
             return gpu.dispatch(&args[..1],shape,&format!("let base={base};var acc={init};for(var k=0u;k<{count}u;k++){{let x=a0[base+({j})];{update}}}dst[i]={end};"));
         }

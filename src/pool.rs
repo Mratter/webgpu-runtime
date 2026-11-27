@@ -32,24 +32,29 @@ pub(crate) fn pool(
     let taps = volume(kernel)?;
     let mut values = Vec::with_capacity(size);
     let mut locations = Vec::new();
-    let data = match &x.data {
-        Data::F32(v) => v,
-        _ => return Err(Error::Unsupported("pool input type".into())),
+    let value = |i: usize| match &x.data {
+        Data::F32(v) => f64::from(v[i]),
+        Data::F16(v) => v[i].to_f64(),
+        Data::F64(v) => v[i],
+        _ => unreachable!(),
     };
+    if !matches!(x.data, Data::F32(_) | Data::F16(_) | Data::F64(_)) {
+        return Err(Error::Unsupported("pool input type".into()));
+    }
     for i in 0..size {
         let base = i / output_plane * input_plane;
-        let mut best = f32::NEG_INFINITY;
+        let mut best = f64::NEG_INFINITY;
         let mut index = 0;
         let mut sum = 0.0;
         let mut count = 0;
         for tap in 0..taps {
             if let Some((offset, column)) = window.source(spatial, kernel, i % output_plane, tap) {
-                let v = data[base + offset];
+                let v = value(base + offset);
                 if count == 0 || v > best {
                     best = v;
                     index = base + if columns { column } else { offset };
                 }
-                sum += f64::from(v);
+                sum += v;
                 count += 1;
             }
         }
@@ -68,7 +73,7 @@ pub(crate) fn pool(
             } else {
                 count
             };
-            (sum / divisor as f64) as f32
+            sum / divisor as f64
         });
         if indices {
             locations.push(index as i64);
@@ -76,7 +81,12 @@ pub(crate) fn pool(
     }
     let mut out = vec![Tensor {
         shape: shape.clone(),
-        data: Data::F32(values),
+        data: match &x.data {
+            Data::F64(_) => Data::F64(values),
+            Data::F32(_) => Data::F32(values.into_iter().map(|n| n as f32).collect()),
+            Data::F16(_) => Data::F16(values.into_iter().map(half::f16::from_f64).collect()),
+            _ => unreachable!(),
+        },
     }];
     if indices {
         out.push(Tensor {

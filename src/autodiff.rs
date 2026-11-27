@@ -1,7 +1,7 @@
 //! Reverse-mode differentiation appends ordinary IR instructions to a fixed-shape forward graph.
 use crate::{
     Error, Result,
-    ir::{Binary, Instruction, Op, Program, Shapes, Unary},
+    ir::{Binary, Compare, Instruction, Op, Program, Shapes, Unary},
     reduce::{Reduction, axis},
     tensor::{Data, Tensor, broadcast, volume},
 };
@@ -86,6 +86,11 @@ impl Emit {
         perm.swap(rank - 1, rank - 2);
         self.node(Op::Transpose { perm: Some(perm) }, &[x])
     }
+    fn select(&mut self, cmp: Compare, a: &str, b: &str, yes: &str, no: &str) -> String {
+        let pred = self.node(Op::Compare(cmp), &[a, b]);
+        self.node(Op::Where, &[&pred, yes, no])
+    }
+
     fn matmul_vjp(
         &mut self,
         a: &str,
@@ -249,7 +254,7 @@ impl Program {
                         };
                         e.unbroadcast(&grad, sy, sx)?
                     }
-                    Op::Unary(f, _, _) => {
+                    Op::Unary(f, alpha, beta) => {
                         let slope = match f {
                             Unary::Neg => e.scalar(-1.),
                             Unary::Exp => y.clone(),
@@ -286,7 +291,88 @@ impl Program {
                                 let ex = e.unary(Unary::Exp, &neg);
                                 e.scale(&ex, 2. / std::f32::consts::PI.sqrt())
                             }
-                            _ => return Err(Error::Unsupported(format!("gradient of {f:?}"))),
+                            Unary::Ceil | Unary::Floor | Unary::Round | Unary::Sign => e.scalar(0.),
+                            Unary::Sinh => e.unary(Unary::Cosh, x),
+                            Unary::Cosh => e.unary(Unary::Sinh, x),
+                            Unary::Tan => {
+                                let sq = e.binary(Binary::Mul, y, y);
+                                let one = e.scalar(1.);
+                                e.binary(Binary::Add, &one, &sq)
+                            }
+                            Unary::Acos
+                            | Unary::Asin
+                            | Unary::Asinh
+                            | Unary::Acosh
+                            | Unary::Atan
+                            | Unary::Atanh => {
+                                let one = e.scalar(1.);
+                                let sq = e.binary(Binary::Mul, x, x);
+                                let v = match f {
+                                    Unary::Acosh => e.binary(Binary::Sub, &sq, &one),
+                                    Unary::Acos | Unary::Asin | Unary::Atanh => {
+                                        e.binary(Binary::Sub, &one, &sq)
+                                    }
+                                    _ => e.binary(Binary::Add, &one, &sq),
+                                };
+                                let denom = if matches!(f, Unary::Atan | Unary::Atanh) {
+                                    v
+                                } else {
+                                    e.unary(Unary::Sqrt, &v)
+                                };
+                                let slope = e.unary(Unary::Reciprocal, &denom);
+                                if matches!(f, Unary::Acos) {
+                                    e.unary(Unary::Neg, &slope)
+                                } else {
+                                    slope
+                                }
+                            }
+                            Unary::Softsign => {
+                                let abs = e.unary(Unary::Abs, x);
+                                let one = e.scalar(1.);
+                                let denom = e.binary(Binary::Add, &one, &abs);
+                                let sq = e.binary(Binary::Mul, &denom, &denom);
+                                e.unary(Unary::Reciprocal, &sq)
+                            }
+                            Unary::Elu | Unary::LeakyRelu | Unary::Selu => {
+                                let zero = e.scalar(0.);
+                                let one = e.scalar(1.);
+                                let negative = if matches!(f, Unary::LeakyRelu) {
+                                    e.scalar(*alpha)
+                                } else {
+                                    let ex = e.unary(Unary::Exp, x);
+                                    e.scale(&ex, *alpha)
+                                };
+                                let slope = e.select(Compare::Greater, x, &zero, &one, &negative);
+                                if matches!(f, Unary::Selu) {
+                                    e.scale(&slope, *beta)
+                                } else {
+                                    slope
+                                }
+                            }
+                            Unary::ThresholdedRelu => {
+                                let a = e.scalar(*alpha);
+                                let one = e.scalar(1.);
+                                let zero = e.scalar(0.);
+                                e.select(Compare::Greater, x, &a, &one, &zero)
+                            }
+                            Unary::HardSigmoid => {
+                                let one = e.scalar(1.);
+                                let zero = e.scalar(0.);
+                                let a = e.scalar(*alpha);
+                                let inner = e.select(Compare::Less, y, &one, &a, &zero);
+                                e.select(Compare::Greater, y, &zero, &inner, &zero)
+                            }
+                            Unary::HardSwish => {
+                                let lo = e.scalar(-3.);
+                                let hi = e.scalar(3.);
+                                let one = e.scalar(1.);
+                                let zero = e.scalar(0.);
+                                let half = e.scalar(0.5);
+                                let scaled = e.scale(x, 1. / 3.);
+                                let linear = e.binary(Binary::Add, &scaled, &half);
+                                let inner = e.select(Compare::Less, x, &hi, &linear, &one);
+                                e.select(Compare::Greater, x, &lo, &inner, &zero)
+                            }
                         };
                         e.binary(Binary::Mul, &g, &slope)
                     }
@@ -356,6 +442,85 @@ impl Program {
                             e.unbroadcast(&g, src, sx)?
                         }
                     }
+                    Op::Gemm {
+                        trans_a,
+                        trans_b,
+                        alpha,
+                        beta,
+                    } => {
+                        if j == 2 {
+                            let bg = e.scale(&g, *beta);
+                            e.unbroadcast(&bg, sy, sx)?
+                        } else {
+                            let a = &n.inputs[0];
+                            let b = &n.inputs[1];
+                            let mut sa = shape(a)?.to_vec();
+                            let mut sb = shape(b)?.to_vec();
+                            let left = if *trans_a {
+                                sa.swap(0, 1);
+                                e.swap_last(a, 2)
+                            } else {
+                                a.clone()
+                            };
+                            let right = if *trans_b {
+                                sb.swap(0, 1);
+                                e.swap_last(b, 2)
+                            } else {
+                                b.clone()
+                            };
+                            let raw = e.matmul_vjp(&left, &right, &sa, &sb, &g, j == 0)?;
+                            let grad = if (j == 0 && *trans_a) || (j == 1 && *trans_b) {
+                                e.swap_last(&raw, 2)
+                            } else {
+                                raw
+                            };
+                            e.scale(&grad, *alpha)
+                        }
+                    }
+                    Op::Where if j > 0 => {
+                        let z = e.scalar(0.);
+                        let (a, b) = if j == 1 { (&g, &z) } else { (&z, &g) };
+                        let v = e.node(Op::Where, &[&n.inputs[0], a, b]);
+                        e.unbroadcast(&v, sy, sx)?
+                    }
+                    Op::Variadic {
+                        binary: Binary::Add,
+                        mean,
+                    } => {
+                        let v = if *mean {
+                            e.scale(&g, 1. / n.inputs.len() as f32)
+                        } else {
+                            g.clone()
+                        };
+                        e.unbroadcast(&v, sy, sx)?
+                    }
+                    Op::Concat(d) => {
+                        let d = axis(*d, sy.len())?;
+                        let mut start = 0;
+                        for prev in &n.inputs[..j] {
+                            start += shape(prev)?[d];
+                        }
+                        let a = e.dims(&[start]);
+                        let b = e.dims(&[start + sx[d]]);
+                        let ax = e.dims(&[d]);
+                        e.node(
+                            Op::Slice {
+                                has_axes: true,
+                                has_steps: false,
+                            },
+                            &[&g, &a, &b, &ax],
+                        )
+                    }
+                    Op::Tile if j == 0 => {
+                        let mut interleave = Vec::new();
+                        for (&a, &b) in sx.iter().zip(sy) {
+                            interleave.extend([if a == 0 { 0 } else { b / a }, a]);
+                        }
+                        let v = e.reshape(&g, &interleave);
+                        let axes = (0..interleave.len() as i64).step_by(2).collect();
+                        let summed = e.sum(&v, axes);
+                        e.reshape(&summed, sx)
+                    }
                     Op::MatMul => e.matmul_vjp(
                         &n.inputs[0],
                         &n.inputs[1],
@@ -388,7 +553,7 @@ impl Program {
                         } else {
                             axes.clone()
                         };
-                        for d in axes {
+                        for &d in &axes {
                             let d = axis(d, sx.len())?;
                             count *= sx[d];
                             dims[d] = 1;
@@ -407,10 +572,74 @@ impl Program {
                                 let v = e.binary(Binary::Mul, &expanded, x);
                                 e.scale(&v, 2.)
                             }
-                            _ => {
-                                return Err(Error::Unsupported(format!(
-                                    "gradient of reduction {kind:?}"
-                                )));
+                            Reduction::L1 => {
+                                let sign = e.unary(Unary::Sign, x);
+                                e.binary(Binary::Mul, &expanded, &sign)
+                            }
+                            Reduction::L2
+                            | Reduction::LogSum
+                            | Reduction::LogSumExp
+                            | Reduction::Max
+                            | Reduction::Min
+                            | Reduction::Prod => {
+                                let yr = if *keep {
+                                    y.clone()
+                                } else {
+                                    e.reshape(y, &dims)
+                                };
+                                let zero = e.scalar(0.);
+                                let slope = match kind {
+                                    Reduction::L2 => {
+                                        let ratio = e.binary(Binary::Div, x, &yr);
+                                        e.select(Compare::Equal, &yr, &zero, &zero, &ratio)
+                                    }
+                                    Reduction::LogSum => {
+                                        let neg = e.unary(Unary::Neg, &yr);
+                                        e.unary(Unary::Exp, &neg)
+                                    }
+                                    Reduction::LogSumExp => {
+                                        let shift = e.binary(Binary::Sub, x, &yr);
+                                        e.unary(Unary::Exp, &shift)
+                                    }
+                                    Reduction::Max | Reduction::Min => {
+                                        let hits = e.node(Op::Compare(Compare::Equal), &[x, &yr]);
+                                        let weights = e.node(Op::Cast(1), &[&hits]);
+                                        let ties = if axes.is_empty() {
+                                            weights.clone()
+                                        } else {
+                                            e.sum(&weights, axes.clone())
+                                        };
+                                        e.binary(Binary::Div, &weights, &ties)
+                                    }
+                                    Reduction::Prod => {
+                                        let one = e.scalar(1.);
+                                        let nz = e.select(Compare::Equal, x, &zero, &one, x);
+                                        let prod = e.node(
+                                            Op::Reduce {
+                                                kind: Reduction::Prod,
+                                                axes: axes.clone(),
+                                                keep: true,
+                                                noop: *noop,
+                                                input_axes: false,
+                                            },
+                                            &[&nz],
+                                        );
+                                        let hits = e.node(Op::Compare(Compare::Equal), &[x, &zero]);
+                                        let w = e.node(Op::Cast(1), &[&hits]);
+                                        let zeros = if axes.is_empty() {
+                                            w.clone()
+                                        } else {
+                                            e.sum(&w, axes.clone())
+                                        };
+                                        let singles =
+                                            e.select(Compare::Equal, &zeros, &one, &prod, &zero);
+                                        let at_zero = e.node(Op::Where, &[&hits, &singles, &zero]);
+                                        let dense = e.binary(Binary::Div, &yr, &nz);
+                                        e.select(Compare::Equal, &zeros, &zero, &dense, &at_zero)
+                                    }
+                                    _ => unreachable!(),
+                                };
+                                e.binary(Binary::Mul, &expanded, &slope)
                             }
                         }
                     }

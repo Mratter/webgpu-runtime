@@ -30,6 +30,7 @@ struct Case {
     operators: BTreeSet<String>,
     cpu: Outcome,
     webgpu: Outcome,
+    dispatches: u64,
 }
 
 fn directories(dir: &Path) -> Result<Vec<PathBuf>> {
@@ -141,6 +142,7 @@ fn run_case(dir: &Path, gpu: Option<&Gpu>) -> Case {
         Ok(m) => outcome(evaluate(m, dir, backend)),
         Err(e) => Outcome::Failed(e.to_string()),
     };
+    let before = gpu.map_or(0, Gpu::dispatch_count);
     Case {
         name: dir.file_name().unwrap().to_string_lossy().into_owned(),
         operators,
@@ -149,6 +151,7 @@ fn run_case(dir: &Path, gpu: Option<&Gpu>) -> Case {
             || Outcome::Unsupported("adapter unavailable".into()),
             |g| run(Some(g)),
         ),
+        dispatches: gpu.map_or(0, Gpu::dispatch_count) - before,
     }
 }
 
@@ -214,8 +217,12 @@ fn main() -> Result<()> {
         webgpu.unsupported,
         webgpu.failed
     );
+    let without_dispatch = cases
+        .iter()
+        .filter(|c| matches!(c.webgpu, Outcome::Passed) && c.dispatches == 0)
+        .count();
     let report = serde_json::json!({"suite": pin, "cpu": cpu, "float_comparison":{"atol":ATOL,"rtol":RTOL,"equal_nan":true},
-        "webgpu": webgpu,"adapter":gpu.adapter,
+        "webgpu": webgpu,"webgpu_passes_without_dispatch":without_dispatch,"adapter":gpu.adapter,
         "operators_in_unsupported_cpu_cases": limited, "cases": cases});
     fs::create_dir_all(results)?;
     fs::write(
@@ -318,6 +325,7 @@ fn unsupported_cases_stay_in_the_denominator() {
         operators: BTreeSet::new(),
         cpu,
         webgpu: Outcome::Passed,
+        dispatches: 0,
     });
     let c = summarize(&cases, false);
     assert_eq!((c.total, c.passed, c.unsupported, c.failed), (3, 1, 1, 1));

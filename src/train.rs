@@ -146,3 +146,75 @@ impl Trainer {
         Ok(loss[0])
     }
 }
+
+#[test]
+fn sgd_updates_shared_weight_once_and_rejects_a_nonfinite_step() {
+    use crate::onnx::*;
+    let graph = Graph {
+        inputs: vec![Value {
+            name: "x".into(),
+            ty: Some(ValueType {
+                tensor: Some(TensorType {
+                    dtype: 1,
+                    shape: None,
+                }),
+            }),
+        }],
+        initializers: vec![TensorProto {
+            name: "w".into(),
+            dtype: 1,
+            floats: vec![2.],
+            ..Default::default()
+        }],
+        nodes: vec![
+            Node {
+                op: "Mul".into(),
+                inputs: vec!["w".into(), "w".into()],
+                outputs: vec!["sq".into()],
+                ..Default::default()
+            },
+            Node {
+                op: "Mul".into(),
+                inputs: vec!["sq".into(), "x".into()],
+                outputs: vec!["loss".into()],
+                ..Default::default()
+            },
+        ],
+        outputs: vec![Value {
+            name: "loss".into(),
+            ty: Some(ValueType {
+                tensor: Some(TensorType {
+                    dtype: 1,
+                    shape: None,
+                }),
+            }),
+        }],
+        ..Default::default()
+    };
+    let p = Program::load(&Model {
+        graph: Some(graph),
+        opsets: vec![Opset {
+            version: 18,
+            domain: String::new(),
+        }],
+    })
+    .unwrap();
+    let batch = |x| {
+        vec![Tensor {
+            shape: vec![],
+            data: Data::F32(vec![x]),
+        }]
+    };
+    let mut t = pollster::block_on(Trainer::new(
+        p,
+        "loss",
+        vec!["w".into()],
+        batch(1.),
+        Optimizer::Sgd { lr: 0.125 },
+        None,
+    ))
+    .unwrap();
+    assert_eq!(pollster::block_on(t.step(batch(1.), None)).unwrap(), 4.);
+    assert!(pollster::block_on(t.step(batch(f32::NAN), None)).is_err());
+    assert_eq!(pollster::block_on(t.step(batch(1.), None)).unwrap(), 2.25);
+}

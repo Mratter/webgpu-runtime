@@ -144,6 +144,286 @@
     },
     {
       "backend": "cpu",
+      "case": "Acos-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-03",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-06",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acos-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acos-09",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-00",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-01",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-03",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-07",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-08",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Acosh-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Acosh-09",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Add-00",
       "checked": 2,
       "max_abs": 2.384185791015625e-7,
@@ -278,6 +558,846 @@
     {
       "backend": "webgpu",
       "case": "Add-09",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-03",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-06",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asin-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asin-09",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-00",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-03",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-05",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-07",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Asinh-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Asinh-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-00",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-00",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-01",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-03",
+      "checked": 1,
+      "max_abs": 1.862645149230957e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-08",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-08",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atan-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atan-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-01",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-01",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-04",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-04",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-06",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-06",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Atanh-09",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Atanh-09",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Ceil-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Ceil-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-02",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-02",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-04",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-04",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-05",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-05",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-06",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-06",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-08",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-08",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Concat-09",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Concat-09",
       "checked": 2,
       "max_abs": 0.0,
       "passed": true
@@ -420,6 +1540,146 @@
       "case": "Cos-09",
       "checked": 1,
       "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-00",
+      "checked": 1,
+      "max_abs": 5.7220458984375e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-01",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-02",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-03",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-04",
+      "checked": 1,
+      "max_abs": 5.7220458984375e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-05",
+      "checked": 1,
+      "max_abs": 5.7220458984375e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-06",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-07",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Cosh-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Cosh-09",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
       "passed": true
     },
     {
@@ -564,6 +1824,146 @@
     },
     {
       "backend": "cpu",
+      "case": "Elu-00",
+      "checked": 1,
+      "max_abs": 1.862645149230957e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-00",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-03",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-05",
+      "checked": 1,
+      "max_abs": 1.862645149230957e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-06",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-07",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-07",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Elu-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Elu-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Erf-00",
       "checked": 1,
       "max_abs": 1.7881393432617188e-7,
@@ -844,6 +2244,706 @@
     },
     {
       "backend": "cpu",
+      "case": "Floor-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Floor-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Floor-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-00",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-00",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-01",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-01",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-02",
+      "checked": 3,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-02",
+      "checked": 3,
+      "max_abs": 1.7881393432617188e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-03",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-03",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-04",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-04",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-05",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-05",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-06",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-06",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-07",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-07",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-08",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-08",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Gemm-09",
+      "checked": 3,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Gemm-09",
+      "checked": 3,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSigmoid-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSigmoid-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-01",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-01",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-02",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-02",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "HardSwish-09",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "HardSwish-09",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "LeakyRelu-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "LeakyRelu-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Log-00",
       "checked": 1,
       "max_abs": 4.76837158203125e-7,
@@ -1120,6 +3220,146 @@
       "case": "LogSoftmax-09",
       "checked": 1,
       "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-00",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-01",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-02",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-02",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-03",
+      "checked": 2,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-04",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-04",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-05",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-05",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-06",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-06",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-07",
+      "checked": 2,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-08",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-08",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Mean-09",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Mean-09",
+      "checked": 2,
+      "max_abs": 0.0,
       "passed": true
     },
     {
@@ -1684,6 +3924,706 @@
     },
     {
       "backend": "cpu",
+      "case": "ReduceL1-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL1-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL1-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-00",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-00",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-05",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-07",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-07",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-08",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceL2-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceL2-09",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-00",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-00",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-01",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-01",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-03",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-04",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-04",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-05",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-05",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-07",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-07",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-08",
+      "checked": 1,
+      "max_abs": 9.313225746154785e-10,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSum-09",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSum-09",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-00",
+      "checked": 1,
+      "max_abs": 4.470348358154297e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-00",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-01",
+      "checked": 1,
+      "max_abs": 3.725290298461914e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-01",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-02",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-03",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-05",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-07",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-07",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-08",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceLogSumExp-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceLogSumExp-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMax-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMax-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "ReduceMean-00",
       "checked": 1,
       "max_abs": 1.4901161193847656e-8,
@@ -1820,6 +4760,286 @@
       "case": "ReduceMean-09",
       "checked": 1,
       "max_abs": 3.725290298461914e-9,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceMin-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceMin-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-00",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-00",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-01",
+      "checked": 1,
+      "max_abs": 1.862645149230957e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-01",
+      "checked": 1,
+      "max_abs": 1.862645149230957e-9,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-02",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-04",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-04",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-05",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-05",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-06",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-07",
+      "checked": 1,
+      "max_abs": 7.450580596923828e-9,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-08",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ReduceProd-09",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ReduceProd-09",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
       "passed": true
     },
     {
@@ -2380,6 +5600,286 @@
       "case": "Reshape-09",
       "checked": 1,
       "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Round-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Round-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-00",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-00",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-01",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-01",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-02",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-06",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-06",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-07",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-07",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-08",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Selu-09",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Selu-09",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
       "passed": true
     },
     {
@@ -2524,6 +6024,146 @@
     },
     {
       "backend": "cpu",
+      "case": "Sign-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sign-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sign-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Sin-00",
       "checked": 1,
       "max_abs": 0.0,
@@ -2660,6 +6300,146 @@
       "case": "Sin-09",
       "checked": 1,
       "max_abs": 2.3096799850463867e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-00",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-01",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-02",
+      "checked": 1,
+      "max_abs": 9.5367431640625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-03",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-04",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-05",
+      "checked": 1,
+      "max_abs": 5.7220458984375e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-06",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-07",
+      "checked": 1,
+      "max_abs": 3.814697265625e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-08",
+      "checked": 1,
+      "max_abs": 9.5367431640625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sinh-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sinh-09",
+      "checked": 1,
+      "max_abs": 1.9073486328125e-6,
       "passed": true
     },
     {
@@ -2940,6 +6720,146 @@
       "case": "Softplus-09",
       "checked": 1,
       "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-00",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-00",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-01",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-01",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-02",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-02",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-03",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-03",
+      "checked": 1,
+      "max_abs": 1.4901161193847656e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-04",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-05",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-05",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-06",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-06",
+      "checked": 1,
+      "max_abs": 8.940696716308594e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-08",
+      "checked": 1,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Softsign-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Softsign-09",
+      "checked": 1,
+      "max_abs": 2.9802322387695312e-8,
       "passed": true
     },
     {
@@ -3224,6 +7144,286 @@
     },
     {
       "backend": "cpu",
+      "case": "Sum-00",
+      "checked": 2,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-01",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-02",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-02",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-03",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-04",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-04",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-05",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-05",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-06",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-06",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-07",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-08",
+      "checked": 2,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-08",
+      "checked": 2,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Sum-09",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Sum-09",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-00",
+      "checked": 1,
+      "max_abs": 7.152557373046875e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-01",
+      "checked": 1,
+      "max_abs": 9.5367431640625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-02",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-03",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-04",
+      "checked": 1,
+      "max_abs": 9.5367431640625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-05",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-6,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-06",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-07",
+      "checked": 1,
+      "max_abs": 3.5762786865234375e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tan-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tan-09",
+      "checked": 1,
+      "max_abs": 9.5367431640625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Tanh-00",
       "checked": 1,
       "max_abs": 0.0,
@@ -3360,6 +7560,426 @@
       "case": "Tanh-09",
       "checked": 1,
       "max_abs": 1.4901161193847656e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-00",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-01",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-02",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-04",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-05",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-06",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-07",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-08",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "ThresholdedRelu-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "ThresholdedRelu-09",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-00",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-01",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-01",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-03",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-03",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-04",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-04",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-05",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-05",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-06",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-06",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-07",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-07",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-08",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Tile-09",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Tile-09",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-00",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-01",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-02",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-02",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-03",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-04",
+      "checked": 2,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-04",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-05",
+      "checked": 2,
+      "max_abs": 2.9802322387695312e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-05",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-06",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-06",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-07",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-08",
+      "checked": 2,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-08",
+      "checked": 2,
+      "max_abs": 5.960464477539063e-8,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "Where-09",
+      "checked": 2,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "Where-09",
+      "checked": 2,
+      "max_abs": 0.0,
       "passed": true
     },
     {
@@ -4062,6 +8682,6 @@
     }
   ],
   "failed": 2,
-  "passed": 578,
+  "passed": 1238,
   "rtol": 0.0001
 }
