@@ -48,6 +48,97 @@ pub(crate) fn execute(
     tail: Option<(Unary, f32, f32)>,
 ) -> Result<Value> {
     let a = args[0];
+    if let Op::Cast(to) = op {
+        let expr = match (a.dtype, *to) {
+            (1 | 10 | 9 | 7, 6) => Some("i32(a0[i])"),
+            (6, 1) => Some("f32(a0[i])"),
+            (10, 1) => Some("a0[i]"),
+            (6, 9) => Some("select(0.,1.,a0[i]!=0)"),
+            (10, 9) => Some("select(0.,1.,a0[i]!=0.)"),
+            (1 | 6 | 7 | 9, 10) => {
+                Some("unpack2x16float(pack2x16float(vec2<f32>(f32(a0[i]),0.))).x")
+            }
+            _ => None,
+        };
+        if let Some(expr) = expr {
+            return gpu.dispatch_typed(
+                &[a],
+                a.shape.clone(),
+                &format!("dst[i]={expr};"),
+                1,
+                *to as i32,
+            );
+        }
+    }
+    if a.dtype == 10
+        && matches!(
+            op,
+            Op::Unary(..)
+                | Op::Binary(_)
+                | Op::MatMul
+                | Op::Gemm { .. }
+                | Op::Conv(_)
+                | Op::Pool { .. }
+                | Op::Softmax { .. }
+                | Op::Reduce { .. }
+        )
+    {
+        let mut values = args.iter().map(|v| (*v).clone()).collect::<Vec<_>>();
+        for v in &mut values {
+            if v.dtype == 10 {
+                v.dtype = 1;
+            }
+        }
+        let promoted = execute(gpu, op, &values.iter().collect::<Vec<_>>(), None)?;
+        return execute(gpu, &Op::Cast(10), &[&promoted], None);
+    }
+    if let Op::Binary(f) = op
+        && a.dtype == 6
+        && args[1].dtype == 6
+    {
+        let shape = broadcast(&a.shape, &args[1].shape)?;
+        let x = index(&a.shape, &shape, "i")?;
+        let y = index(&args[1].shape, &shape, "i")?;
+        if matches!(f, Binary::Div | Binary::Mod { .. }) {
+            let divisors = args[1].integers.as_deref().ok_or_else(|| {
+                Error::Unsupported("device-only integer divisor validation".into())
+            })?;
+            if divisors.contains(&0) {
+                return Err(Error::Invalid("integer divisor is zero".into()));
+            }
+        }
+        let expr = match f {
+            Binary::Add => "x+y",
+            Binary::Sub => "x-y",
+            Binary::Mul => "x*y",
+            Binary::Div => "x/y",
+            Binary::Min => "min(x,y)",
+            Binary::Max => "max(x,y)",
+            Binary::Mod { fmod } => {
+                // Work with unsigned magnitudes so negative division has the
+                // same definition on every shader backend, including INT_MIN.
+                let finish = if *fmod {
+                    "r"
+                } else {
+                    "select(r,r+y,r!=0 && ((r<0)!=(y<0)))"
+                };
+                let body = format!(
+                    "let x=a0[{x}];let y=a1[{y}];let ux=u32(x);let uy=u32(y);
+                    let mx=select(ux,0u-ux,x<0);let my=select(uy,0u-uy,y<0);
+                    let mag=i32(mx%my);let r=select(mag,-mag,x<0);dst[i]={finish};"
+                );
+                return gpu.dispatch_typed(args, shape, &body, 1, 6);
+            }
+            _ => return Err(Error::Unsupported("GPU int32 binary operator".into())),
+        };
+        return gpu.dispatch_typed(
+            args,
+            shape,
+            &format!("let x=a0[{x}];let y=a1[{y}];dst[i]={expr};"),
+            1,
+            6,
+        );
+    }
     if matches!(op, Op::Unary(Unary::Erf, ..)) {
         // Abramowitz and Stegun 7.1.26.
         return gpu.dispatch(
@@ -131,17 +222,18 @@ pub(crate) fn execute(
                 0
             };
             let op = if *upper { ">=" } else { "<=" };
+            let zero = if a.dtype == 6 { "0i" } else { "0." };
             let k = k.clamp(i64::from(i32::MIN) + 1, i64::from(i32::MAX));
             return Ok(gpu
-                .dispatch(
-                    &[&a.words()],
+                .dispatch_typed(
+                    &[a],
                     a.shape.clone(),
                     &format!(
-                        "let diag=i32(i%{}u)-i32(i/{}u%{}u);dst[i]=select(0.,a0[i],diag{op}{k}i);",
+                        "let diag=i32(i%{}u)-i32(i/{}u%{}u);dst[i]=select({zero},a0[i],diag{op}{k}i);",
                         cols.max(&1),
                         cols.max(&1),
                         rows.max(&1)
-                    ),
+                    ),1,a.dtype,
                 )?
                 .with_dtype(a.dtype));
         }
@@ -193,10 +285,12 @@ pub(crate) fn execute(
                 terms.push(format!("(i/{step}u%{}u)*{stride}u", width.max(1)));
             }
             return Ok(gpu
-                .dispatch(
-                    &[&a.words()],
+                .dispatch_typed(
+                    &[a],
                     shape,
                     &format!("dst[i]=a0[{}];", terms.join("+")),
+                    1,
+                    a.dtype,
                 )?
                 .with_dtype(a.dtype));
         }
@@ -366,10 +460,12 @@ pub(crate) fn execute(
                 data: crate::tensor::Data::F32(offsets),
             })?;
             return Ok(gpu
-                .dispatch(
-                    &[&a.words(), &table],
+                .dispatch_typed(
+                    &[a, &table],
                     id.shape.clone(),
                     "dst[i]=a0[bitcast<u32>(a1[i])];",
+                    1,
+                    a.dtype,
                 )?
                 .with_dtype(a.dtype));
         }
@@ -378,7 +474,10 @@ pub(crate) fn execute(
             elements: false,
         } if args[1].integers.is_some() && a.integers.is_none() => {
             let d = crate::reduce::axis(*axis, a.shape.len())?;
-            let ids = args[1].integers.as_ref().unwrap();
+            let ids = args[1]
+                .integers
+                .as_ref()
+                .ok_or_else(|| Error::Unsupported("device-only gather indices".into()))?;
             let ids = ids
                 .iter()
                 .map(|&j| {
@@ -396,7 +495,7 @@ pub(crate) fn execute(
             })?;
             let inner = volume(&a.shape[d + 1..])?.max(1);
             let shape = [&a.shape[..d], &args[1].shape, &a.shape[d + 1..]].concat();
-            return gpu.dispatch(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]));
+            return gpu.dispatch_typed(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]),1,a.dtype);
         }
         Op::CastLike => return execute(gpu, &Op::Cast(i64::from(args[1].dtype)), &args[..1], None),
         Op::Cast(to) if *to == i64::from(a.dtype) => return Ok(a.clone()),
@@ -425,10 +524,12 @@ pub(crate) fn execute(
             let x = index(&a.shape, &shape, "i")?;
             let y = index(&args[1].shape, &shape, "i")?;
             return Ok(gpu
-                .dispatch(
-                    &[&a.words(), &args[1].words()],
+                .dispatch_typed(
+                    args,
                     shape,
                     &format!("dst[i]=select(0.0,1.0,a0[{x}]{cmp}a1[{y}]);"),
+                    1,
+                    9,
                 )?
                 .with_dtype(9));
         }
@@ -473,10 +574,12 @@ pub(crate) fn execute(
             let x = index(&args[1].shape, &shape, "i")?;
             let y = index(&args[2].shape, &shape, "i")?;
             return Ok(gpu
-                .dispatch(
-                    &[&a.words(), &args[1].words(), &args[2].words()],
+                .dispatch_typed(
+                    args,
                     shape,
                     &format!("dst[i]=select(a2[{y}],a1[{x}],a0[{c}]!=0.0);"),
+                    1,
+                    args[1].dtype,
                 )?
                 .with_dtype(args[1].dtype));
         }
@@ -505,10 +608,16 @@ pub(crate) fn execute(
                 );
             }
             let stride = (shape[d] * inner).max(1);
-            (
+            if args.iter().any(|v| v.dtype != a.dtype) {
+                return Err(Error::Invalid("Concat dtype".into()));
+            }
+            return gpu.dispatch_typed(
+                args,
                 shape,
-                format!("let row=i/{stride}u;let pos=i%{stride}u;{select}"),
-            )
+                &format!("let row=i/{stride}u;let pos=i%{stride}u;{select}"),
+                1,
+                a.dtype,
+            );
         }
         Op::ResizeNearest => {
             let shape = crate::shape::resize_shape(&a.shape, args[1].int_vector()?)?;
@@ -525,7 +634,7 @@ pub(crate) fn execute(
                 );
             }
             return Ok(gpu
-                .dispatch(&[&a.words()], shape, &format!("dst[i]=a0[{idx}];"))?
+                .dispatch_typed(&[a], shape, &format!("dst[i]=a0[{idx}];"), 1, a.dtype)?
                 .with_dtype(a.dtype));
         }
         Op::LayerNorm {
@@ -621,13 +730,13 @@ pub(crate) fn execute(
             let shape = broadcast(&a.shape, &sizes)?;
             let idx = index(&a.shape, &shape, "i")?;
             return Ok(gpu
-                .dispatch(&[&a.words()], shape, &format!("dst[i]=a0[{idx}];"))?
+                .dispatch_typed(&[a], shape, &format!("dst[i]=a0[{idx}];"), 1, a.dtype)?
                 .with_dtype(a.dtype));
         }
         Op::Transpose { perm } => {
             let (shape, strides) = crate::shape::transpose_layout(&a.shape, perm.as_deref())?;
             let offset = coordinate(&shape, &strides, "i")?;
-            (shape, format!("dst[i]=a0[{offset}];"))
+            return gpu.dispatch_typed(&[a], shape, &format!("dst[i]=a0[{offset}];"), 1, a.dtype);
         }
         Op::Reduce {
             kind,
@@ -1003,4 +1112,120 @@ fn convolution_gradient(
         ([args[0], args[2]], args[1])
     };
     gpu.dispatch(&buffers, target.shape.clone(), &body)
+}
+
+/// Gather the target class on device, then reduce over the target grid.
+pub(crate) fn classification(
+    gpu: &Gpu,
+    args: &[&Value],
+    aggregate: &crate::loss::Aggregation,
+    ignore: Option<i64>,
+    from_logits: bool,
+    outputs: usize,
+) -> Result<Vec<Value>> {
+    use crate::{
+        loss::Aggregation,
+        reduce::Reduction,
+        tensor::{Data, Tensor},
+    };
+    let (scores, labels) = (args[0], args[1]);
+    let [batch, classes, spatial @ ..] = scores.shape.as_slice() else {
+        return Err(Error::Invalid("classification score rank".into()));
+    };
+    if scores.dtype != 1 {
+        return Err(Error::Unsupported("GPU loss score dtype".into()));
+    }
+    if labels.shape.first() != Some(batch)
+        || labels.shape[1..] != *spatial
+        || args
+            .get(2)
+            .is_some_and(|v| v.shape != [*classes] || v.dtype != 1)
+    {
+        return Err(Error::Invalid(
+            "classification label or weight shape".into(),
+        ));
+    }
+    let ids = labels
+        .integers
+        .as_deref()
+        .ok_or_else(|| Error::Unsupported("device-only classification labels".into()))?;
+    crate::loss::validate_labels(ids, *classes, ignore)?;
+    let ids = gpu.upload(&Tensor {
+        shape: labels.shape.clone(),
+        data: Data::I32(
+            ids.iter()
+                .map(|&v| if Some(v) == ignore { -1 } else { v as i32 })
+                .collect(),
+        ),
+    })?;
+    let logp = if from_logits {
+        execute(
+            gpu,
+            &Op::Softmax {
+                axis: 1,
+                log: true,
+                flatten: false,
+            },
+            &[scores],
+            None,
+        )?
+    } else {
+        scores.clone()
+    };
+    let mut operands = vec![&logp, &ids];
+    let weight = if let Some(w) = args.get(2) {
+        operands.push(w);
+        "a2[c]"
+    } else {
+        "1."
+    };
+    let inner = volume(spatial)?.max(1);
+    let losses = gpu.dispatch_typed(&operands, labels.shape.clone(), &format!(
+        "let c=a1[i]; if c<0 {{dst[i]=0.;return;}} dst[i]=-a0[(i/{inner}u*{classes}u+u32(c))*{inner}u+i%{inner}u]*{weight};"
+    ),1,1)?;
+    let sum = |v: &Value| {
+        execute(
+            gpu,
+            &Op::Reduce {
+                kind: Reduction::Sum,
+                axes: vec![],
+                keep: false,
+                noop: false,
+                input_axes: false,
+            },
+            &[v],
+            None,
+        )
+    };
+    let loss = match aggregate {
+        Aggregation::None => losses,
+        Aggregation::Sum => sum(&losses)?,
+        Aggregation::Mean => {
+            let mut denominator = vec![&ids];
+            let weight = if let Some(w) = args.get(2) {
+                denominator.push(w);
+                "a1[c]"
+            } else {
+                "1."
+            };
+            let weights = gpu.dispatch_typed(
+                &denominator,
+                labels.shape.clone(),
+                &format!("let c=a0[i];if c<0 {{dst[i]=0.;return;}} dst[i]={weight};"),
+                1,
+                1,
+            )?;
+            execute(
+                gpu,
+                &Op::Binary(Binary::Div),
+                &[&sum(&losses)?, &sum(&weights)?],
+                None,
+            )?
+        }
+    };
+    let mut values = vec![loss];
+    if outputs == 2 {
+        values.push(logp);
+    }
+    Ok(values)
 }

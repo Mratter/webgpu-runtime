@@ -1,5 +1,5 @@
 use crate::{
-    gpu::{Gpu, InferenceSession},
+    gpu::{DeviceTensors, Gpu, InferenceSession},
     ir::Program,
     onnx::{Model, TensorProto},
     tensor::Tensor,
@@ -46,6 +46,44 @@ pub fn preview(bytes: &[u8]) -> Result<String, JsValue> {
 }
 
 #[wasm_bindgen]
+pub struct BrowserTensors(DeviceTensors);
+
+#[wasm_bindgen]
+impl BrowserTensors {
+    #[wasm_bindgen(constructor)]
+    pub fn new(runtime: &BrowserRuntime) -> Self {
+        Self(DeviceTensors::new(&runtime.0))
+    }
+    pub fn upload(
+        &mut self,
+        runtime: &BrowserRuntime,
+        name: &str,
+        bytes: &[u8],
+    ) -> Result<(), JsValue> {
+        let input =
+            Tensor::decode(&TensorProto::decode(bytes).map_err(js_error)?).map_err(js_error)?;
+        self.0.upload(&runtime.0, name, &input).map_err(js_error)
+    }
+    pub fn bind(
+        &mut self,
+        name: &str,
+        other: &BrowserTensors,
+        source: &str,
+    ) -> Result<(), JsValue> {
+        self.0.bind(name, &other.0, source).map_err(js_error)
+    }
+    pub async fn read(&self, runtime: &BrowserRuntime, name: &str) -> Result<Vec<u8>, JsValue> {
+        Ok(self
+            .0
+            .read(&runtime.0, name)
+            .await
+            .map_err(js_error)?
+            .to_proto()
+            .encode_to_vec())
+    }
+}
+
+#[wasm_bindgen]
 pub struct BrowserModel(InferenceSession);
 
 #[wasm_bindgen]
@@ -70,6 +108,19 @@ impl BrowserModel {
             .iter()
             .map(|s| JsValue::from_str(s))
             .collect()
+    }
+
+    pub async fn predict_device(
+        &mut self,
+        runtime: &BrowserRuntime,
+        feeds: &BrowserTensors,
+    ) -> Result<BrowserTensors, JsValue> {
+        Ok(BrowserTensors(
+            self.0
+                .run_device(&runtime.0, &feeds.0)
+                .await
+                .map_err(js_error)?,
+        ))
     }
 
     /// Host-visible float outputs for comparisons with other browser runtimes.

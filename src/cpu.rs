@@ -9,34 +9,46 @@ impl Program {
         if inputs.len() != self.inputs.len() {
             return Err(Error::Invalid("graph input count".into()));
         }
-        let values: std::collections::HashMap<_, _> = self
+        for tensor in inputs {
+            tensor.validate()?;
+        }
+        let values = self
             .initializers
             .iter()
             .chain(self.inputs.iter().zip(inputs))
+            .map(|(name, t)| (name, (t.data.dtype(), t.shape.as_slice())))
             .collect();
+        self.validate_metadata(&values)
+    }
+
+    pub(crate) fn validate_metadata(
+        &self,
+        values: &std::collections::HashMap<&String, (i32, &[usize])>,
+    ) -> Result<()> {
         let mut symbols = std::collections::HashMap::new();
         for declaration in &self.declarations {
-            let tensor = &values[&declaration.name];
-            tensor.validate()?;
+            let &(dtype, dims) = values
+                .get(&declaration.name)
+                .ok_or_else(|| Error::Invalid(format!("missing input {}", declaration.name)))?;
             let spec = declaration
                 .ty
                 .as_ref()
                 .and_then(|ty| ty.tensor.as_ref())
                 .expect("validated tensor declaration");
-            if spec.dtype != tensor.data.dtype() {
+            if spec.dtype != dtype {
                 return Err(Error::Invalid(format!(
                     "{} expects tensor type {}",
                     declaration.name, spec.dtype
                 )));
             }
             if let Some(shape) = &spec.shape {
-                if shape.dims.len() != tensor.shape.len() {
+                if shape.dims.len() != dims.len() {
                     return Err(Error::Invalid(format!(
                         "{} input rank mismatch",
                         declaration.name
                     )));
                 }
-                for (axis, (dim, &actual)) in shape.dims.iter().zip(&tensor.shape).enumerate() {
+                for (axis, (dim, &actual)) in shape.dims.iter().zip(dims).enumerate() {
                     let fixed_mismatch =
                         dim.fixed.is_some_and(|n| usize::try_from(n) != Ok(actual));
                     let symbol_mismatch = dim

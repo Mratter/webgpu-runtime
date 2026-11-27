@@ -1,4 +1,4 @@
-import init,{BrowserRuntime,BrowserModel,BrowserTrainer,float_tensor,integer_tensor,next_token,preview} from './pkg/tensor_runtime.js';
+import init,{BrowserRuntime,BrowserModel,BrowserTensors,BrowserTrainer,float_tensor,integer_tensor,next_token,preview} from './pkg/tensor_runtime.js';
 import {Tokenizer} from './tokenizer.js';
 import {audioSamples,logMel} from './audio.js';
 
@@ -40,24 +40,35 @@ wire('generate','text-status',async status=>{
     const tok=await tokenizer('gpt2');
     const ids=tok.encode(byId('prompt').value);
     if(!ids.length || ids.length>1008)throw Error('Enter a prompt between 1 and 1,008 tokens.');
-    const graph=await model('gpt2/model.onnx','logits');
+    const graph=await model('gpt2/model.onnx','');
     const empty=float_tensor([1,12,0,64],[]);
     const count=Number(byId('count').value);
     if(!Number.isInteger(count)||count<1||count>16)throw Error('Choose 1 to 16 new tokens.');
     byId('generated').textContent=tok.decode(ids);
-    for(let step=0;step<count;step++){
-        status.textContent='Generating token '+(step+1);
-        const inputs=graph.inputs.map(name=>{
-            if(name==='input_ids')return integer_tensor([1,ids.length],ids);
-            if(name==='attention_mask')return integer_tensor([1,ids.length],ids.map(()=>1));
-            if(name==='position_ids')return integer_tensor([1,ids.length],ids.map((_,i)=>i));
-            if(name.startsWith('past_key_values'))return empty;
-            throw Error('Unknown GPT-2 input '+name);
-        });
-        const token=next_token(await graph.predict(runtime,inputs),50257);
-        if(token===50256)break;
-        ids.push(token);byId('generated').textContent=tok.decode(ids);
-    }
+    let past;
+    try {
+        for(let step=0;step<count;step++){
+            status.textContent='Generating token '+(step+1);
+            const tokens=past?ids.slice(-1):ids;
+            const feeds=new BrowserTensors(runtime);
+            try {
+                for(const name of graph.inputs){
+                    if(name==='input_ids')feeds.upload(runtime,name,integer_tensor([1,tokens.length],tokens));
+                    else if(name==='attention_mask')feeds.upload(runtime,name,integer_tensor([1,ids.length],ids.map(()=>1)));
+                    else if(name==='position_ids')feeds.upload(runtime,name,integer_tensor([1,tokens.length],tokens.map((_,i)=>ids.length-tokens.length+i)));
+                    else if(name.startsWith('past_key_values.')){
+                        if(past)feeds.bind(name,past,name.replace('past_key_values.','present.'));
+                        else feeds.upload(runtime,name,empty);
+                    } else throw Error('Unknown GPT-2 input '+name);
+                }
+                const outputs=await graph.predict_device(runtime,feeds);
+                past?.free();past=outputs;
+                const token=next_token(await outputs.read(runtime,'logits'),50257);
+                if(token===50256)break;
+                ids.push(token);byId('generated').textContent=tok.decode(ids);
+            } finally { feeds.free(); }
+        }
+    } finally { past?.free(); }
 });
 wire('transcribe','audio-status',async status=>{
     const file=byId('clip').files[0] ?? new Blob([await request('models/whisper-tiny/jfk.flac')]);
@@ -65,17 +76,27 @@ wire('transcribe','audio-status',async status=>{
     const features=logMel(await audioSamples(file,cfg),cfg);
     status.textContent='Encoding audio';
     const encoder=await model('whisper-tiny/encoder_model.onnx','last_hidden_state');
-    const hidden=await encoder.predict(runtime,[float_tensor([1,cfg.feature_size,cfg.nb_max_frames],features)]);
-    const decoder=await model('whisper-tiny/decoder_model.onnx','logits');
-    const tok=await tokenizer('whisper-tiny');
-    const ids=[50258,50259,50359,50363];
-    byId('transcript').textContent='';
-    for(let step=0;step<96;step++){
-        status.textContent='Decoding word pieces ('+(step+1)+')';
-        const token=next_token(await decoder.predict(runtime,[integer_tensor([1,ids.length],ids),hidden]),50258);
-        if(token===50257)break;
-        ids.push(token);byId('transcript').textContent=tok.decode(ids.slice(4));
-    }
+    const encoderFeeds=new BrowserTensors(runtime),decoderFeeds=new BrowserTensors(runtime);
+    try {
+        encoderFeeds.upload(runtime,encoder.inputs[0],float_tensor([1,cfg.feature_size,cfg.nb_max_frames],features));
+        const encoded=await encoder.predict_device(runtime,encoderFeeds);
+        try { decoderFeeds.bind('encoder_hidden_states',encoded,'last_hidden_state'); }
+        finally { encoded.free(); }
+        const decoder=await model('whisper-tiny/decoder_model.onnx','logits');
+        const tok=await tokenizer('whisper-tiny');
+        const ids=[50258,50259,50359,50363];
+        byId('transcript').textContent='';
+        for(let step=0;step<96;step++){
+            status.textContent='Decoding word pieces ('+(step+1)+')';
+            decoderFeeds.upload(runtime,'input_ids',integer_tensor([1,ids.length],ids));
+            const decoded=await decoder.predict_device(runtime,decoderFeeds);
+            let token;
+            try { token=next_token(await decoded.read(runtime,'logits'),50258); }
+            finally { decoded.free(); }
+            if(token===50257)break;
+            ids.push(token);byId('transcript').textContent=tok.decode(ids.slice(4));
+        }
+    } finally { encoderFeeds.free();decoderFeeds.free(); }
 });
 
 wire('train','train-status',async status=>{

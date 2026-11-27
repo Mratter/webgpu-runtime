@@ -83,3 +83,50 @@ fn generated_graphs_agree_on_cpu_and_gpu() {
         }
     }
 }
+
+#[test]
+fn resident_int32_outputs_survive_later_runs_and_bind_as_inputs() {
+    use tensor_runtime::gpu::{DeviceTensors, InferenceSession};
+    let decl = |s: &str| Value {
+        name: s.into(),
+        ty: Some(ValueType {
+            tensor: Some(TensorType {
+                dtype: 6,
+                shape: None,
+            }),
+        }),
+    };
+    let model = Model {
+        graph: Some(Graph {
+            inputs: vec![decl("x"), decl("y")],
+            outputs: vec![decl("z")],
+            nodes: vec![Node {
+                op: "Add".into(),
+                inputs: vec!["x".into(), "y".into()],
+                outputs: vec!["z".into()],
+                ..Default::default()
+            }],
+            ..Default::default()
+        }),
+        opsets: vec![Opset {
+            domain: String::new(),
+            version: 18,
+        }],
+    };
+    pollster::block_on(async {
+        let gpu = Gpu::new().await.unwrap();
+        let mut session = InferenceSession::new(Program::load(&model).unwrap());
+        let scalar = |v| Tensor {
+            shape: vec![],
+            data: Data::I32(vec![v]),
+        };
+        let mut feeds = DeviceTensors::new(&gpu);
+        feeds.upload(&gpu, "x", &scalar(16_777_216)).unwrap();
+        feeds.upload(&gpu, "y", &scalar(1)).unwrap();
+        let first = session.run_device(&gpu, &feeds).await.unwrap();
+        feeds.bind("x", &first, "z").unwrap();
+        let second = session.run_device(&gpu, &feeds).await.unwrap();
+        assert_eq!(second.read(&gpu, "z").await.unwrap(), scalar(16_777_218));
+        assert_eq!(first.read(&gpu, "z").await.unwrap(), scalar(16_777_217));
+    });
+}

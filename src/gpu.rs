@@ -52,8 +52,34 @@ impl InferenceSession {
     }
 
     pub async fn run(&mut self, gpu: &Gpu, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+        if inputs.len() != self.program.inputs.len() {
+            return Err(Error::Invalid("graph input count".into()));
+        }
+        let mut feeds = DeviceTensors::new(gpu);
+        for (name, t) in self.program.inputs.iter().zip(inputs) {
+            feeds.upload(gpu, name, &t)?;
+        }
+        let outputs = self.run_device(gpu, &feeds).await?;
+        let mut tensors = Vec::new();
+        for name in &self.program.outputs {
+            tensors.push(outputs.read(gpu, name).await?);
+        }
+        Ok(tensors)
+    }
+
+    pub async fn run_device(&mut self, gpu: &Gpu, feeds: &DeviceTensors) -> Result<DeviceTensors> {
+        feeds.check_device(gpu)?;
+        if feeds.values.len() != self.program.inputs.len() {
+            return Err(Error::Invalid("graph input count".into()));
+        }
+        let inputs = self
+            .program
+            .inputs
+            .iter()
+            .map(|name| feeds.get(name).cloned())
+            .collect::<Result<Vec<_>>>()?;
         gpu.device.push_error_scope(wgpu::ErrorFilter::Validation);
-        let result = async {
+        let result = (|| {
             if !self
                 .weights
                 .as_ref()
@@ -65,22 +91,65 @@ impl InferenceSession {
                 }
                 self.weights = Some((gpu.device.clone(), weights));
             }
-            gpu.execute(
+            gpu.submit(
                 &self.program,
                 inputs,
                 Passes::default(),
                 None,
                 None,
-                self.weights.as_ref().map(|(_, weights)| weights),
+                self.weights.as_ref().map(|(_, w)| w),
             )
-            .await
-        }
-        .await;
+        })();
         if let Some(err) = gpu.device.pop_error_scope().await {
             self.weights = None;
             return Err(Error::Invalid(format!("WebGPU validation: {err}")));
         }
-        result
+        Ok(DeviceTensors {
+            device: gpu.device.clone(),
+            values: self.program.outputs.iter().cloned().zip(result?).collect(),
+        })
+    }
+}
+
+/// Named tensors held on one WebGPU device. Binding an output shares its storage.
+pub struct DeviceTensors {
+    device: wgpu::Device,
+    values: HashMap<String, Value>,
+}
+impl DeviceTensors {
+    pub fn new(gpu: &Gpu) -> Self {
+        Self {
+            device: gpu.device.clone(),
+            values: HashMap::new(),
+        }
+    }
+    fn check_device(&self, gpu: &Gpu) -> Result<()> {
+        if self.device != gpu.device {
+            return Err(Error::Invalid("tensors belong to a different GPU".into()));
+        }
+        Ok(())
+    }
+    fn get(&self, name: &str) -> Result<&Value> {
+        self.values
+            .get(name)
+            .ok_or_else(|| Error::Invalid(format!("missing device tensor {name}")))
+    }
+    pub fn upload(&mut self, gpu: &Gpu, name: &str, t: &Tensor) -> Result<()> {
+        self.check_device(gpu)?;
+        t.validate()?;
+        self.values.insert(name.into(), gpu.upload(t)?);
+        Ok(())
+    }
+    pub fn bind(&mut self, name: &str, other: &Self, source: &str) -> Result<()> {
+        if self.device != other.device {
+            return Err(Error::Invalid("cannot bind across devices".into()));
+        }
+        self.values.insert(name.into(), other.get(source)?.clone());
+        Ok(())
+    }
+    pub async fn read(&self, gpu: &Gpu, name: &str) -> Result<Tensor> {
+        self.check_device(gpu)?;
+        gpu.download(self.get(name)?).await
     }
 }
 
@@ -201,6 +270,8 @@ impl Gpu {
                 | Op::Binary(_)
                 | Op::Unary(..)
                 | Op::Compare(_)
+                | Op::Logical(_)
+                | Op::Not
                 | Op::Where
                 | Op::Cast(_)
                 | Op::Slice { .. }
@@ -265,6 +336,15 @@ impl Gpu {
         let converted;
         let floats = match &t.data {
             Data::F32(x) => x,
+            Data::F16(x) => {
+                converted = x.iter().map(|v| v.to_f32()).collect();
+                &converted
+            }
+            Data::I32(x) => {
+                value.integers = Some(x.iter().copied().map(i64::from).collect());
+                converted = x.iter().map(|&v| f32::from_bits(v as u32)).collect();
+                &converted
+            }
             Data::I64(x) => {
                 value.integers = Some(x.clone());
                 if !x.iter().all(|v| (-16777216..=16777216).contains(v)) {
@@ -315,15 +395,29 @@ impl Gpu {
         body: &str,
         block: u64,
     ) -> Result<Value> {
+        if args.iter().any(|a| a.dtype != 1) {
+            return Err(Error::Unsupported("GPU kernel requires float32".into()));
+        }
+        self.dispatch_typed(args, shape, body, block, 1)
+    }
+
+    pub(crate) fn dispatch_typed(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        body: &str,
+        block: u64,
+        dtype: i32,
+    ) -> Result<Value> {
         let mut out = Value {
-            dtype: 1,
+            dtype,
             shape,
             buffer: None,
             integers: None,
             known: None,
         };
-        if args.iter().any(|a| a.buffer.is_none() || a.dtype != 1) {
-            return Err(Error::Unsupported("GPU kernel requires float32".into()));
+        if args.iter().any(|v| v.buffer.is_none()) {
+            return Err(Error::Unsupported("operand has no device storage".into()));
         }
         if args.len() >= self.device.limits().max_storage_buffers_per_shader_stage as usize {
             return Err(Error::Unsupported("GPU storage binding limit".into()));
@@ -361,16 +455,18 @@ impl Gpu {
                 String::from("fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }\n");
             // WGSL constant expressions cannot represent infinities and NaNs.
             let body = body.replace("bitcast<f32>(", "from_bits(");
-            for j in 0..args.len() {
+            for (j, arg) in args.iter().enumerate() {
+                let word = if arg.dtype == 6 { "i32" } else { "f32" };
                 src.push_str(&format!(
-                    "@group(0) @binding({j}) var<storage,read> a{j}:array<f32>;\n"
+                    "@group(0) @binding({j}) var<storage,read> a{j}:array<{word}>;\n"
                 ));
             }
             src.push_str(&format!(
-                "@group(0) @binding({}) var<storage,read_write> dst:array<f32>;
+                "@group(0) @binding({}) var<storage,read_write> dst:array<{}>;
                 @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>) {{
                 let i=id.x+id.y*{}u; if i>={n}u {{return;}} {body} }}",
                 args.len(),
+                if dtype == 6 { "i32" } else { "f32" },
                 gx * 64
             ));
             let mut cache = self.pipelines.borrow_mut();
@@ -460,6 +556,9 @@ impl Gpu {
             Data::F32(data)
         };
         let data = match (v.dtype, data) {
+            (6, Data::I64(x)) => Data::I32(x.into_iter().map(|v| v as i32).collect()),
+            (6, Data::F32(x)) => Data::I32(x.into_iter().map(|v| v.to_bits() as i32).collect()),
+            (10, Data::F32(x)) => Data::F16(x.into_iter().map(half::f16::from_f32).collect()),
             (7, Data::F32(x)) => Data::I64(x.into_iter().map(|v| v as i64).collect()),
             (9, Data::F32(x)) => Data::Bool(x.into_iter().map(|v| v != 0.).collect()),
             (_, d) => d,
@@ -548,13 +647,17 @@ impl Gpu {
         peak: Option<&mut u64>,
         weights: Option<&HashMap<String, Value>>,
     ) -> Result<Vec<Tensor>> {
-        // Encoding is synchronous. Submit or discard its commands before any readback yields.
-        let encoded = self.encode(program, inputs, passes, trace, peak, weights);
-        let encoder = self.encoder.take();
-        let outputs = encoded?;
-        if let Some(encoder) = encoder {
-            self.queue.submit([encoder.finish()]);
+        if inputs.len() != program.inputs.len() {
+            return Err(Error::Invalid("graph input count".into()));
         }
+        let inputs = inputs
+            .iter()
+            .map(|t| {
+                t.validate()?;
+                self.upload(t)
+            })
+            .collect::<Result<Vec<_>>>()?;
+        let outputs = self.submit(program, inputs, passes, trace, peak, weights)?;
         let mut tensors = Vec::with_capacity(outputs.len());
         for output in &outputs {
             tensors.push(self.download(output).await?);
@@ -562,16 +665,34 @@ impl Gpu {
         Ok(tensors)
     }
 
+    fn submit(
+        &self,
+        program: &Program,
+        inputs: Vec<Value>,
+        passes: Passes,
+        trace: Option<&mut crate::ir::Shapes>,
+        peak: Option<&mut u64>,
+        weights: Option<&HashMap<String, Value>>,
+    ) -> Result<Vec<Value>> {
+        // Submit or discard the encoder before any asynchronous readback.
+        let encoded = self.encode(program, inputs, passes, trace, peak, weights);
+        let encoder = self.encoder.take();
+        let outputs = encoded?;
+        if let Some(encoder) = encoder {
+            self.queue.submit([encoder.finish()]);
+        }
+        Ok(outputs)
+    }
+
     fn encode(
         &self,
         program: &Program,
-        inputs: Vec<Tensor>,
+        inputs: Vec<Value>,
         passes: Passes,
         mut trace: Option<&mut crate::ir::Shapes>,
         mut peak: Option<&mut u64>,
         weights: Option<&HashMap<String, Value>>,
     ) -> Result<Vec<Value>> {
-        program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
         if let Some(weights) = weights {
             values.extend(weights.iter().map(|(name, v)| (name, v.clone())));
@@ -580,9 +701,13 @@ impl Gpu {
                 values.insert(name, self.constant(t)?);
             }
         }
-        for (name, t) in program.inputs.iter().zip(&inputs) {
-            values.insert(name, self.upload(t)?);
-        }
+        values.extend(program.inputs.iter().zip(inputs));
+        program.validate_metadata(
+            &values
+                .iter()
+                .map(|(&n, v)| (n, (v.dtype, v.shape.as_slice())))
+                .collect(),
+        )?;
         for (name, v) in &values {
             program.observe_shape(name, &v.shape, &mut trace)?;
         }
@@ -609,7 +734,7 @@ impl Gpu {
         }
         let mut instructions = program.instructions.iter().peekable();
         while let Some(inst) = instructions.next() {
-            if let Op::Split {
+            let multi = if let Op::Split {
                 axis,
                 lengths,
                 allow_tail,
@@ -637,15 +762,41 @@ impl Gpu {
                     shape[d] = width;
                     let chunk = (width * inner).max(1);
                     let out = self
-                        .dispatch(
-                            &[&x.words()],
+                        .dispatch_typed(
+                            &[x],
                             shape,
                             &format!("dst[i]=a0[i/{chunk}u*{stride}u+{start}u+i%{chunk}u];"),
+                            1,
+                            x.dtype,
                         )?
                         .with_dtype(x.dtype);
                     outputs.push(out);
                     start += width * inner;
                 }
+                Some(outputs)
+            } else if let Op::Loss {
+                aggregate,
+                ignore,
+                from_logits,
+            } = &inst.op
+            {
+                let args = inst
+                    .inputs
+                    .iter()
+                    .map(|name| &values[name])
+                    .collect::<Vec<_>>();
+                Some(crate::wgsl::classification(
+                    self,
+                    &args,
+                    aggregate,
+                    *ignore,
+                    *from_logits,
+                    inst.outputs.len(),
+                )?)
+            } else {
+                None
+            };
+            if let Some(outputs) = multi {
                 for (name, out) in inst.outputs.iter().zip(outputs) {
                     program.observe_shape(name, &out.shape, &mut trace)?;
                     values.insert(name, out);
@@ -687,7 +838,14 @@ impl Gpu {
                             .as_deref()
                             .ok_or_else(|| Error::Unsupported("device-only class labels".into()))?;
                         crate::loss::validate_labels(ids, *classes, *ignore)?;
-                        args[0].clone()
+                        if args[0].dtype == 7 {
+                            args[0].clone()
+                        } else {
+                            self.upload(&Tensor {
+                                shape: args[0].shape.clone(),
+                                data: Data::I64(ids.to_vec()),
+                            })?
+                        }
                     }
                     Op::Size => {
                         let size = i64::try_from(volume(&args[0].shape)?)
@@ -737,7 +895,8 @@ impl Gpu {
                     }
                     op => {
                         let next = instructions.peek();
-                        let fuse = passes.fuse
+                        let fuse = args.iter().all(|a| a.dtype == 1)
+                            && passes.fuse
                             && matches!(
                                 op,
                                 Op::Binary(_) | Op::BatchNorm { train: false, .. } | Op::Unary(..)
