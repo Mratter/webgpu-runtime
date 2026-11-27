@@ -1,5 +1,6 @@
 pub mod cpu;
 pub mod ir;
+pub mod matrix;
 pub mod onnx;
 pub mod reduce;
 pub mod shape;

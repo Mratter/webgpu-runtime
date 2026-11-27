@@ -171,6 +171,13 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    MatMul,
+    Gemm {
+        trans_a: bool,
+        trans_b: bool,
+        alpha: f32,
+        beta: f32,
+    },
     Shape {
         start: i64,
         end: i64,
@@ -240,6 +247,11 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Gemm" if version >= 7 => {
+                alpha = 1.0;
+                beta = 1.0;
+                &["transA", "transB", "alpha", "beta"]
+            }
             "Shape" if version >= 15 => &["start", "end"],
             "Reshape" if version >= 14 => &["allowzero"],
             "Squeeze" | "Unsqueeze" if version < 13 => &["axes"],
@@ -290,6 +302,13 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "MatMul" => Op::MatMul,
+            "Gemm" if version >= 7 => Op::Gemm {
+                trans_a: attr(n, "transA", 2)?.is_some_and(|a| a.i != 0),
+                trans_b: attr(n, "transB", 2)?.is_some_and(|a| a.i != 0),
+                alpha,
+                beta,
+            },
             "Shape" => Op::Shape {
                 start: attr(n, "start", 2)?.map_or(0, |a| a.i),
                 end: attr(n, "end", 2)?.map_or(i64::MAX, |a| a.i),
@@ -403,6 +422,9 @@ impl Instruction {
             )));
         }
         let mut inputs = n.inputs.clone();
+        if matches!(op, Op::Gemm { .. }) && inputs.len() == 3 && inputs[2].is_empty() {
+            inputs.pop();
+        }
         if matches!(
             op,
             Op::Reduce {
@@ -419,6 +441,8 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::MatMul => 2..=2,
+            Op::Gemm { .. } => 2..=3,
             Op::Reshape { .. }
             | Op::Expand
             | Op::Squeeze {

@@ -34,6 +34,13 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::MatMul => return crate::matrix::matmul(a, args[1]),
+        Op::Gemm {
+            trans_a,
+            trans_b,
+            alpha,
+            beta,
+        } => return crate::matrix::gemm(args, *trans_a, *trans_b, *alpha, *beta),
         Op::Shape { start, end } => return Ok(crate::shape::slice_shape(&a.shape, *start, *end)),
         Op::Size => {
             return Ok(Tensor {
