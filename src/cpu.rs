@@ -187,6 +187,14 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Tile => return crate::index::tile(a, args[1]),
+        Op::Range => return crate::index::range(args),
+        Op::ArgExtreme {
+            axis,
+            keep,
+            last,
+            max,
+        } => return crate::index::arg_extreme(a, *axis, *keep, *last, *max),
         Op::Variadic { binary, mean } => {
             let mut result = a.clone();
             for next in &args[1..] {

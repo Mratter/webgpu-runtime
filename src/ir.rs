@@ -201,6 +201,14 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Tile,
+    Range,
+    ArgExtreme {
+        axis: i64,
+        keep: bool,
+        last: bool,
+        max: bool,
+    },
     Variadic {
         binary: Binary,
         mean: bool,
@@ -333,6 +341,7 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "ArgMax" | "ArgMin" => &["axis", "keepdims", "select_last_index"],
             "Mod" => &["fmod"],
             "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
                 &["reduction", "ignore_index"]
@@ -413,6 +422,14 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Tile" => Op::Tile,
+            "Range" => Op::Range,
+            "ArgMax" | "ArgMin" => Op::ArgExtreme {
+                axis: attr(n, "axis", 2)?.map_or(0, |a| a.i),
+                keep: attr(n, "keepdims", 2)?.is_none_or(|a| a.i != 0),
+                last: attr(n, "select_last_index", 2)?.is_some_and(|a| a.i != 0),
+                max: n.op == "ArgMax",
+            },
             "Max" | "Min" | "Sum" | "Mean" if version >= 8 => {
                 let binary = match n.op.as_str() {
                     "Max" => Binary::Max,
@@ -659,6 +676,8 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Range => 3..=3,
+            Op::Tile => 2..=2,
             Op::Variadic { .. } => 1..=usize::MAX,
             Op::Loss { .. } => 2..=3,
             Op::LayerNorm { rms: true, .. } => 2..=2,

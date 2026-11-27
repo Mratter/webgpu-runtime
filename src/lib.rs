@@ -1,5 +1,6 @@
 mod conv;
 pub mod cpu;
+mod index;
 pub mod ir;
 mod loss;
 pub mod matrix;
