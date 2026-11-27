@@ -201,6 +201,11 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Clip {
+        min_attr: f32,
+        max_attr: f32,
+        has_min: bool,
+    },
     Trilu {
         upper: bool,
     },
@@ -349,6 +354,7 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Clip" if version < 11 => &["min", "max"],
             "Trilu" => &["upper"],
             "Split" if version >= 18 => &["axis", "num_outputs"],
             "Split" if version >= 13 => &["axis"],
@@ -434,6 +440,11 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Clip" => Op::Clip {
+                min_attr: attr(n, "min", 1)?.map_or(f32::MIN, |a| a.f),
+                max_attr: attr(n, "max", 1)?.map_or(f32::MAX, |a| a.f),
+                has_min: n.inputs.get(1).is_some_and(|s| !s.is_empty()),
+            },
             "Trilu" => Op::Trilu {
                 upper: attr(n, "upper", 2)?.is_none_or(|a| a.i != 0),
             },
@@ -675,6 +686,12 @@ impl Instruction {
             )));
         }
         let mut inputs = n.inputs.clone();
+        if matches!(op, Op::Clip { .. }) && version >= 11 {
+            if inputs.len() > 3 || inputs.first().is_none_or(String::is_empty) {
+                return Err(Error::Invalid("Clip input count".into()));
+            }
+            inputs.retain(|s| !s.is_empty());
+        }
         if matches!(op, Op::Trilu { .. } | Op::Split { .. })
             && inputs.len() == 2
             && inputs[1].is_empty()
@@ -711,6 +728,7 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Clip { .. } if version >= 11 => 1..=3,
             Op::Trilu { .. } => 1..=2,
             Op::Split { .. } if version >= 13 => 1..=2,
             Op::Range => 3..=3,

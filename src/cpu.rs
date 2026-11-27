@@ -199,6 +199,41 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Clip {
+            min_attr,
+            max_attr,
+            has_min,
+        } => {
+            if args[1..]
+                .iter()
+                .any(|b| !b.shape.is_empty() || b.data.dtype() != a.data.dtype())
+            {
+                return Err(Error::Invalid(
+                    "Clip bounds must be matching scalar tensors".into(),
+                ));
+            }
+            let bounds = match a.data {
+                Data::F32(_) => (Data::F32(vec![*min_attr]), Data::F32(vec![*max_attr])),
+                Data::I32(_) => (Data::I32(vec![i32::MIN]), Data::I32(vec![i32::MAX])),
+                Data::I64(_) => (Data::I64(vec![i64::MIN]), Data::I64(vec![i64::MAX])),
+                _ => return Err(Error::Unsupported("Clip data type".into())),
+            };
+            let low = Tensor {
+                shape: vec![],
+                data: bounds.0,
+            };
+            let high = Tensor {
+                shape: vec![],
+                data: bounds.1,
+            };
+            let lower = if *has_min { args[1] } else { &low };
+            let upper = args
+                .get(1 + usize::from(*has_min))
+                .copied()
+                .unwrap_or(&high);
+            let y = elementwise(&Op::Binary(Binary::Max), a, lower)?;
+            return elementwise(&Op::Binary(Binary::Min), &y, upper);
+        }
         Op::Trilu { upper } => return crate::index::trilu(a, args.get(1).copied(), *upper),
         Op::Tile => return crate::index::tile(a, args[1]),
         Op::Range => return crate::index::range(args),
