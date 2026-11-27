@@ -32,15 +32,7 @@ pub(crate) fn pool(
     let taps = volume(kernel)?;
     let mut values = Vec::with_capacity(size);
     let mut locations = Vec::new();
-    let value = |i: usize| match &x.data {
-        Data::F32(v) => f64::from(v[i]),
-        Data::F16(v) => v[i].to_f64(),
-        Data::F64(v) => v[i],
-        _ => unreachable!(),
-    };
-    if !matches!(x.data, Data::F32(_) | Data::F16(_) | Data::F64(_)) {
-        return Err(Error::Unsupported("pool input type".into()));
-    }
+    let data = x.data.floats()?;
     for i in 0..size {
         let base = i / output_plane * input_plane;
         let mut best = f64::NEG_INFINITY;
@@ -49,7 +41,7 @@ pub(crate) fn pool(
         let mut count = 0;
         for tap in 0..taps {
             if let Some((offset, column)) = window.source(spatial, kernel, i % output_plane, tap) {
-                let v = value(base + offset);
+                let v = data.get(base + offset);
                 if count == 0 || v > best {
                     best = v;
                     index = base + if columns { column } else { offset };
@@ -61,18 +53,16 @@ pub(crate) fn pool(
         values.push(if max {
             best
         } else {
-            let divisor = if include_pad
-                && ceil
-                && matches!(
-                    spec.padding,
-                    crate::conv::Padding::Explicit | crate::conv::Padding::Valid
-                ) {
-                window.padded_taps(spatial, kernel, spec.pads.as_deref(), i % output_plane)
-            } else if include_pad {
-                taps
-            } else {
-                count
-            };
+            let divisor = divisor(
+                spec,
+                &window,
+                spatial,
+                kernel,
+                i % output_plane,
+                ceil,
+                include_pad,
+                count,
+            )?;
             sum / divisor as f64
         });
         if indices {
@@ -81,12 +71,7 @@ pub(crate) fn pool(
     }
     let mut out = vec![Tensor {
         shape: shape.clone(),
-        data: match &x.data {
-            Data::F64(_) => Data::F64(values),
-            Data::F32(_) => Data::F32(values.into_iter().map(|n| n as f32).collect()),
-            Data::F16(_) => Data::F16(values.into_iter().map(half::f16::from_f64).collect()),
-            _ => unreachable!(),
-        },
+        data: data.pack(values),
     }];
     if indices {
         out.push(Tensor {
@@ -95,4 +80,137 @@ pub(crate) fn pool(
         });
     }
     Ok(out)
+}
+
+fn divisor(
+    spec: &Conv,
+    window: &crate::conv::Window,
+    spatial: &[usize],
+    kernel: &[usize],
+    pos: usize,
+    ceil: bool,
+    pad: bool,
+    valid: usize,
+) -> Result<usize> {
+    if !pad {
+        return Ok(valid);
+    }
+    if ceil
+        && matches!(
+            spec.padding,
+            crate::conv::Padding::Explicit | crate::conv::Padding::Valid
+        )
+    {
+        Ok(window.padded_taps(spatial, kernel, spec.pads.as_deref(), pos))
+    } else {
+        volume(kernel)
+    }
+}
+
+pub(crate) struct PoolAdjoint {
+    pub starts: Vec<u32>,
+    pub positions: Vec<u32>,
+    pub fractions: Vec<f32>,
+}
+
+impl PoolAdjoint {
+    pub fn new(
+        spec: &Conv,
+        spatial: &[usize],
+        global: bool,
+        ceil: bool,
+        pad: bool,
+    ) -> Result<Self> {
+        let kernel = if global {
+            spatial
+        } else {
+            spec.kernel
+                .as_deref()
+                .ok_or_else(|| Error::Invalid("pool kernel".into()))?
+        };
+        let window = spec.window(spatial, kernel, ceil)?;
+        let input = volume(spatial)?;
+        let output = volume(&window.shape)?;
+        if input >= u32::MAX as usize || output >= u32::MAX as usize {
+            return Err(Error::Unsupported("pool adjoint index range".into()));
+        }
+        let mut edges = vec![Vec::new(); input];
+        let mut fractions = Vec::with_capacity(output);
+        let taps = volume(kernel)?;
+        for pos in 0..output {
+            let mut count = 0;
+            for tap in 0..taps {
+                if let Some((src, _)) = window.source(spatial, kernel, pos, tap) {
+                    edges[src].push(pos as u32);
+                    count += 1;
+                }
+            }
+            fractions
+                .push(1. / divisor(spec, &window, spatial, kernel, pos, ceil, pad, count)? as f32);
+        }
+        let mut starts = vec![0];
+        let mut positions = Vec::new();
+        for row in edges {
+            positions.extend(row);
+            starts.push(
+                u32::try_from(positions.len())
+                    .map_err(|_| Error::Unsupported("pool adjoint edge count".into()))?,
+            );
+        }
+        Ok(Self {
+            starts,
+            positions,
+            fractions,
+        })
+    }
+}
+
+pub(crate) fn backward(
+    x: &Tensor,
+    g: &Tensor,
+    spec: &Conv,
+    max: bool,
+    global: bool,
+    ceil: bool,
+    pad: bool,
+) -> Result<Tensor> {
+    let [_, _, spatial @ ..] = x.shape.as_slice() else {
+        return Err(Error::Invalid("pool adjoint rank".into()));
+    };
+    let plan = PoolAdjoint::new(spec, spatial, global, ceil, pad)?;
+    let winner = if max {
+        let out = pool(x, spec, true, global, ceil, pad, false, true)?
+            .pop()
+            .unwrap();
+        let Data::I64(ids) = out.data else {
+            unreachable!()
+        };
+        Some(ids)
+    } else {
+        None
+    };
+    let Data::F32(dy) = &g.data else {
+        return Err(Error::Unsupported("pool gradient dtype".into()));
+    };
+    let width = volume(spatial)?;
+    let out = plan.fractions.len();
+    let mut dx = vec![0.; volume(&x.shape)?];
+    for (i, v) in dx.iter_mut().enumerate() {
+        let p = i % width;
+        let base = i / width * out;
+        for &j in &plan.positions[plan.starts[p] as usize..plan.starts[p + 1] as usize] {
+            let j = j as usize;
+            if let Some(ids) = &winner {
+                if ids[base + j] == i as i64 {
+                    *v += dy[base + j];
+                }
+            } else {
+                *v += dy[base + j] * plan.fractions[j];
+            }
+        }
+    }
+    Ok(Tensor {
+        shape: x.shape.clone(),
+        data: Data::F32(dx),
+    })
 }

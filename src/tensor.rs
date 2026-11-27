@@ -10,7 +10,48 @@ pub enum Data {
     Bool(Vec<bool>),
 }
 
+pub(crate) enum FloatView<'a> {
+    Half(&'a [half::f16]),
+    Single(&'a [f32]),
+    Double(&'a [f64]),
+}
+
+impl FloatView<'_> {
+    pub fn get(&self, i: usize) -> f64 {
+        match self {
+            Self::Half(v) => v[i].to_f64(),
+            Self::Single(v) => f64::from(v[i]),
+            Self::Double(v) => v[i],
+        }
+    }
+    pub fn len(&self) -> usize {
+        match self {
+            Self::Half(v) => v.len(),
+            Self::Single(v) => v.len(),
+            Self::Double(v) => v.len(),
+        }
+    }
+    pub fn pack(&self, values: Vec<f64>) -> Data {
+        match self {
+            Self::Half(_) => Data::F16(values.into_iter().map(half::f16::from_f64).collect()),
+            Self::Single(_) => Data::F32(values.into_iter().map(|x| x as f32).collect()),
+            Self::Double(_) => Data::F64(values),
+        }
+    }
+}
 impl Data {
+    pub(crate) fn floats(&self) -> Result<FloatView<'_>> {
+        match self {
+            Self::F32(v) => Ok(FloatView::Single(v)),
+            Self::F16(v) => Ok(FloatView::Half(v)),
+            Self::F64(v) => Ok(FloatView::Double(v)),
+            _ => Err(Error::Unsupported(format!(
+                "floating-point operand required, got {}",
+                self.dtype()
+            ))),
+        }
+    }
+
     pub fn dtype(&self) -> i32 {
         match self {
             Self::F32(_) => 1,

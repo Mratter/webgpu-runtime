@@ -104,10 +104,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
     let mut records = Vec::new();
-    for ((variant, _), ms) in variants.into_iter().zip(samples) {
+    for ((name, variant), ms) in variants.into_iter().zip(samples) {
         let mut sorted = ms.clone();
         sorted.sort_by(f64::total_cmp);
-        records.push(serde_json::json!({"variant":variant,"milliseconds":ms,"median_ms":sorted[sorted.len()/2],"exact_cpu_match":true}));
+        let peak = pollster::block_on(gpu.peak_graph_bytes(&program, vec![x.clone()], variant))?;
+        records.push(serde_json::json!({"variant":name,"peak_graph_buffer_bytes":peak,"milliseconds":ms,"median_ms":sorted[sorted.len()/2],"exact_cpu_match":true}));
     }
     let record = serde_json::json!({"adapter":gpu.adapter,"input_shape":x.shape,"nodes":model.graph.unwrap().nodes.len(),"warmup_per_variant":1,"results":records});
     fs::write(

@@ -197,15 +197,18 @@ fn main() -> Result<()> {
     let cpu = summarize(&cases, false);
     let webgpu = summarize(&cases, true);
     let pin: serde_json::Value = serde_json::from_str(include_str!("../../scripts/onnx.json"))?;
-    let mut limited = BTreeMap::<&str, usize>::new();
-    for case in &cases {
-        if matches!(case.cpu, Outcome::Unsupported(_)) {
-            for op in &case.operators {
-                *limited.entry(op).or_default() += 1;
+    let limited = |gpu: bool| {
+        let mut counts = BTreeMap::<String, usize>::new();
+        for case in &cases {
+            let status = if gpu { &case.webgpu } else { &case.cpu };
+            if matches!(status, Outcome::Unsupported(_)) {
+                for op in &case.operators {
+                    *counts.entry(op.clone()).or_default() += 1;
+                }
             }
         }
-    }
-
+        counts
+    };
     let table = format!(
         "| Backend | Passed | Total | Unsupported | Failed |\n|---|---:|---:|---:|---:|\n| CPU | {} | {} | {} | {} |\n| WebGPU | {} | {} | {} | {} |\n",
         cpu.passed,
@@ -223,7 +226,7 @@ fn main() -> Result<()> {
         .count();
     let report = serde_json::json!({"suite": pin, "cpu": cpu, "float_comparison":{"atol":ATOL,"rtol":RTOL,"equal_nan":true},
         "webgpu": webgpu,"webgpu_passes_without_dispatch":without_dispatch,"adapter":gpu.adapter,
-        "operators_in_unsupported_cpu_cases": limited, "cases": cases});
+        "operators_in_unsupported_cpu_cases": limited(false),"operators_in_unsupported_webgpu_cases": limited(true), "cases": cases});
     fs::create_dir_all(results)?;
     fs::write(
         results.join("conformance.json"),

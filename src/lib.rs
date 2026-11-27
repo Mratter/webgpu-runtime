@@ -1,7 +1,9 @@
+mod adjoint;
 mod autodiff;
 mod conv;
 pub mod cpu;
 mod index;
+mod infer_shape;
 pub mod ir;
 mod loss;
 pub mod matrix;

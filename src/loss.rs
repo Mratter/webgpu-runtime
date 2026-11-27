@@ -4,13 +4,36 @@ use crate::{
     tensor::{Data, Tensor, volume},
 };
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Aggregation {
     None,
     Sum,
     Mean,
 }
 
+pub(crate) fn checked_labels(t: &Tensor, classes: usize, ignore: Option<i64>) -> Result<Tensor> {
+    let ids = match &t.data {
+        Data::I64(v) => v.clone(),
+        Data::I32(v) => v.iter().map(|&v| i64::from(v)).collect(),
+        _ => return Err(Error::Invalid("classification label type".into())),
+    };
+    validate_labels(&ids, classes, ignore)?;
+    Ok(Tensor {
+        shape: t.shape.clone(),
+        data: Data::I64(ids),
+    })
+}
+
+pub(crate) fn validate_labels(ids: &[i64], classes: usize, ignore: Option<i64>) -> Result<()> {
+    if ids
+        .iter()
+        .any(|&id| Some(id) != ignore && usize::try_from(id).map_or(true, |i| i >= classes))
+    {
+        Err(Error::Invalid("class label out of bounds".into()))
+    } else {
+        Ok(())
+    }
+}
 pub fn classification_loss(
     args: &[&Tensor],
     aggregate: &Aggregation,

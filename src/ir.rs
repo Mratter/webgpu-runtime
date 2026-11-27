@@ -213,7 +213,7 @@ pub enum Logical {
     Or,
     Xor,
 }
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Op {
     Clip {
         min_attr: f32,
@@ -278,6 +278,18 @@ pub enum Op {
     },
     Conv(crate::conv::Conv),
     ConvGradient(crate::conv::Conv, usize),
+    PoolGradient {
+        window: crate::conv::Conv,
+        max: bool,
+        global: bool,
+        ceil: bool,
+        pad: bool,
+    },
+    IndexGradient(Box<Op>, Vec<usize>),
+    ClassLabels {
+        classes: usize,
+        ignore: Option<i64>,
+    },
     MatMul,
     InstanceNorm(f32),
     ResizeNearest,
@@ -784,7 +796,7 @@ impl Instruction {
             inputs.pop();
         }
         if matches!(op, Op::Slice { .. }) {
-            if inputs[..3].iter().any(String::is_empty) {
+            if inputs.len() < 3 || inputs[..3].iter().any(String::is_empty) {
                 return Err(Error::Invalid("missing Slice input".into()));
             }
             inputs.retain(|s| !s.is_empty());

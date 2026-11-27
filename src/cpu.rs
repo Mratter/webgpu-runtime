@@ -63,6 +63,9 @@ impl Program {
         self.run_traced(inputs, None)
     }
     pub fn trace_shapes(&self, inputs: Vec<Tensor>) -> Result<crate::ir::Shapes> {
+        if let Some(shapes) = self.infer_shapes(&inputs)? {
+            return Ok(shapes);
+        }
         let mut shapes = Default::default();
         self.run_traced(inputs, Some(&mut shapes))?;
         Ok(shapes)
@@ -260,6 +263,22 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
                 Data::F32(_) => (Data::F32(vec![*min_attr]), Data::F32(vec![*max_attr])),
                 Data::I32(_) => (Data::I32(vec![i32::MIN]), Data::I32(vec![i32::MAX])),
                 Data::I64(_) => (Data::I64(vec![i64::MIN]), Data::I64(vec![i64::MAX])),
+                Data::F64(_) => (
+                    Data::F64(vec![if *min_attr == f32::MIN {
+                        f64::MIN
+                    } else {
+                        f64::from(*min_attr)
+                    }]),
+                    Data::F64(vec![if *max_attr == f32::MAX {
+                        f64::MAX
+                    } else {
+                        f64::from(*max_attr)
+                    }]),
+                ),
+                Data::F16(_) => (
+                    Data::F16(vec![half::f16::from_f32(*min_attr)]),
+                    Data::F16(vec![half::f16::from_f32(*max_attr)]),
+                ),
                 _ => return Err(Error::Unsupported("Clip data type".into())),
             };
             let low = Tensor {
@@ -278,6 +297,17 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             let y = elementwise(&Op::Binary(Binary::Max), a, lower)?;
             return elementwise(&Op::Binary(Binary::Min), &y, upper);
         }
+        Op::ClassLabels { classes, ignore } => {
+            return crate::loss::checked_labels(a, *classes, *ignore);
+        }
+        Op::PoolGradient {
+            window,
+            max,
+            global,
+            ceil,
+            pad,
+        } => return crate::pool::backward(a, args[1], window, *max, *global, *ceil, *pad),
+        Op::IndexGradient(op, shape) => return crate::adjoint::index_gradient(op, shape, args),
         Op::Trilu { upper } => return crate::index::trilu(a, args.get(1).copied(), *upper),
         Op::Tile => return crate::index::tile(a, args[1]),
         Op::Range => return crate::index::range(args),

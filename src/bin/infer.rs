@@ -21,6 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(Tensor::decode(&TensorProto::decode(&bytes[..])?)?)
         })
         .collect::<Result<Vec<_>, _>>()?;
+    let inferred = program.infer_shapes(&inputs)?;
     let gpu = match args[0].to_str() {
         Some("webgpu") => Some(pollster::block_on(Gpu::new())?),
         Some("cpu") => None,
@@ -52,6 +53,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             samples.push(seconds);
         }
     }
+    if let Some(shapes) = &inferred {
+        for (name, t) in program.output_names().iter().zip(&outputs) {
+            if shapes[name] != t.shape {
+                return Err(format!("inferred shape of {name} differs from actual").into());
+            }
+        }
+    }
     fs::create_dir_all(&args[3])?;
     for (i, t) in outputs.iter().enumerate() {
         fs::write(
@@ -61,7 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!(
         "{}",
-        serde_json::json!({"seconds":samples[0],"samples_seconds":samples,"adapter":gpu.map(|g|g.adapter)})
+        serde_json::json!({"shapes_inferred":inferred.is_some(),"seconds":samples[0],"samples_seconds":samples,"adapter":gpu.map(|g|g.adapter)})
     );
     Ok(())
 }

@@ -26,6 +26,21 @@ fn check(dir: &Path, gpu: Option<&Gpu>) -> Result<(usize, f64), Box<dyn Error>> 
         Some(g) => pollster::block_on(g.run(&p, inputs))?,
         None => p.run(inputs)?,
     };
+    if outputs.len() != names.len() + 1 {
+        return Err("differentiated graph output count".into());
+    }
+    let expected = tensor(dir.join("value.pb"))?;
+    let (Data::F32(a), Data::F32(b)) = (&outputs[0].data, &expected.data) else {
+        return Err("forward dtype".into());
+    };
+    if outputs[0].shape != expected.shape
+        || a.len() != b.len()
+        || a.iter().zip(b).any(|(&x, &y)| {
+            !((f64::from(x) - f64::from(y)).abs() <= 3e-5 + 1e-4 * f64::from(y).abs())
+        })
+    {
+        return Err("differentiated forward output mismatch".into());
+    }
     let mut count = 0;
     let mut worst = 0.0f64;
     for (j, x) in outputs.iter().skip(1).enumerate() {

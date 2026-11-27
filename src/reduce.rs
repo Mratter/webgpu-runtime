@@ -1,6 +1,6 @@
 use crate::{
     Error, Result,
-    tensor::{Data, Tensor, offset, volume},
+    tensor::{Tensor, offset, volume},
 };
 
 #[derive(Debug, Clone, Copy)]
@@ -36,9 +36,7 @@ pub fn reduce(
     noop: bool,
     op: Reduction,
 ) -> Result<Tensor> {
-    let Data::F32(data) = &input.data else {
-        return Err(Error::Unsupported(format!("non-float {op:?} reduction")));
-    };
+    let data = input.data.floats()?;
     let rank = input.shape.len();
     let mut mask = vec![axes.is_empty() && !noop; rank];
     for &index in axes {
@@ -63,7 +61,7 @@ pub fn reduce(
     if size == 0 {
         return Ok(Tensor {
             shape,
-            data: Data::F32(Vec::new()),
+            data: data.pack(Vec::new()),
         });
     }
     let mut stride = 1;
@@ -81,9 +79,9 @@ pub fn reduce(
         _ => 0.0,
     };
     let mut values = vec![initial; size];
-    for (i, &x) in data.iter().enumerate() {
+    for i in 0..data.len() {
         let acc = &mut values[offset(i, &input.shape, &strides)];
-        let x = f64::from(x);
+        let x = data.get(i);
         *acc = match op {
             Reduction::Max if !x.is_nan() && !acc.is_nan() => acc.max(x),
             Reduction::Min if !x.is_nan() && !acc.is_nan() => acc.min(x),
@@ -107,20 +105,18 @@ pub fn reduce(
             Reduction::LogSum => x.ln(),
             Reduction::Mean => x / (count as f64),
             _ => x,
-        } as f32)
+        })
         .collect();
     Ok(Tensor {
         shape,
-        data: Data::F32(out),
+        data: data.pack(out),
     })
 }
 
 pub fn softmax(a: &Tensor, index: i64, log: bool, flatten: bool) -> Result<Tensor> {
-    let Data::F32(v) = &a.data else {
-        return Err(Error::Unsupported("non-float softmax".into()));
-    };
+    let v = a.data.floats()?;
     let d = axis(index, a.shape.len())?;
-    if v.is_empty() {
+    if v.len() == 0 {
         return Ok(a.clone());
     }
     let (width, step) = if flatten {
@@ -132,27 +128,31 @@ pub fn softmax(a: &Tensor, index: i64, log: bool, flatten: bool) -> Result<Tenso
     for base in (0..v.len()).step_by(width * step) {
         for inner in 0..step {
             let row = (0..width).map(|j| base + inner + j * step);
-            let max = row.clone().map(|i| v[i]).fold(f32::NEG_INFINITY, f32::max);
-            let shifted = |i: usize| f64::from(v[i]) - f64::from(max);
+            let max = row
+                .clone()
+                .map(|i| v.get(i))
+                .fold(f64::NEG_INFINITY, f64::max);
+            let shifted = |i: usize| v.get(i) - max;
             let sum: f64 = row.clone().map(|i| shifted(i).exp()).sum();
             let log_sum = sum.ln();
             for i in row {
                 out[i] = if log {
-                    (shifted(i) - log_sum) as f32
+                    shifted(i) - log_sum
                 } else {
-                    (shifted(i).exp() / sum) as f32
+                    shifted(i).exp() / sum
                 };
             }
         }
     }
     Ok(Tensor {
         shape: a.shape.clone(),
-        data: Data::F32(out),
+        data: v.pack(out),
     })
 }
 
 #[test]
 fn composite_noop_still_squares_each_value() {
+    use crate::tensor::Data;
     let a = Tensor {
         shape: vec![2],
         data: Data::F32(vec![2.0, -3.0]),
@@ -164,4 +164,25 @@ fn composite_noop_still_squares_each_value() {
         Data::F32(vec![4.0, 9.0])
     );
     assert!(reduce(&a, &[0, -1], false, false, Reduction::Sum).is_err());
+}
+
+#[test]
+fn double_softmax_and_half_reduction_keep_the_input_dtype() {
+    use crate::tensor::Data;
+    let a = Tensor {
+        shape: vec![2],
+        data: Data::F64(vec![1., 1. + 1e-10]),
+    };
+    let Data::F64(v) = softmax(&a, -1, false, false).unwrap().data else {
+        panic!("Softmax dtype")
+    };
+    assert!((v[1] - 0.5 - 2.5e-11).abs() < 1e-14);
+    let h = Tensor {
+        shape: vec![2],
+        data: Data::F16(vec![half::f16::ONE; 2]),
+    };
+    assert_eq!(
+        reduce(&h, &[], false, false, Reduction::Sum).unwrap().data,
+        Data::F16(vec![half::f16::from_f32(2.)])
+    );
 }

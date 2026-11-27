@@ -4,7 +4,7 @@ use crate::{
     tensor::{Data, Tensor, volume},
 };
 
-fn indices(t: &Tensor) -> Result<Vec<i64>> {
+pub(crate) fn indices(t: &Tensor) -> Result<Vec<i64>> {
     if t.shape.len() != 1 {
         return Err(Error::Invalid("Slice parameter must be a vector".into()));
     }

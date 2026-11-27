@@ -147,6 +147,17 @@ impl Gpu {
         {
             return Ok(None);
         }
+        let shapes = ts.iter().map(|t| t.shape.as_slice()).collect::<Vec<_>>();
+        let values = ts.iter().copied().map(Some).collect::<Vec<_>>();
+        let Some(outputs) = crate::infer_shape::output_shapes(op, &shapes, &values, 1)? else {
+            return Ok(None);
+        };
+        if outputs
+            .iter()
+            .any(|s| volume(s).map_or(true, |n| n > 65536))
+        {
+            return Ok(None);
+        }
         let t = match crate::cpu::evaluate(op, &ts) {
             Ok(t) => t,
             Err(Error::Unsupported(_)) => return Ok(None),
@@ -221,6 +232,9 @@ impl Gpu {
         };
         if args.iter().any(|a| a.buffer.is_none() || a.dtype != 1) {
             return Err(Error::Unsupported("GPU kernel requires float32".into()));
+        }
+        if args.len() >= self.device.limits().max_storage_buffers_per_shader_stage as usize {
+            return Err(Error::Unsupported("GPU storage binding limit".into()));
         }
         let size = out.bytes()?;
         self.check_size(size)?;
@@ -360,7 +374,7 @@ impl Gpu {
         passes: Passes,
     ) -> Result<Vec<Tensor>> {
         self.device.push_error_scope(wgpu::ErrorFilter::Validation);
-        let result = self.execute(program, inputs, passes, None).await;
+        let result = self.execute(program, inputs, passes, None, None).await;
         if let Some(err) = self.device.pop_error_scope().await {
             return Err(Error::Invalid(format!("WebGPU validation: {err}")));
         }
@@ -372,6 +386,9 @@ impl Gpu {
         program: &Program,
         inputs: Vec<Tensor>,
     ) -> Result<crate::ir::Shapes> {
+        if let Some(shapes) = program.infer_shapes(&inputs)? {
+            return Ok(shapes);
+        }
         let mut shapes = crate::ir::Shapes::new();
         self.device.push_error_scope(wgpu::ErrorFilter::Validation);
         let result = self
@@ -383,6 +400,7 @@ impl Gpu {
                     ..Default::default()
                 },
                 Some(&mut shapes),
+                None,
             )
             .await;
         if let Some(err) = self.device.pop_error_scope().await {
@@ -391,12 +409,32 @@ impl Gpu {
         result?;
         Ok(shapes)
     }
+    /// Peak bytes of distinct storage buffers named by the graph while encoding a run.
+    pub async fn peak_graph_bytes(
+        &self,
+        program: &Program,
+        inputs: Vec<Tensor>,
+        passes: Passes,
+    ) -> Result<u64> {
+        self.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let mut peak = 0;
+        let result = self
+            .execute(program, inputs, passes, None, Some(&mut peak))
+            .await;
+        if let Some(err) = self.device.pop_error_scope().await {
+            return Err(Error::Invalid(err.to_string()));
+        }
+        result?;
+        Ok(peak)
+    }
+
     async fn execute(
         &self,
         program: &Program,
         inputs: Vec<Tensor>,
         passes: Passes,
         mut trace: Option<&mut crate::ir::Shapes>,
+        mut peak: Option<&mut u64>,
     ) -> Result<Vec<Tensor>> {
         program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
@@ -409,6 +447,17 @@ impl Gpu {
         for (name, v) in &values {
             program.observe_shape(name, &v.shape, &mut trace)?;
         }
+        let mut sample = |values: &HashMap<&String, Value>, extra: Option<&Value>| {
+            if let Some(p) = peak.as_deref_mut() {
+                let distinct: std::collections::HashSet<_> = values
+                    .values()
+                    .chain(extra)
+                    .filter_map(|v| v.buffer.as_ref())
+                    .collect();
+                *p = (*p).max(distinct.into_iter().map(wgpu::Buffer::size).sum::<u64>());
+            }
+        };
+        sample(&values, None);
         // Graph outputs have one extra reader at download. Repeated inputs count separately.
         let mut uses = HashMap::new();
         for name in program
@@ -462,6 +511,7 @@ impl Gpu {
                     program.observe_shape(name, &out.shape, &mut trace)?;
                     values.insert(name, out);
                 }
+                sample(&values, None);
                 if passes.lifetimes {
                     for name in &inst.inputs {
                         let left = uses.get_mut(name).unwrap();
@@ -492,6 +542,14 @@ impl Gpu {
                 match &inst.op {
                     Op::Constant(t) => self.constant(t)?,
                     Op::Identity => args[0].clone(),
+                    Op::ClassLabels { classes, ignore } => {
+                        let ids = args[0]
+                            .integers
+                            .as_deref()
+                            .ok_or_else(|| Error::Unsupported("device-only class labels".into()))?;
+                        crate::loss::validate_labels(ids, *classes, *ignore)?;
+                        args[0].clone()
+                    }
                     Op::Shape { start, end } => {
                         self.constant(&crate::shape::slice_shape(&args[0].shape, *start, *end))?
                     }
@@ -559,7 +617,11 @@ impl Gpu {
                     }
                 }
             };
+            sample(&values, Some(&out));
             program.observe_shape(output_name, &out.shape, &mut trace)?;
+            if output_name != &inst.outputs[0] {
+                program.observe_shape(&inst.outputs[0], &out.shape, &mut trace)?;
+            }
             if passes.lifetimes {
                 for name in &inst.inputs {
                     let left = uses.get_mut(name).unwrap();

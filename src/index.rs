@@ -221,20 +221,16 @@ fn integer_range(start: i64, end: i64, delta: i64) -> Result<impl ExactSizeItera
     Ok((0..count).map(move |i| (i128::from(start) + i as i128 * delta) as i64))
 }
 
-pub fn range(args: &[&Tensor]) -> Result<Tensor> {
+pub(crate) fn range_length(args: &[&Tensor]) -> Result<usize> {
     if args.iter().any(|t| !scalar_argument(&t.shape)) {
         return Err(Error::Invalid(
             "Range requires a scalar or singleton vector per input".into(),
         ));
     }
-    let (shape, data) = match (&args[0].data, &args[1].data, &args[2].data) {
-        (Data::I64(a), Data::I64(b), Data::I64(s)) => {
-            let v = integer_range(a[0], b[0], s[0])?;
-            (vec![v.len()], Data::I64(v.collect()))
-        }
+    match (&args[0].data, &args[1].data, &args[2].data) {
+        (Data::I64(a), Data::I64(b), Data::I64(s)) => Ok(integer_range(a[0], b[0], s[0])?.len()),
         (Data::I32(a), Data::I32(b), Data::I32(s)) => {
-            let v = integer_range(a[0].into(), b[0].into(), s[0].into())?;
-            (vec![v.len()], Data::I32(v.map(|i| i as i32).collect()))
+            Ok(integer_range(a[0].into(), b[0].into(), s[0].into())?.len())
         }
         (Data::F32(a), Data::F32(b), Data::F32(s)) => {
             let (a, b, s) = (f64::from(a[0]), f64::from(b[0]), f64::from(s[0]));
@@ -247,7 +243,25 @@ pub fn range(args: &[&Tensor]) -> Result<Tensor> {
             if count >= (isize::MAX as usize / size_of::<f32>()) as f64 {
                 return Err(Error::Invalid("Range allocation overflow".into()));
             }
-            let count = count as usize;
+            Ok(count as usize)
+        }
+        _ => Err(Error::Unsupported("Range input types".into())),
+    }
+}
+pub fn range(args: &[&Tensor]) -> Result<Tensor> {
+    let count = range_length(args)?;
+    let (shape, data) = match (&args[0].data, &args[1].data, &args[2].data) {
+        (Data::I64(a), Data::I64(b), Data::I64(s)) => {
+            let v = integer_range(a[0], b[0], s[0])?;
+            (vec![v.len()], Data::I64(v.collect()))
+        }
+        (Data::I32(a), Data::I32(b), Data::I32(s)) => {
+            let v = integer_range(a[0].into(), b[0].into(), s[0].into())?;
+            (vec![v.len()], Data::I32(v.map(|i| i as i32).collect()))
+        }
+        (Data::F32(a), Data::F32(_), Data::F32(s)) => {
+            let (a, s) = (f64::from(a[0]), f64::from(s[0]));
+
             (
                 vec![count],
                 Data::F32((0..count).map(|i| (a + i as f64 * s) as f32).collect()),

@@ -88,6 +88,90 @@ pub(crate) fn execute(
                 format!("let x=a0[{x}]; let y=a1[{y}]; dst[i]={expr};"),
             )
         }
+        Op::IndexGradient(op, shape) => {
+            let meta = args[1..]
+                .iter()
+                .map(|v| {
+                    Ok(crate::tensor::Tensor {
+                        shape: v.shape.clone(),
+                        data: crate::tensor::Data::I64(v.integers.clone().ok_or_else(|| {
+                            Error::Unsupported("device-only gradient indices".into())
+                        })?),
+                    })
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let (starts, positions) = crate::adjoint::reverse_indices(
+                op,
+                shape,
+                &meta.iter().collect::<Vec<_>>(),
+                &a.shape,
+            )?;
+            let upload = |ids: Vec<u32>| {
+                gpu.upload(&crate::tensor::Tensor {
+                    shape: vec![ids.len()],
+                    data: crate::tensor::Data::F32(ids.into_iter().map(f32::from_bits).collect()),
+                })
+            };
+            let starts = upload(starts)?;
+            let positions = upload(positions)?;
+            return gpu.dispatch(&[a,&starts,&positions],shape.clone(),"var sum=0.;for(var j=bitcast<u32>(a1[i]);j<bitcast<u32>(a1[i+1u]);j++){sum+=a0[bitcast<u32>(a2[j])];}dst[i]=sum;");
+        }
+        Op::Trilu { upper } => {
+            let [.., rows, cols] = a.shape.as_slice() else {
+                return Err(Error::Invalid("Trilu rank".into()));
+            };
+            let k = if let Some(v) = args.get(1) {
+                if !matches!(v.shape.as_slice(), [] | [1]) {
+                    return Err(Error::Invalid("Trilu diagonal shape".into()));
+                }
+                v.integers
+                    .as_ref()
+                    .ok_or_else(|| Error::Unsupported("device-only Trilu diagonal".into()))?[0]
+            } else {
+                0
+            };
+            let op = if *upper { ">=" } else { "<=" };
+            let k = k.clamp(i64::from(i32::MIN) + 1, i64::from(i32::MAX));
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words()],
+                    a.shape.clone(),
+                    &format!(
+                        "let diag=i32(i%{}u)-i32(i/{}u%{}u);dst[i]=select(0.,a0[i],diag{op}{k}i);",
+                        cols.max(&1),
+                        cols.max(&1),
+                        rows.max(&1)
+                    ),
+                )?
+                .with_dtype(a.dtype));
+        }
+        Op::Clip {
+            min_attr,
+            max_attr,
+            has_min,
+        } => {
+            if args[1..]
+                .iter()
+                .any(|v| !v.shape.is_empty() || v.dtype != a.dtype)
+            {
+                return Err(Error::Invalid("Clip bound".into()));
+            }
+            let lo = if *has_min {
+                "a1[0]".into()
+            } else {
+                format!("from_bits({}u)", min_attr.to_bits())
+            };
+            let last = 1 + usize::from(*has_min);
+            let hi = if args.len() > last {
+                format!("a{last}[0]")
+            } else {
+                format!("from_bits({}u)", max_attr.to_bits())
+            };
+            (
+                a.shape.clone(),
+                format!("dst[i]=min(max(a0[i],{lo}),{hi});"),
+            )
+        }
         Op::Tile => {
             let repeats = args[1].int_vector()?;
             if repeats.len() != a.shape.len() {
@@ -220,6 +304,51 @@ pub(crate) fn execute(
         }
         Op::Gather {
             axis,
+            elements: true,
+        } => {
+            let d = crate::reduce::axis(*axis, a.shape.len())?;
+            let id = &args[1];
+            let indices = id
+                .integers
+                .as_ref()
+                .ok_or_else(|| Error::Unsupported("device-only gather indices".into()))?;
+            if a.shape.len() != id.shape.len()
+                || a.shape
+                    .iter()
+                    .zip(&id.shape)
+                    .enumerate()
+                    .any(|(j, (x, y))| j != d && y > x)
+            {
+                return Err(Error::Invalid("GatherElements shape".into()));
+            }
+            let mut strides = broadcast_strides(&a.shape, &a.shape)?;
+            let step = strides[d];
+            strides[d] = 0;
+            let offsets = indices
+                .iter()
+                .enumerate()
+                .map(|(j, &v)| {
+                    let at = crate::tensor::offset(j, &id.shape, &strides)
+                        + crate::reduce::axis(v, a.shape[d])? * step;
+                    Ok(f32::from_bits(u32::try_from(at).map_err(|_| {
+                        Error::Unsupported("GPU gather offset".into())
+                    })?))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let table = gpu.upload(&crate::tensor::Tensor {
+                shape: id.shape.clone(),
+                data: crate::tensor::Data::F32(offsets),
+            })?;
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words(), &table],
+                    id.shape.clone(),
+                    "dst[i]=a0[bitcast<u32>(a1[i])];",
+                )?
+                .with_dtype(a.dtype));
+        }
+        Op::Gather {
+            axis,
             elements: false,
         } if args[1].integers.is_some() && a.integers.is_none() => {
             let d = crate::reduce::axis(*axis, a.shape.len())?;
@@ -243,6 +372,7 @@ pub(crate) fn execute(
             let shape = [&a.shape[..d], &args[1].shape, &a.shape[d + 1..]].concat();
             return gpu.dispatch(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]));
         }
+        Op::CastLike => return execute(gpu, &Op::Cast(i64::from(args[1].dtype)), &args[..1], None),
         Op::Cast(to) if *to == i64::from(a.dtype) => return Ok(a.clone()),
         Op::Cast(1) if a.dtype == 9 || a.dtype == 7 => {
             return gpu.dispatch(&[&a.words()], a.shape.clone(), "dst[i]=a0[i];");
@@ -498,6 +628,18 @@ pub(crate) fn execute(
                     return gpu.dispatch(&args[..1], shape, &body);
                 }
             };
+            // Bound the length of each f32 sum before combining partial sums.
+            if count > 1024 && matches!(kind, Sum | Mean | L1 | L2 | SumSquare | LogSum) {
+                let term = match kind {
+                    L1 => "abs(x)",
+                    L2 | SumSquare => "x*x",
+                    _ => "x",
+                };
+                let body = format!(
+                    "let base={base};var acc=0.;for(var block=0u;block<{count}u;block+=64u){{var partial=0.;for(var k=block;k<min(block+64u,{count}u);k++){{let x=a0[base+({j})];partial+={term};}}acc+=partial;}}dst[i]={end};"
+                );
+                return gpu.dispatch(&args[..1], shape, &body);
+            }
             return gpu.dispatch(&args[..1],shape,&format!("let base={base};var acc={init};for(var k=0u;k<{count}u;k++){{let x=a0[base+({j})];{update}}}dst[i]={end};"));
         }
         Op::Softmax { axis, log, flatten } => {
@@ -560,8 +702,41 @@ pub(crate) fn execute(
                 ),
             )
         }
+        Op::PoolGradient {
+            window,
+            max,
+            global,
+            ceil,
+            pad,
+        } => {
+            let [_, _, dims @ ..] = a.shape.as_slice() else {
+                return Err(Error::Invalid("pool gradient rank".into()));
+            };
+            let plan = crate::pool::PoolAdjoint::new(window, dims, *global, *ceil, *pad)?;
+            let upload = |data: Vec<f32>| {
+                gpu.upload(&crate::tensor::Tensor {
+                    shape: vec![data.len()],
+                    data: crate::tensor::Data::F32(data),
+                })
+            };
+            let starts = upload(plan.starts.into_iter().map(f32::from_bits).collect())?;
+            let positions = upload(plan.positions.into_iter().map(f32::from_bits).collect())?;
+            let output = plan.fractions.len();
+            let input = volume(dims)?.max(1);
+            let extra = if *max {
+                spatial(gpu, &[a], window, Some((true, *global, *ceil, *pad)), true)?
+            } else {
+                upload(plan.fractions)?
+            };
+            let add = if *max {
+                "if bitcast<u32>(a3[base+j])==pos{sum+=a0[base+j];}"
+            } else {
+                "sum+=a0[base+j]*a3[j];"
+            };
+            return gpu.dispatch(&[args[1],&starts,&positions,&extra],a.shape.clone(),&format!("let pos=i%{input}u;let base=i/{input}u*{output}u;var sum=0.;for(var k=bitcast<u32>(a1[pos]);k<bitcast<u32>(a1[pos+1u]);k++){{let j=bitcast<u32>(a2[k]);{add}}}dst[i]=sum;"));
+        }
         Op::ConvGradient(spec, wrt) => return convolution_gradient(gpu, args, spec, *wrt),
-        Op::Conv(spec) => return spatial(gpu, args, spec, None),
+        Op::Conv(spec) => return spatial(gpu, args, spec, None, false),
         Op::Pool {
             window,
             max,
@@ -575,6 +750,7 @@ pub(crate) fn execute(
                 args,
                 window,
                 Some((*max, *global, *ceil, *include_pad)),
+                false,
             );
         }
         _ => return Err(Error::Unsupported(format!("GPU {op:?}"))),
@@ -590,6 +766,7 @@ fn spatial(
     args: &[&Value],
     spec: &crate::conv::Conv,
     pool: Option<(bool, bool, bool, bool)>,
+    winner: bool,
 ) -> Result<Value> {
     let [batch, channels, input @ ..] = args[0].shape.as_slice() else {
         return Err(Error::Invalid("spatial input rank".into()));
@@ -664,12 +841,21 @@ fn spatial(
         } else {
             "var acc=0.0;"
         };
-        let update = if max { "acc=max(acc,x);" } else { "acc+=x;" };
+        let update = if winner {
+            body += "var win=0u;var seen=false;";
+            "if !seen || x>acc{acc=x;win=at;seen=true;}"
+        } else if max {
+            "acc=max(acc,x);"
+        } else {
+            "acc+=x;"
+        };
         body += &format!(
             "for(var tap=0u;tap<{taps}u;tap++){{{coords} if inside {{let x=a0[(batch*{f}u+f)*{plane}u+at]; {update} }} if {} {{count++;}} }}",
             if pad { "padded" } else { "inside" }
         );
-        body += if max {
+        body += if winner {
+            "dst[i]=bitcast<f32>(win);"
+        } else if max {
             "dst[i]=acc;"
         } else {
             "dst[i]=acc/f32(count);"

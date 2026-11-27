@@ -7,6 +7,8 @@ use crate::{
 };
 use std::collections::{HashMap, HashSet};
 
+mod lower;
+
 struct Emit {
     prefix: String,
     instructions: Vec<Instruction>,
@@ -140,11 +142,41 @@ impl Emit {
     }
 }
 
+fn differentiable_input(op: &Op, j: usize) -> bool {
+    match op {
+        Op::Shape { .. }
+        | Op::Size
+        | Op::ArgExtreme { .. }
+        | Op::Compare(_)
+        | Op::Logical(_)
+        | Op::Not
+        | Op::IsNaN
+        | Op::ConstantOfShape(_)
+        | Op::Range
+        | Op::ClassLabels { .. }
+        | Op::Constant(_) => false,
+        Op::Cast(to) => *to == 1,
+        Op::Gather { .. }
+        | Op::Slice { .. }
+        | Op::ResizeNearest
+        | Op::Expand
+        | Op::Squeeze { .. }
+        | Op::Split { .. }
+        | Op::Reshape { .. }
+        | Op::Tile
+        | Op::Trilu { .. }
+        | Op::CastLike
+        | Op::Reduce { .. } => j == 0,
+        Op::Where => j != 0,
+        _ => true,
+    }
+}
+
 /// Differentiate the sum of the selected output. Training uses a scalar loss.
 impl Program {
     pub fn differentiate(
         &mut self,
-        shapes: Shapes,
+        mut shapes: Shapes,
         output: &str,
         parameters: &[String],
     ) -> Result<()> {
@@ -153,6 +185,10 @@ impl Program {
         }
         if !self.outputs.iter().any(|n| n == output) {
             return Err(Error::Invalid("unknown differentiation output".into()));
+        }
+        let mut prefix = "__gradient_".to_string();
+        while shapes.keys().any(|k| k.starts_with(&prefix)) {
+            prefix.push('_')
         }
         let mut active = HashSet::new();
         for p in parameters {
@@ -163,14 +199,24 @@ impl Program {
                 return Err(Error::Invalid("duplicate parameter".into()));
             }
         }
+        if self
+            .inputs
+            .iter()
+            .chain(self.initializers.keys())
+            .chain(self.instructions.iter().flat_map(|n| &n.outputs))
+            .any(|name| !name.is_empty() && !shapes.contains_key(name))
+        {
+            return Err(Error::Invalid("incomplete forward shape map".into()));
+        }
+        lower::lower(self, &mut shapes, &prefix)?;
         for n in &self.instructions {
-            if n.inputs.iter().any(|k| active.contains(k.as_str())) {
+            if n.inputs
+                .iter()
+                .enumerate()
+                .any(|(j, k)| differentiable_input(&n.op, j) && active.contains(k.as_str()))
+            {
                 active.extend(n.outputs.iter().map(String::as_str));
             }
-        }
-        let mut prefix = "__gradient_".to_string();
-        while shapes.keys().any(|k| k.starts_with(&prefix)) {
-            prefix.push('_')
         }
         let mut e = Emit {
             prefix,
@@ -191,10 +237,47 @@ impl Program {
             if !n.outputs.iter().any(|o| grads.contains_key(o)) {
                 continue;
             }
-            if !n.inputs.iter().any(|k| active.contains(k.as_str())) {
+            if !n
+                .inputs
+                .iter()
+                .enumerate()
+                .any(|(j, k)| differentiable_input(&n.op, j) && active.contains(k.as_str()))
+            {
                 continue;
             }
-            if n.outputs.len() != 1 {
+            if let Op::Split { axis, .. } = &n.op {
+                let input = &n.inputs[0];
+                if active.contains(input.as_str()) {
+                    let mut parts = Vec::new();
+                    for name in &n.outputs {
+                        let part = if let Some(v) = grads.get(name) {
+                            v.clone()
+                        } else {
+                            let dims = shape(name)?;
+                            e.tensor(Tensor {
+                                shape: dims.to_vec(),
+                                data: Data::F32(vec![0.; volume(dims)?]),
+                            })
+                        };
+                        parts.push(part);
+                    }
+                    let v = e.node(
+                        Op::Concat(*axis),
+                        &parts.iter().map(String::as_str).collect::<Vec<_>>(),
+                    );
+                    let dx = if let Some(prev) = grads.get(input) {
+                        e.binary(Binary::Add, prev, &v)
+                    } else {
+                        v
+                    };
+                    grads.insert(input.clone(), dx);
+                }
+                continue;
+            }
+            if n.outputs.len() != 1
+                && !(matches!(n.op, Op::Pool { .. })
+                    && n.outputs[1..].iter().all(|o| !grads.contains_key(o)))
+            {
                 return Err(Error::Unsupported(format!(
                     "multi-output gradient {:?}",
                     n.op
@@ -204,7 +287,7 @@ impl Program {
             let g = grads[y].clone();
             let sy = shape(y)?;
             for (j, x) in n.inputs.iter().enumerate() {
-                if !active.contains(x.as_str()) {
+                if !differentiable_input(&n.op, j) || !active.contains(x.as_str()) {
                     continue;
                 }
                 let sx = shape(x)?;
@@ -213,6 +296,49 @@ impl Program {
                     Op::Reshape { .. } | Op::Flatten { .. } | Op::Squeeze { .. } if j == 0 => {
                         e.reshape(&g, sx)
                     }
+                    Op::Slice { .. } | Op::Gather { .. } | Op::ResizeNearest if j == 0 => {
+                        let mut inputs = vec![g.as_str()];
+                        inputs.extend(n.inputs[1..].iter().map(String::as_str));
+                        e.node(
+                            Op::IndexGradient(Box::new(n.op.clone()), sx.to_vec()),
+                            &inputs,
+                        )
+                    }
+                    Op::Trilu { .. } if j == 0 => {
+                        let mut inputs = vec![g.as_str()];
+                        inputs.extend(n.inputs[1..].iter().map(String::as_str));
+                        e.node(n.op.clone(), &inputs)
+                    }
+                    Op::Clip {
+                        min_attr,
+                        max_attr,
+                        has_min,
+                    } => {
+                        let min = if *has_min {
+                            n.inputs[1].clone()
+                        } else {
+                            e.scalar(*min_attr)
+                        };
+                        let max = n
+                            .inputs
+                            .get(1 + usize::from(*has_min))
+                            .cloned()
+                            .unwrap_or_else(|| e.scalar(*max_attr));
+                        let input = &n.inputs[0];
+                        let zero = e.scalar(0.);
+                        let masked = if j == 0 {
+                            let low = e.select(Compare::GreaterOrEqual, input, &min, &g, &zero);
+                            e.select(Compare::LessOrEqual, input, &max, &low, &zero)
+                        } else if j == 1 && *has_min {
+                            let low = e.select(Compare::Less, input, &min, &g, &zero);
+                            e.select(Compare::LessOrEqual, &min, &max, &low, &zero)
+                        } else {
+                            let val = e.binary(Binary::Max, input, &min);
+                            e.select(Compare::Greater, &val, &max, &g, &zero)
+                        };
+                        e.unbroadcast(&masked, sy, sx)?
+                    }
+                    Op::Cast(1) | Op::CastLike if j == 0 => g.clone(),
                     Op::Expand if j == 0 => e.unbroadcast(&g, sy, sx)?,
                     Op::Transpose { perm } => {
                         let rank = sx.len();
@@ -249,6 +375,29 @@ impl Program {
                                 let log = e.unary(Unary::Log, a);
                                 let v = e.binary(Binary::Mul, y, &log);
                                 e.binary(Binary::Mul, &g, &v)
+                            }
+                            Binary::PRelu => {
+                                let zero = e.scalar(0.);
+                                let one = e.scalar(1.);
+                                let slope = if j == 0 {
+                                    e.select(Compare::Greater, a, &zero, &one, b)
+                                } else {
+                                    e.select(Compare::Greater, a, &zero, &zero, a)
+                                };
+                                e.binary(Binary::Mul, &g, &slope)
+                            }
+                            Binary::Mod { fmod: true } => {
+                                if j == 0 {
+                                    g.clone()
+                                } else {
+                                    let quotient = e.binary(Binary::Div, a, b);
+                                    let mag = e.unary(Unary::Abs, &quotient);
+                                    let whole = e.unary(Unary::Floor, &mag);
+                                    let sign = e.unary(Unary::Sign, &quotient);
+                                    let q = e.binary(Binary::Mul, &sign, &whole);
+                                    let v = e.binary(Binary::Mul, &q, &g);
+                                    e.unary(Unary::Neg, &v)
+                                }
                             }
                             _ => return Err(Error::Unsupported(format!("gradient of {f:?}"))),
                         };
@@ -376,6 +525,23 @@ impl Program {
                         };
                         e.binary(Binary::Mul, &g, &slope)
                     }
+                    Op::Pool {
+                        window,
+                        max,
+                        global,
+                        ceil,
+                        include_pad,
+                        ..
+                    } => e.node(
+                        Op::PoolGradient {
+                            window: window.clone(),
+                            max: *max,
+                            global: *global,
+                            ceil: *ceil,
+                            pad: *include_pad,
+                        },
+                        &[x, &g],
+                    ),
                     Op::Conv(spec) => {
                         if j == 2 {
                             let axes = (0..sy.len())
@@ -492,6 +658,23 @@ impl Program {
                         } else {
                             g.clone()
                         };
+                        e.unbroadcast(&v, sy, sx)?
+                    }
+                    Op::Variadic {
+                        binary: Binary::Max | Binary::Min,
+                        ..
+                    } => {
+                        let mut hits = Vec::new();
+                        for arg in &n.inputs {
+                            let matched = e.node(Op::Compare(Compare::Equal), &[arg, y]);
+                            hits.push(e.node(Op::Cast(1), &[&matched]));
+                        }
+                        let mut count = hits[0].clone();
+                        for hit in &hits[1..] {
+                            count = e.binary(Binary::Add, &count, hit);
+                        }
+                        let weight = e.binary(Binary::Div, &hits[j], &count);
+                        let v = e.binary(Binary::Mul, &g, &weight);
                         e.unbroadcast(&v, sy, sx)?
                     }
                     Op::Concat(d) => {
@@ -646,16 +829,22 @@ impl Program {
                     Op::Softmax {
                         axis: d,
                         log,
-                        flatten: false,
+                        flatten,
                     } => {
+                        let d = axis(*d, sx.len())?;
+                        let axes = if *flatten {
+                            (d..sx.len()).map(|j| j as i64).collect()
+                        } else {
+                            vec![d as i64]
+                        };
                         if *log {
-                            let sum = e.sum(&g, vec![*d]);
+                            let sum = e.sum(&g, axes);
                             let prob = e.unary(Unary::Exp, y);
                             let weighted = e.binary(Binary::Mul, &sum, &prob);
                             e.binary(Binary::Sub, &g, &weighted)
                         } else {
                             let v = e.binary(Binary::Mul, &g, y);
-                            let sum = e.sum(&v, vec![*d]);
+                            let sum = e.sum(&v, axes);
                             let z = e.binary(Binary::Sub, &g, &sum);
                             e.binary(Binary::Mul, y, &z)
                         }
