@@ -60,9 +60,24 @@ impl Program {
         Ok(())
     }
     pub fn run(&self, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+        self.run_traced(inputs, None)
+    }
+    pub fn trace_shapes(&self, inputs: Vec<Tensor>) -> Result<crate::ir::Shapes> {
+        let mut shapes = Default::default();
+        self.run_traced(inputs, Some(&mut shapes))?;
+        Ok(shapes)
+    }
+    fn run_traced(
+        &self,
+        inputs: Vec<Tensor>,
+        mut trace: Option<&mut crate::ir::Shapes>,
+    ) -> Result<Vec<Tensor>> {
         self.validate_inputs(&inputs)?;
         let mut values = self.initializers.clone();
         values.extend(self.inputs.iter().cloned().zip(inputs));
+        for (name, v) in &values {
+            self.observe_shape(name, &v.shape, &mut trace)?;
+        }
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let outputs = match n.op {
@@ -118,6 +133,7 @@ impl Program {
             };
             for (name, tensor) in n.outputs.iter().zip(outputs) {
                 if !name.is_empty() {
+                    self.observe_shape(name, &tensor.shape, &mut trace)?;
                     values.insert(name.clone(), tensor);
                 }
             }
@@ -319,6 +335,7 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             return crate::shape::resize_nearest(a, crate::shape::int_vector(args[1])?);
         }
         Op::InstanceNorm(eps) => return crate::normalize::instance(args, *eps),
+        Op::ConvGradient(conv, wrt) => return conv.backward(args, *wrt),
         Op::Conv(conv) => return conv.run(args),
         Op::MatMul => return crate::matrix::matmul(a, args[1]),
         Op::Gemm {

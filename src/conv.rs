@@ -5,7 +5,7 @@ use crate::{
     tensor::{Data, Tensor, volume},
 };
 
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub enum Padding {
     #[default]
     Explicit,
@@ -14,7 +14,7 @@ pub enum Padding {
     SameLower,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Conv {
     pub kernel: Option<Vec<usize>>,
     pub strides: Option<Vec<usize>>,
@@ -132,6 +132,59 @@ impl Conv {
         })
     }
 
+    pub fn backward(&self, args: &[&Tensor], wrt: usize) -> Result<Tensor> {
+        let [x, w, dy] = args else {
+            return Err(Error::Invalid("Conv gradient arity".into()));
+        };
+        let (Data::F32(xv), Data::F32(wv), Data::F32(gy)) = (&x.data, &w.data, &dy.data) else {
+            return Err(Error::Unsupported("Conv gradient dtype".into()));
+        };
+        let [batch, channels, spatial @ ..] = x.shape.as_slice() else {
+            return Err(Error::Invalid("Conv gradient rank".into()));
+        };
+        let [filters, per, kernel @ ..] = w.shape.as_slice() else {
+            return Err(Error::Invalid("Conv weight rank".into()));
+        };
+        let window = self.window(spatial, kernel, false)?;
+        let out = volume(&window.shape)?;
+        let plane = volume(spatial)?;
+        let taps = volume(kernel)?;
+        if dy.shape != [[*batch, *filters].as_slice(), &window.shape].concat()
+            || self.groups == 0
+            || per.checked_mul(self.groups) != Some(*channels)
+            || filters % self.groups != 0
+        {
+            return Err(Error::Invalid("Conv gradient shapes".into()));
+        }
+        let shape = if wrt == 0 {
+            x.shape.clone()
+        } else {
+            w.shape.clone()
+        };
+        let mut grad = vec![0f64; volume(&shape)?];
+        for (i, &g) in gy.iter().enumerate() {
+            let f = i / out % filters;
+            let n = i / out / filters;
+            let group = f / (filters / self.groups);
+            for tap in 0..taps {
+                if let Some((source, _)) = window.source(spatial, kernel, i % out, tap) {
+                    for c in 0..*per {
+                        let ix = (n * channels + group * per + c) * plane + source;
+                        let iw = (f * per + c) * taps + tap;
+                        if wrt == 0 {
+                            grad[ix] += g as f64 * wv[iw] as f64
+                        } else {
+                            grad[iw] += g as f64 * xv[ix] as f64
+                        }
+                    }
+                }
+            }
+        }
+        Ok(Tensor {
+            shape,
+            data: Data::F32(grad.into_iter().map(|v| v as f32).collect()),
+        })
+    }
     pub fn run(&self, args: &[&Tensor]) -> Result<Tensor> {
         let (input, weight) = (args[0], args[1]);
         let (Data::F32(x), Data::F32(w)) = (&input.data, &weight.data) else {

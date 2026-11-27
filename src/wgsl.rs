@@ -188,23 +188,51 @@ pub(crate) fn execute(
             let shape = [&a.shape[..d], &args[1].shape, &a.shape[d + 1..]].concat();
             return gpu.dispatch(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]));
         }
-        Op::Cast(1) if a.integers.is_some() => {
-            let bits = a
-                .integers
-                .as_ref()
-                .unwrap()
-                .iter()
-                .map(|&x| {
-                    i32::try_from(x)
-                        .map(|v| f32::from_bits(v as u32))
-                        .map_err(|_| Error::Unsupported("GPU int64 cast outside int32".into()))
-                })
-                .collect::<Result<Vec<_>>>()?;
-            let buf = gpu.upload(&crate::tensor::Tensor {
-                shape: a.shape.clone(),
-                data: crate::tensor::Data::F32(bits),
-            })?;
-            return gpu.dispatch(&[&buf], a.shape.clone(), "dst[i]=f32(bitcast<i32>(a0[i]));");
+        Op::Cast(to) if *to == i64::from(a.dtype) => return Ok(a.clone()),
+        Op::Cast(1) if a.dtype == 9 || a.dtype == 7 => {
+            return gpu.dispatch(&[&a.words()], a.shape.clone(), "dst[i]=a0[i];");
+        }
+        Op::Cast(9) if a.dtype == 1 || a.dtype == 7 => {
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words()],
+                    a.shape.clone(),
+                    "dst[i]=select(0.0,1.0,a0[i]!=0.0);",
+                )?
+                .with_dtype(9));
+        }
+        Op::Compare(f) if a.dtype == args[1].dtype => {
+            use crate::ir::Compare::*;
+            let cmp = match f {
+                Equal => "==",
+                Less => "<",
+                LessOrEqual => "<=",
+                Greater => ">",
+                GreaterOrEqual => ">=",
+            };
+            let shape = broadcast(&a.shape, &args[1].shape)?;
+            let x = index(&a.shape, &shape, "i")?;
+            let y = index(&args[1].shape, &shape, "i")?;
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words(), &args[1].words()],
+                    shape,
+                    &format!("dst[i]=select(0.0,1.0,a0[{x}]{cmp}a1[{y}]);"),
+                )?
+                .with_dtype(9));
+        }
+        Op::Where if a.dtype == 9 && args[1].dtype == args[2].dtype => {
+            let shape = broadcast(&a.shape, &broadcast(&args[1].shape, &args[2].shape)?)?;
+            let c = index(&a.shape, &shape, "i")?;
+            let x = index(&args[1].shape, &shape, "i")?;
+            let y = index(&args[2].shape, &shape, "i")?;
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words(), &args[1].words(), &args[2].words()],
+                    shape,
+                    &format!("dst[i]=select(a2[{y}],a1[{x}],a0[{c}]!=0.0);"),
+                )?
+                .with_dtype(args[1].dtype));
         }
         Op::Concat(axis) => {
             if args.len() > 7 {
@@ -250,7 +278,41 @@ pub(crate) fn execute(
                     m = n.max(1)
                 );
             }
-            return gpu.dispatch(&args[..1], shape, &format!("dst[i]=a0[{idx}];"));
+            return Ok(gpu
+                .dispatch(&[&a.words()], shape, &format!("dst[i]=a0[{idx}];"))?
+                .with_dtype(a.dtype));
+        }
+        Op::LayerNorm {
+            axis: d,
+            epsilon,
+            rms,
+        } => {
+            let d = crate::reduce::axis(*d, a.shape.len())?;
+            let width = volume(&a.shape[d..])?.max(1);
+            let rows = volume(&a.shape[..d])?;
+            let mean = if *rms {
+                String::new()
+            } else {
+                format!("for(var k=0u;k<{width}u;k++){{m+=a0[base+k];}}m/=f32({width}u);")
+            };
+            let stats=gpu.dispatch(&args[..1],vec![rows,2],&format!("let base=i/2u*{width}u;var m=0.0;{mean}
+                if i%2u==0u{{dst[i]=m;}}else{{var v=0.0;for(var k=0u;k<{width}u;k++){{let z=a0[base+k]-m;v+=z*z;}}dst[i]=inverseSqrt(v/f32({width}u)+bitcast<f32>({}u));}}",epsilon.to_bits()))?;
+            let scale = index(&args[1].shape, &a.shape, "i")?;
+            let bias = if args.len() == 3 {
+                format!("+a2[{}]", index(&args[2].shape, &a.shape, "i")?)
+            } else {
+                String::new()
+            };
+            let mut buffers = args.to_vec();
+            let n = buffers.len();
+            buffers.push(&stats);
+            return gpu.dispatch(
+                &buffers,
+                a.shape.clone(),
+                &format!(
+                    "let j=i/{width}u*2u;dst[i]=(a0[i]-a{n}[j])*a{n}[j+1u]*a1[{scale}]{bias};"
+                ),
+            );
         }
         Op::InstanceNorm(eps) => {
             let [_, channels, s @ ..] = a.shape.as_slice() else {
@@ -301,6 +363,20 @@ pub(crate) fn execute(
                 shape,
                 &format!("dst[i]=a0[{}];", terms.join("+")),
             );
+        }
+        Op::Expand => {
+            let sizes = args[1]
+                .int_vector()?
+                .iter()
+                .map(|&x| {
+                    usize::try_from(x).map_err(|_| Error::Invalid("negative Expand size".into()))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let shape = broadcast(&a.shape, &sizes)?;
+            let idx = index(&a.shape, &shape, "i")?;
+            return Ok(gpu
+                .dispatch(&[&a.words()], shape, &format!("dst[i]=a0[{idx}];"))?
+                .with_dtype(a.dtype));
         }
         Op::Transpose { perm } => {
             let (shape, strides) = crate::shape::transpose_layout(&a.shape, perm.as_deref())?;
@@ -424,6 +500,7 @@ pub(crate) fn execute(
                 ),
             )
         }
+        Op::ConvGradient(spec, wrt) => return convolution_gradient(gpu, args, spec, *wrt),
         Op::Conv(spec) => return spatial(gpu, args, spec, None),
         Op::Pool {
             window,
@@ -543,4 +620,80 @@ fn spatial(
             if inside {{for(var c=0u;c<{per}u;c++){{acc+=a0[(batch*{channels}u+g*{per}u+c)*{plane}u+at]*a1[(f*{per}u+c)*{taps}u+tap];}}}} }} dst[i]=acc;",(filters/spec.groups).max(1));
     }
     gpu.dispatch(args, shape, &body)
+}
+
+fn convolution_gradient(
+    gpu: &Gpu,
+    args: &[&Value],
+    spec: &crate::conv::Conv,
+    wrt: usize,
+) -> Result<Value> {
+    let [batch, channels, input @ ..] = args[0].shape.as_slice() else {
+        return Err(Error::Invalid("Conv gradient rank".into()));
+    };
+    let [filters, per, kernel @ ..] = args[1].shape.as_slice() else {
+        return Err(Error::Invalid("Conv gradient weights".into()));
+    };
+    let w = spec.window(input, kernel, false)?;
+    let plane = volume(input)?.max(1);
+    let out = volume(&w.shape)?.max(1);
+    let taps = volume(kernel)?;
+    if spec.groups == 0
+        || per.checked_mul(spec.groups) != Some(*channels)
+        || filters % spec.groups != 0
+        || args[2].shape != [[*batch, *filters].as_slice(), &w.shape].concat()
+    {
+        return Err(Error::Invalid("Conv gradient dimensions".into()));
+    }
+    let fpg = filters / spec.groups;
+    let pp = (*per).max(1);
+    let mut body = String::new();
+    let (buffers, target) = if wrt == 0 {
+        body+=&format!("let plane_id=i/{plane}u;let n=plane_id/{}u;let ch=plane_id%{}u;let c=ch%{pp}u;let group=ch/{pp}u;var sum=0.0;
+          for(var tap=0u;tap<{taps}u;tap++){{var valid=true;var pos=0u;",channels.max(&1),channels.max(&1));
+        for d in 0..input.len() {
+            body += &format!(
+                "let s{d}=i32(i/{}u%{}u)+{}i-i32(tap/{}u%{}u)*{}i;
+              valid=valid && s{d}>=0 && s{d}%{}i==0 && s{d}/{}i<{}i; pos=pos*{}u+u32(s{d}/{}i);",
+                volume(&input[d + 1..])?.max(1),
+                input[d].max(1),
+                w.starts[d],
+                volume(&kernel[d + 1..])?,
+                kernel[d],
+                w.dilations[d],
+                w.strides[d],
+                w.strides[d],
+                w.shape[d],
+                w.shape[d],
+                w.strides[d]
+            );
+        }
+        body += &format!(
+            "if valid {{for(var j=0u;j<{fpg}u;j++){{ let f=group*{fpg}u+j;sum+=a0[(f*{per}u+c)*{taps}u+tap]*a1[(n*{filters}u+f)*{out}u+pos];}}}} }}dst[i]=sum;"
+        );
+        ([args[1], args[2]], args[0])
+    } else {
+        body+=&format!("let tap=i%{taps}u;let f=i/{taps}u/{pp}u;let c=f/{}u*{per}u+i/{taps}u%{pp}u;var sum=0.0;
+          for(var pos=0u;pos<{}u;pos++){{var valid=true;var at=0u;",fpg.max(1),volume(&w.shape)?);
+        for d in 0..input.len() {
+            body += &format!(
+                "let p{d}=i32(pos/{}u%{}u*{}u+tap/{}u%{}u*{}u)-{}i;
+             valid=valid && p{d}>=0 && p{d}<{}i;at=at*{}u+u32(p{d});",
+                volume(&w.shape[d + 1..])?.max(1),
+                w.shape[d].max(1),
+                w.strides[d],
+                volume(&kernel[d + 1..])?,
+                kernel[d],
+                w.dilations[d],
+                w.starts[d],
+                input[d],
+                input[d]
+            );
+        }
+        body += &format!(
+            "if valid {{for(var n=0u;n<{batch}u;n++){{sum+=a0[(n*{channels}u+c)*{plane}u+at]*a1[(n*{filters}u+f)*{out}u+pos];}}}} }}dst[i]=sum;"
+        );
+        ([args[0], args[2]], args[1])
+    };
+    gpu.dispatch(&buffers, target.shape.clone(), &body)
 }

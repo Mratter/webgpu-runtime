@@ -1,38 +1,31 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ONNX on WebGPU</title>
+<link rel="icon" href="data:,"><title>ONNX on WebGPU</title>
 <style>
 body{font:1rem/1.55 system-ui,sans-serif;max-width:44rem;margin:8vh auto;padding:0 1.5rem;color:#192537;background:#f6f8fa}
 h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05}
 button{font:inherit;background:#124e5a;color:white;border:0;border-radius:.35rem;padding:.55rem 1rem;cursor:pointer}
 button:disabled{opacity:.6}pre{white-space:pre-wrap;overflow-wrap:anywhere}output{display:block;margin:1rem 0}
+section{padding:1rem 0;border-top:1px solid #c9d3d6}textarea,input[type=file]{display:block;margin:.4rem 0 1rem;width:100%;font:inherit}textarea{box-sizing:border-box;padding:.6rem}input[type=number]{width:4rem;margin-right:.8rem}h2{font-size:1.3rem}
 </style>
 <main>
 <h1>ONNX on WebGPU</h1>
+<section><h2>Generate with GPT-2</h2>
+<label for="prompt">Prompt</label><textarea id="prompt" rows="2">Once upon a time</textarea>
+<label for="count">New tokens</label> <input id="count" type="number" min="1" max="16" value="8">
+<button id="generate">Generate text</button><output role="status" id="text-status"></output><pre id="generated"></pre></section>
+<section><h2>Transcribe with Whisper tiny</h2>
+<label for="clip">English audio, first 30 seconds</label><input id="clip" type="file" accept="audio/*">
+<button id="transcribe">Transcribe audio</button><output role="status" id="audio-status"></output><pre id="transcript"></pre></section>
+<section><h2>Train TinyLM</h2>
+<p>Start from the shared initial weights and train on the same batches as the PyTorch run.</p>
+<button id="train">Train TinyLM</button><output role="status" id="train-status"></output>
+<canvas id="loss-chart" width="640" height="180" aria-label="Training loss by step" style="width:100%;height:auto" hidden></canvas>
+<table id="loss-table" hidden><thead><tr><th>Step</th><th>Browser loss</th><th>PyTorch loss</th></tr></thead><tbody></tbody></table></section>
+<section><h2>Check a matrix product</h2>
 <p>Run the official two-dimensional MatMul node test on this browser’s GPU.</p>
 <button id="run">Run matrix product</button>
 <output id="status" role="status">Ready</output><pre id="values"></pre>
-</main>
-<script type="module">
-import init,{BrowserRuntime,preview} from './pkg/tensor_runtime.js';
-const button=document.querySelector('#run'), status=document.querySelector('#status'), values=document.querySelector('#values');
-let runtime;
-async function bytes(name) {
-    const res=await fetch('./fixtures/'+name);
-    if (!res.ok) throw Error(name+' returned '+res.status);
-    return new Uint8Array(await res.arrayBuffer());
-}
-button.onclick=async()=>{
-    button.disabled=true; status.textContent='Running'; values.textContent='';
-    try {
-        await init(); runtime ??= await BrowserRuntime.open();
-        const [model,...inputs]=await Promise.all(['model.onnx','input_0.pb','input_1.pb'].map(bytes));
-        const [output]=await runtime.run(model,inputs);
-        values.textContent=preview(output);
-        status.textContent='Completed on '+runtime.adapter;
-    } catch(e) { status.textContent='Failed: '+e.message; }
-    finally { button.disabled=false; }
-};
-</script>
-</html>
+</section></main>
+<script type="module" src="./demo.js"></script></html>

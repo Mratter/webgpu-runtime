@@ -32,6 +32,7 @@ pub struct Gpu {
 
 #[derive(Clone)]
 pub(crate) struct Value {
+    pub dtype: i32,
     pub shape: Vec<usize>,
     buffer: Option<wgpu::Buffer>,
     pub(crate) integers: Option<Vec<i64>>,
@@ -39,6 +40,20 @@ pub(crate) struct Value {
 }
 
 impl Value {
+    pub fn words(&self) -> Self {
+        Self {
+            shape: self.shape.clone(),
+            buffer: self.buffer.clone(),
+            dtype: 1,
+            integers: None,
+            known: None,
+        }
+    }
+    pub fn with_dtype(mut self, dtype: i32) -> Self {
+        self.dtype = dtype;
+        self
+    }
+
     pub(crate) fn int_vector(&self) -> Result<&[i64]> {
         self.integers
             .as_deref()
@@ -86,16 +101,7 @@ impl Gpu {
     }
 
     fn constant(&self, t: &Tensor) -> Result<Value> {
-        let mut value = if matches!(t.data, Data::Bool(_)) {
-            Value {
-                shape: t.shape.clone(),
-                buffer: None,
-                integers: None,
-                known: None,
-            }
-        } else {
-            self.upload(t)?
-        };
+        let mut value = self.upload(t)?;
         if volume(&t.shape)? <= 65536 || matches!(t.data, Data::Bool(_)) {
             value.known = Some(std::rc::Rc::new(t.clone()));
         }
@@ -158,42 +164,56 @@ impl Gpu {
             buffer: None,
             integers: None,
             known: None,
+            dtype: t.data.dtype(),
         };
-        match &t.data {
-            Data::F32(x) => {
-                self.check_size(value.bytes()?)?;
-                let bytes = if x.is_empty() {
-                    &[0; 4]
-                } else {
-                    bytemuck::cast_slice(x)
-                };
-                value.buffer = Some(self.device.create_buffer_init(
-                    &wgpu::util::BufferInitDescriptor {
-                        label: None,
-                        contents: bytes,
-                        usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
-                    },
-                ));
+        let converted;
+        let floats = match &t.data {
+            Data::F32(x) => x,
+            Data::I64(x) => {
+                value.integers = Some(x.clone());
+                if !x.iter().all(|v| (-16777216..=16777216).contains(v)) {
+                    return Ok(value);
+                }
+                converted = x.iter().map(|&v| v as f32).collect::<Vec<_>>();
+                &converted
             }
-            Data::I64(x) => value.integers = Some(x.clone()),
+            Data::Bool(x) => {
+                converted = x.iter().map(|&v| u8::from(v) as f32).collect();
+                &converted
+            }
             other => {
                 return Err(Error::Unsupported(format!(
                     "GPU tensor data type {}",
                     other.dtype()
                 )));
             }
-        }
+        };
+        self.check_size(value.bytes()?)?;
+        let bytes = if floats.is_empty() {
+            &[0u8; 4]
+        } else {
+            bytemuck::cast_slice(floats)
+        };
+        value.buffer = Some(
+            self.device
+                .create_buffer_init(&wgpu::util::BufferInitDescriptor {
+                    label: None,
+                    contents: bytes,
+                    usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
+                }),
+        );
         Ok(value)
     }
 
     pub(crate) fn dispatch(&self, args: &[&Value], shape: Vec<usize>, body: &str) -> Result<Value> {
         let mut out = Value {
+            dtype: 1,
             shape,
             buffer: None,
             integers: None,
             known: None,
         };
-        if args.iter().any(|a| a.buffer.is_none()) {
+        if args.iter().any(|a| a.buffer.is_none() || a.dtype != 1) {
             return Err(Error::Unsupported("GPU kernel requires float32".into()));
         }
         let size = out.bytes()?;
@@ -213,7 +233,10 @@ impl Gpu {
             mapped_at_creation: false,
         });
         if n > 0 {
-            let mut src = String::new();
+            let mut src =
+                String::from("fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }\n");
+            // WGSL constant expressions cannot represent infinities and NaNs.
+            let body = body.replace("bitcast<f32>(", "from_bits(");
             for j in 0..args.len() {
                 src.push_str(&format!(
                     "@group(0) @binding({j}) var<storage,read> a{j}:array<f32>;\n"
@@ -307,6 +330,11 @@ impl Gpu {
             staging.unmap();
             Data::F32(data)
         };
+        let data = match (v.dtype, data) {
+            (7, Data::F32(x)) => Data::I64(x.into_iter().map(|v| v as i64).collect()),
+            (9, Data::F32(x)) => Data::Bool(x.into_iter().map(|v| v != 0.).collect()),
+            (_, d) => d,
+        };
         Ok(Tensor {
             shape: v.shape.clone(),
             data,
@@ -324,6 +352,45 @@ impl Gpu {
         inputs: Vec<Tensor>,
         passes: Passes,
     ) -> Result<Vec<Tensor>> {
+        self.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let result = self.execute(program, inputs, passes, None).await;
+        if let Some(err) = self.device.pop_error_scope().await {
+            return Err(Error::Invalid(format!("WebGPU validation: {err}")));
+        }
+        result
+    }
+
+    pub async fn trace_shapes(
+        &self,
+        program: &Program,
+        inputs: Vec<Tensor>,
+    ) -> Result<crate::ir::Shapes> {
+        let mut shapes = crate::ir::Shapes::new();
+        self.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let result = self
+            .execute(
+                program,
+                inputs,
+                Passes {
+                    fuse: false,
+                    ..Default::default()
+                },
+                Some(&mut shapes),
+            )
+            .await;
+        if let Some(err) = self.device.pop_error_scope().await {
+            return Err(Error::Invalid(err.to_string()));
+        }
+        result?;
+        Ok(shapes)
+    }
+    async fn execute(
+        &self,
+        program: &Program,
+        inputs: Vec<Tensor>,
+        passes: Passes,
+        mut trace: Option<&mut crate::ir::Shapes>,
+    ) -> Result<Vec<Tensor>> {
         program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
         for (name, t) in &program.initializers {
@@ -331,6 +398,9 @@ impl Gpu {
         }
         for (name, t) in program.inputs.iter().zip(&inputs) {
             values.insert(name, self.upload(t)?);
+        }
+        for (name, v) in &values {
+            program.observe_shape(name, &v.shape, &mut trace)?;
         }
         // Graph outputs have one extra reader at download. Repeated inputs count separately.
         let mut uses = HashMap::new();
@@ -344,6 +414,58 @@ impl Gpu {
         }
         let mut instructions = program.instructions.iter().peekable();
         while let Some(inst) = instructions.next() {
+            if let Op::Split {
+                axis,
+                lengths,
+                allow_tail,
+            } = &inst.op
+            {
+                let x = &values[&inst.inputs[0]];
+                let d = crate::reduce::axis(*axis, x.shape.len())?;
+                let split = if inst.inputs.len() == 2 {
+                    Some(values[&inst.inputs[1]].int_vector()?)
+                } else {
+                    lengths.as_deref()
+                };
+                let widths = crate::index::split_lengths(
+                    x.shape[d],
+                    split,
+                    inst.outputs.len(),
+                    *allow_tail,
+                )?;
+                let inner = volume(&x.shape[d + 1..])?.max(1);
+                let stride = x.shape[d] * inner;
+                let mut start = 0;
+                let mut outputs = Vec::new();
+                for width in widths {
+                    let mut shape = x.shape.clone();
+                    shape[d] = width;
+                    let chunk = (width * inner).max(1);
+                    let out = self
+                        .dispatch(
+                            &[&x.words()],
+                            shape,
+                            &format!("dst[i]=a0[i/{chunk}u*{stride}u+{start}u+i%{chunk}u];"),
+                        )?
+                        .with_dtype(x.dtype);
+                    outputs.push(out);
+                    start += width * inner;
+                }
+                for (name, out) in inst.outputs.iter().zip(outputs) {
+                    program.observe_shape(name, &out.shape, &mut trace)?;
+                    values.insert(name, out);
+                }
+                if passes.lifetimes {
+                    for name in &inst.inputs {
+                        let left = uses.get_mut(name).unwrap();
+                        *left -= 1;
+                        if *left == 0 {
+                            values.remove(name);
+                        }
+                    }
+                }
+                continue;
+            }
             if inst.outputs.len() != 1 {
                 return Err(Error::Unsupported(format!(
                     "GPU multi-output {:?}",
@@ -430,6 +552,7 @@ impl Gpu {
                     }
                 }
             };
+            program.observe_shape(output_name, &out.shape, &mut trace)?;
             if passes.lifetimes {
                 for name in &inst.inputs {
                     let left = uses.get_mut(name).unwrap();

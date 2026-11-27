@@ -1,6 +1,6 @@
 """Run the web page in Edge and compare the displayed matrix with the ONNX fixture."""
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import sys
+from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
 from threading import Thread
@@ -10,10 +10,13 @@ import onnx
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from serve_web import WebHandler
+
 pin = json.loads((ROOT / "scripts/onnx.json").read_text())
 case = ROOT / "vendor" / ("node-" + pin["tag"]) / "test_matmul_2d"
 expected = onnx.numpy_helper.to_array(onnx.load_tensor(case / "test_data_set_0/output_0.pb"))
-with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=ROOT / "web")) as server:
+with ThreadingHTTPServer(("127.0.0.1", 0), WebHandler) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="msedge", headless=True)

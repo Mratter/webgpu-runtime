@@ -277,6 +277,7 @@ pub enum Op {
         columns: bool,
     },
     Conv(crate::conv::Conv),
+    ConvGradient(crate::conv::Conv, usize),
     MatMul,
     InstanceNorm(f32),
     ResizeNearest,
@@ -333,7 +334,10 @@ pub struct Instruction {
     pub inputs: Vec<String>,
     pub outputs: Vec<String>,
 }
+pub type Shapes = HashMap<String, Vec<usize>>;
+
 pub struct Program {
+    pub(crate) gradient_shapes: Shapes,
     pub(crate) inputs: Vec<String>,
     pub(crate) outputs: Vec<String>,
     pub(crate) declarations: Vec<crate::onnx::Value>,
@@ -874,6 +878,20 @@ impl Instruction {
 }
 
 impl Program {
+    pub(crate) fn observe_shape(
+        &self,
+        name: &str,
+        shape: &[usize],
+        trace: &mut Option<&mut Shapes>,
+    ) -> Result<()> {
+        if self.gradient_shapes.get(name).is_some_and(|s| s != shape) {
+            return Err(Error::Invalid(format!("training shape changed at {name}")));
+        }
+        if let Some(table) = trace {
+            table.insert(name.to_owned(), shape.to_vec());
+        }
+        Ok(())
+    }
     pub fn input_names(&self) -> &[String] {
         &self.inputs
     }
@@ -940,6 +958,7 @@ impl Program {
             return Err(Error::Invalid("undefined graph output".into()));
         }
         Ok(Self {
+            gradient_shapes: Default::default(),
             inputs,
             outputs,
             declarations: graph.inputs.clone(),

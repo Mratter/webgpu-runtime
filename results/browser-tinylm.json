@@ -1,0 +1,33 @@
+{
+  "model": "tinylm",
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "fallback": false
+  },
+  "errors": [
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ],
+  "status": "Completed on (BrowserWebGpu, Other)",
+  "text": "Step\tBrowser loss\tPyTorch loss\n1\t7.657341480255127\t7.657343864440918\n2\t7.498625755310059\t7.498623371124268\n3\t7.575991153717041\t7.575990676879883",
+  "expected_phrase": [
+    7.657343864440918,
+    7.498623371124268,
+    7.575990676879883
+  ],
+  "browser": "158.0.4370.45",
+  "passed": true,
+  "losses": [
+    7.657341480255127,
+    7.498625755310059,
+    7.575991153717041
+  ],
+  "expected": [
+    7.657343864440918,
+    7.498623371124268,
+    7.575990676879883
+  ],
+  "atol": 0.0005,
+  "rtol": 0.0001
+}

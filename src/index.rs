@@ -55,15 +55,15 @@ pub fn trilu(t: &Tensor, k: Option<&Tensor>, upper: bool) -> Result<Tensor> {
     })
 }
 
-pub fn split(
-    t: &Tensor,
-    axis_index: i64,
+pub(crate) fn split_lengths(
+    width: usize,
     lengths: Option<&[i64]>,
     outputs: usize,
     allow_tail: bool,
-) -> Result<Vec<Tensor>> {
-    let d = axis(axis_index, t.shape.len())?;
-    let width = t.shape[d];
+) -> Result<Vec<usize>> {
+    if outputs == 0 {
+        return Err(Error::Invalid("no Split outputs".into()));
+    }
     let lengths = if let Some(lengths) = lengths {
         if lengths.len() != outputs {
             return Err(Error::Invalid("Split length count".into()));
@@ -94,6 +94,19 @@ pub fn split(
             "Split lengths do not sum to dimension".into(),
         ));
     }
+    Ok(lengths)
+}
+
+pub fn split(
+    t: &Tensor,
+    axis_index: i64,
+    lengths: Option<&[i64]>,
+    outputs: usize,
+    allow_tail: bool,
+) -> Result<Vec<Tensor>> {
+    let d = axis(axis_index, t.shape.len())?;
+    let width = t.shape[d];
+    let lengths = split_lengths(width, lengths, outputs, allow_tail)?;
     let inner = volume(&t.shape[d + 1..])?;
     let mut start = 0;
     let mut out = Vec::new();

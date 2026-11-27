@@ -1,0 +1,17 @@
+{
+  "model": "whisper-tiny",
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "fallback": false
+  },
+  "errors": [
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ],
+  "status": "Completed on (BrowserWebGpu, Other)",
+  "text": " And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
+  "expected_phrase": "ask not what your country can do for you",
+  "browser": "158.0.4370.45",
+  "passed": true
+}

@@ -1,3 +1,4 @@
+mod autodiff;
 mod conv;
 pub mod cpu;
 mod index;
@@ -11,6 +12,7 @@ pub mod reduce;
 pub mod shape;
 mod slice;
 pub mod tensor;
+pub mod train;
 
 #[derive(Debug)]
 pub enum Error {
