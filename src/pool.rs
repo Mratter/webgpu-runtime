@@ -219,7 +219,7 @@ pub(crate) fn backward(
 fn pooling_preserves_double_precision_and_half_indices() {
     let spec = Conv {
         kernel: Some(vec![2]),
-        ..Default::default()
+        ..Conv::load(&crate::onnx::Node::default()).unwrap()
     };
     let x = Tensor {
         shape: vec![1, 1, 2],
