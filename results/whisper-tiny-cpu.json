@@ -15,9 +15,9 @@
     "rtol": 0.0001,
     "adapter": null,
     "samples_seconds": [
-      24.4287953
+      14.6878817
     ],
-    "seconds": 24.4287953,
+    "seconds": 14.6878817,
     "shapes_inferred": true,
     "outputs": [
       {
@@ -97,9 +97,9 @@
     "rtol": 0.0001,
     "adapter": null,
     "samples_seconds": [
-      1.8796713
+      1.8787232999999999
     ],
-    "seconds": 1.8796713,
+    "seconds": 1.8787232999999999,
     "shapes_inferred": false,
     "outputs": [
       {

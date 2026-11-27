@@ -166,9 +166,9 @@
     "rtol": 0.0001,
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "samples_seconds": [
-      0.2400416
+      0.360391
     ],
-    "seconds": 0.2400416,
+    "seconds": 0.360391,
     "shapes_inferred": false,
     "outputs": [
       {

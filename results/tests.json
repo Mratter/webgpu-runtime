@@ -4,11 +4,27 @@
   "ignored": 0,
   "cases": [
     {
+      "name": "a_mismatch_in_the_last_dataset_and_output_fails_the_case",
+      "outcome": "ok"
+    },
+    {
+      "name": "autodiff::failed_specialization_preserves_the_forward_graph",
+      "outcome": "ok"
+    },
+    {
       "name": "conv::grouped_dilated_conv_with_bias",
       "outcome": "ok"
     },
     {
-      "name": "index::range_accepts_scalar_and_singleton_vector_arguments",
+      "name": "cpu::input_contract_is_checked_before_execution",
+      "outcome": "ok"
+    },
+    {
+      "name": "floating_point_special_values",
+      "outcome": "ok"
+    },
+    {
+      "name": "generated_graphs_agree_on_cpu_and_gpu",
       "outcome": "ok"
     },
     {
@@ -16,7 +32,7 @@
       "outcome": "ok"
     },
     {
-      "name": "cpu::input_contract_is_checked_before_execution",
+      "name": "index::range_accepts_scalar_and_singleton_vector_arguments",
       "outcome": "ok"
     },
     {
@@ -37,10 +53,6 @@
     },
     {
       "name": "normalize::layer_optional_statistics_have_reduced_shape",
-      "outcome": "ok"
-    },
-    {
-      "name": "autodiff::failed_specialization_preserves_the_forward_graph",
       "outcome": "ok"
     },
     {
@@ -80,19 +92,7 @@
       "outcome": "ok"
     },
     {
-      "name": "floating_point_special_values",
-      "outcome": "ok"
-    },
-    {
       "name": "unsupported_cases_stay_in_the_denominator",
-      "outcome": "ok"
-    },
-    {
-      "name": "a_mismatch_in_the_last_dataset_and_output_fails_the_case",
-      "outcome": "ok"
-    },
-    {
-      "name": "generated_graphs_agree_on_cpu_and_gpu",
       "outcome": "ok"
     }
   ]

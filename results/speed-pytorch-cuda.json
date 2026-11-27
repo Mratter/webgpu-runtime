@@ -1,9 +1,9 @@
 [
   {
     "milliseconds": [
-      18254.133800001,
-      10.945900001388509,
-      10.801999997056555
+      14236.828900000546,
+      50.85920000419719,
+      48.100100000738166
     ],
     "adapter": "NVIDIA GeForce RTX 3050",
     "version": "2.9.1+cu128",
@@ -15,7 +15,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 10.945900001388509,
+    "median_ms": 50.85920000419719,
     "model": "resnet50/resnet50-v1-12.onnx",
     "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
     "machine": {
@@ -34,9 +34,9 @@
   },
   {
     "milliseconds": [
-      7682.985600004031,
-      26.894399998127483,
-      24.104200005240273
+      2714.630800001032,
+      43.612899993604515,
+      42.65579999628244
     ],
     "adapter": "NVIDIA GeForce RTX 3050",
     "version": "2.9.1+cu128",
@@ -168,7 +168,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 26.894399998127483,
+    "median_ms": 43.612899993604515,
     "model": "gpt2/model.onnx",
     "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
     "machine": {
@@ -187,9 +187,9 @@
   },
   {
     "milliseconds": [
-      1056.5658999985317,
-      54.14980000205105,
-      56.036699999822304
+      913.1601999979466,
+      40.49940000550123,
+      41.24999999476131
     ],
     "adapter": "NVIDIA GeForce RTX 3050",
     "version": "2.9.1+cu128",
@@ -221,7 +221,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 56.036699999822304,
+    "median_ms": 41.24999999476131,
     "model": "whisper-tiny/encoder_model.onnx",
     "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
     "machine": {
@@ -240,9 +240,9 @@
   },
   {
     "milliseconds": [
-      1218.6835999964387,
-      19.4645000010496,
-      20.12529999774415
+      1056.7929999961052,
+      28.611800000362564,
+      27.595399995334446
     ],
     "adapter": "NVIDIA GeForce RTX 3050",
     "version": "2.9.1+cu128",
@@ -374,7 +374,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 20.12529999774415,
+    "median_ms": 28.611800000362564,
     "model": "whisper-tiny/decoder_model.onnx",
     "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
     "machine": {
@@ -393,9 +393,9 @@
   },
   {
     "milliseconds": [
-      4846.50739999779,
-      7.773900004394818,
-      7.233100004668813
+      4808.70159999904,
+      3.261099998780992,
+      3.166100002999883
     ],
     "adapter": "NVIDIA GeForce RTX 3050",
     "version": "2.9.1+cu128",
@@ -407,7 +407,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 7.773900004394818,
+    "median_ms": 3.261099998780992,
     "model": "monodiffuse/mnist_conditional_fp32.onnx",
     "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
     "machine": {

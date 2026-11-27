@@ -22,9 +22,9 @@
     "rtol": 0.0001,
     "adapter": null,
     "samples_seconds": [
-      0.0343102
+      0.0301807
     ],
-    "seconds": 0.0343102,
+    "seconds": 0.0301807,
     "shapes_inferred": true,
     "outputs": [
       {

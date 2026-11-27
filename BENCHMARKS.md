@@ -6,11 +6,11 @@ Times are median wall-clock milliseconds on the local GPU. A factor above one me
 
 | Model file | Runtime ms | ONNX Runtime Web ms | Runtime / comparator |
 |---|---:|---:|---:|
-| resnet50/resnet50-v1-12.onnx | 115.40 | 19.10 | 6.04× |
-| gpt2/model.onnx | 557.10 | 96.80 | 5.76× |
-| whisper-tiny/encoder_model.onnx | 553.40 | 218.40 | 2.53× |
-| whisper-tiny/decoder_model.onnx | 270.40 | 103.80 | 2.61× |
-| monodiffuse/mnist_conditional_fp32.onnx | 19.20 | 7.50 | 2.56× |
+| resnet50/resnet50-v1-12.onnx | 117.60 | 10.80 | 10.89× |
+| gpt2/model.onnx | 766.00 | 102.90 | 7.44× |
+| whisper-tiny/encoder_model.onnx | 442.80 | 213.30 | 2.08× |
+| whisper-tiny/decoder_model.onnx | 242.80 | 99.10 | 2.45× |
+| monodiffuse/mnist_conditional_fp32.onnx | 21.50 | 9.30 | 2.31× |
 
 [runtime samples](results/speed-runtime.json) · [ort-webgpu samples](results/speed-ort-webgpu.json)
 
@@ -18,11 +18,11 @@ Times are median wall-clock milliseconds on the local GPU. A factor above one me
 
 | Model file | Runtime ms | PyTorch CUDA ms | Runtime / comparator |
 |---|---:|---:|---:|
-| resnet50/resnet50-v1-12.onnx | 138.11 | 10.95 | 12.62× |
-| gpt2/model.onnx | 315.05 | 26.89 | 11.71× |
-| whisper-tiny/encoder_model.onnx | 632.16 | 56.04 | 11.28× |
-| whisper-tiny/decoder_model.onnx | 171.00 | 20.13 | 8.50× |
-| monodiffuse/mnist_conditional_fp32.onnx | 10.20 | 7.77 | 1.31× |
+| resnet50/resnet50-v1-12.onnx | 143.12 | 50.86 | 2.81× |
+| gpt2/model.onnx | 330.68 | 43.61 | 7.58× |
+| whisper-tiny/encoder_model.onnx | 662.75 | 41.25 | 16.07× |
+| whisper-tiny/decoder_model.onnx | 175.81 | 28.61 | 6.14× |
+| monodiffuse/mnist_conditional_fp32.onnx | 10.26 | 3.26 | 3.15× |
 
 [runtime-native samples](results/speed-runtime-native.json) · [pytorch-cuda samples](results/speed-pytorch-cuda.json)
 
@@ -32,11 +32,11 @@ wgpu identified NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu). The graph has 25 
 
 | Enabled passes | Median ms | Peak graph buffers, MiB | Exact CPU match |
 |---|---:|---:|---|
-| baseline | 3.729 | 25.00 | True |
-| fold_constants | 3.968 | 25.00 | True |
-| fuse_unary | 2.383 | 13.00 | True |
-| release_after_last_use | 3.226 | 2.00 | True |
-| combined | 2.767 | 2.00 | True |
+| baseline | 4.358 | 25.00 | True |
+| fold_constants | 4.531 | 25.00 | True |
+| fuse_unary | 2.899 | 13.00 | True |
+| release_after_last_use | 3.589 | 2.00 | True |
+| combined | 2.846 | 2.00 | True |
 
 [Compiler samples](results/compiler.json)
 

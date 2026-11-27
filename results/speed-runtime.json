@@ -7,9 +7,9 @@
       "fallback": false
     },
     "milliseconds": [
-      110.10000000149012,
-      124.10000000149012,
-      115.39999999850988
+      117.60000000149012,
+      115.79999999701977,
+      130.80000000447035
     ],
     "outputs": [
       {
@@ -20,7 +20,7 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 115.39999999850988,
+    "median_ms": 117.60000000149012,
     "model": "resnet50/resnet50-v1-12.onnx",
     "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
     "machine": {
@@ -45,9 +45,9 @@
       "fallback": false
     },
     "milliseconds": [
-      497.19999999552965,
-      557.1000000014901,
-      587.7999999970198
+      766,
+      854.5,
+      631.8999999985099
     ],
     "outputs": [
       {
@@ -178,7 +178,7 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 557.1000000014901,
+    "median_ms": 766,
     "model": "gpt2/model.onnx",
     "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
     "machine": {
@@ -203,9 +203,9 @@
       "fallback": false
     },
     "milliseconds": [
-      558.2000000029802,
-      553.3999999985099,
-      528.1000000014901
+      442.80000000447035,
+      412.1000000014901,
+      638.6999999955297
     ],
     "outputs": [
       {
@@ -236,7 +236,7 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 553.3999999985099,
+    "median_ms": 442.80000000447035,
     "model": "whisper-tiny/encoder_model.onnx",
     "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
     "machine": {
@@ -261,9 +261,9 @@
       "fallback": false
     },
     "milliseconds": [
-      303.8999999985099,
-      259.1000000014901,
-      270.3999999985099
+      273,
+      242.80000000447035,
+      224.79999999701977
     ],
     "outputs": [
       {
@@ -394,7 +394,7 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 270.3999999985099,
+    "median_ms": 242.80000000447035,
     "model": "whisper-tiny/decoder_model.onnx",
     "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
     "machine": {
@@ -419,9 +419,9 @@
       "fallback": false
     },
     "milliseconds": [
-      23.5,
-      19.200000002980232,
-      19.19999999552965
+      23.600000001490116,
+      21.5,
+      21.200000002980232
     ],
     "outputs": [
       {
@@ -432,7 +432,7 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 19.200000002980232,
+    "median_ms": 21.5,
     "model": "monodiffuse/mnist_conditional_fp32.onnx",
     "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
     "machine": {
