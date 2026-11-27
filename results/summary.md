@@ -1,4 +1,4 @@
 | Backend | Passed | Total | Unsupported | Failed |
 |---|---:|---:|---:|---:|
-| CPU | 854 | 1450 | 595 | 1 |
-| WebGPU | 168 | 1450 | 1281 | 1 |
+| CPU | 859 | 1450 | 590 | 1 |
+| WebGPU | 367 | 1450 | 1082 | 1 |

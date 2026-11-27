@@ -6,6 +6,23 @@ use crate::{
 use std::{cell::RefCell, collections::HashMap};
 use wgpu::util::DeviceExt;
 
+#[derive(Clone, Copy)]
+pub struct Passes {
+    pub constants: bool,
+    pub fuse: bool,
+    pub lifetimes: bool,
+}
+
+impl Default for Passes {
+    fn default() -> Self {
+        Self {
+            constants: true,
+            fuse: true,
+            lifetimes: true,
+        }
+    }
+}
+
 pub struct Gpu {
     device: wgpu::Device,
     queue: wgpu::Queue,
@@ -17,10 +34,17 @@ pub struct Gpu {
 pub(crate) struct Value {
     pub shape: Vec<usize>,
     buffer: Option<wgpu::Buffer>,
-    integers: Option<Vec<i64>>,
+    pub(crate) integers: Option<Vec<i64>>,
+    known: Option<std::rc::Rc<Tensor>>,
 }
 
 impl Value {
+    pub(crate) fn int_vector(&self) -> Result<&[i64]> {
+        self.integers
+            .as_deref()
+            .filter(|_| self.shape.len() == 1)
+            .ok_or_else(|| Error::Invalid("expected int64 vector".into()))
+    }
     fn bytes(&self) -> Result<u64> {
         u64::try_from(volume(&self.shape)?)
             .ok()
@@ -61,6 +85,64 @@ impl Gpu {
         })
     }
 
+    fn constant(&self, t: &Tensor) -> Result<Value> {
+        let mut value = if matches!(t.data, Data::Bool(_)) {
+            Value {
+                shape: t.shape.clone(),
+                buffer: None,
+                integers: None,
+                known: None,
+            }
+        } else {
+            self.upload(t)?
+        };
+        if volume(&t.shape)? <= 65536 || matches!(t.data, Data::Bool(_)) {
+            value.known = Some(std::rc::Rc::new(t.clone()));
+        }
+        Ok(value)
+    }
+
+    fn fold(&self, op: &Op, args: &[&Value]) -> Result<Option<Value>> {
+        if !matches!(
+            op,
+            Op::Concat(_)
+                | Op::Gather { .. }
+                | Op::Binary(_)
+                | Op::Unary(..)
+                | Op::Compare(_)
+                | Op::Where
+                | Op::Cast(_)
+                | Op::Slice { .. }
+                | Op::Range
+                | Op::ConstantOfShape(_)
+                | Op::Expand
+                | Op::Reshape { .. }
+                | Op::Squeeze { .. }
+        ) {
+            return Ok(None);
+        }
+        let Some(ts) = args
+            .iter()
+            .map(|a| a.known.as_deref())
+            .collect::<Option<Vec<_>>>()
+        else {
+            return Ok(None);
+        };
+        // A constant table can be large. Keep its data path on the device.
+        if ts
+            .iter()
+            .any(|t| volume(&t.shape).unwrap_or(usize::MAX) > 65536)
+        {
+            return Ok(None);
+        }
+        let t = match crate::cpu::evaluate(op, &ts) {
+            Ok(t) => t,
+            Err(Error::Unsupported(_)) => return Ok(None),
+            Err(e) => return Err(e),
+        };
+        Ok(Some(self.constant(&t)?))
+    }
+
     fn check_size(&self, bytes: u64) -> Result<()> {
         if bytes > self.device.limits().max_storage_buffer_binding_size as u64 {
             return Err(Error::Unsupported(format!(
@@ -70,11 +152,12 @@ impl Gpu {
         Ok(())
     }
 
-    fn upload(&self, t: &Tensor) -> Result<Value> {
+    pub(crate) fn upload(&self, t: &Tensor) -> Result<Value> {
         let mut value = Value {
             shape: t.shape.clone(),
             buffer: None,
             integers: None,
+            known: None,
         };
         match &t.data {
             Data::F32(x) => {
@@ -108,6 +191,7 @@ impl Gpu {
             shape,
             buffer: None,
             integers: None,
+            known: None,
         };
         if args.iter().any(|a| a.buffer.is_none()) {
             return Err(Error::Unsupported("GPU kernel requires float32".into()));
@@ -189,7 +273,11 @@ impl Gpu {
     }
 
     async fn download(&self, v: &Value) -> Result<Tensor> {
-        let data = if let Some(ints) = &v.integers {
+        let data = if v.buffer.is_none()
+            && let Some(t) = &v.known
+        {
+            t.data.clone()
+        } else if let Some(ints) = &v.integers {
             Data::I64(ints.clone())
         } else if v.bytes()? == 0 {
             Data::F32(vec![])
@@ -226,16 +314,36 @@ impl Gpu {
     }
 
     pub async fn run(&self, program: &Program, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
+        self.run_with_passes(program, inputs, Passes::default())
+            .await
+    }
+
+    pub async fn run_with_passes(
+        &self,
+        program: &Program,
+        inputs: Vec<Tensor>,
+        passes: Passes,
+    ) -> Result<Vec<Tensor>> {
         program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
-        for (name, t) in program
-            .initializers
-            .iter()
-            .chain(program.inputs.iter().zip(&inputs))
-        {
+        for (name, t) in &program.initializers {
+            values.insert(name, self.constant(t)?);
+        }
+        for (name, t) in program.inputs.iter().zip(&inputs) {
             values.insert(name, self.upload(t)?);
         }
-        for inst in &program.instructions {
+        // Graph outputs have one extra reader at download. Repeated inputs count separately.
+        let mut uses = HashMap::new();
+        for name in program
+            .instructions
+            .iter()
+            .flat_map(|n| &n.inputs)
+            .chain(&program.outputs)
+        {
+            *uses.entry(name).or_insert(0usize) += 1;
+        }
+        let mut instructions = program.instructions.iter().peekable();
+        while let Some(inst) = instructions.next() {
             if inst.outputs.len() != 1 {
                 return Err(Error::Unsupported(format!(
                     "GPU multi-output {:?}",
@@ -243,34 +351,97 @@ impl Gpu {
                 )));
             }
             let args: Vec<_> = inst.inputs.iter().map(|n| &values[n]).collect();
-            let out = match &inst.op {
-                Op::Constant(t) => self.upload(t)?,
-                Op::Identity => args[0].clone(),
-                Op::Flatten { axis } => {
-                    let mut a = args[0].clone();
-                    let d = if *axis == a.shape.len() as i64 {
-                        a.shape.len()
-                    } else {
-                        crate::reduce::axis(*axis, a.shape.len())?
-                    };
-                    a.shape = vec![volume(&a.shape[..d])?, volume(&a.shape[d..])?];
-                    a
-                }
-                Op::Reshape { allow_zero } => {
-                    let mut a = args[0].clone();
-                    let dims = args[1]
-                        .integers
-                        .as_deref()
-                        .filter(|_| args[1].shape.len() == 1)
-                        .ok_or_else(|| {
-                            Error::Invalid("Reshape shape must be an int64 vector".into())
-                        })?;
-                    a.shape = crate::shape::reshape(&a.shape, dims, *allow_zero)?;
-                    a
-                }
-                op => crate::wgsl::execute(self, op, &args)?,
+            let mut output_name = &inst.outputs[0];
+            let folded = if passes.constants {
+                self.fold(&inst.op, &args)?
+            } else {
+                None
             };
-            values.insert(&inst.outputs[0], out);
+            let out = if let Some(value) = folded {
+                value
+            } else {
+                match &inst.op {
+                    Op::Constant(t) => self.constant(t)?,
+                    Op::Identity => args[0].clone(),
+                    Op::Shape { start, end } => {
+                        self.constant(&crate::shape::slice_shape(&args[0].shape, *start, *end))?
+                    }
+                    Op::Squeeze { axes, insert, .. } => {
+                        let axes = if args.len() > 1 {
+                            Some(args[1].int_vector()?)
+                        } else {
+                            axes.as_deref()
+                        };
+                        let mut a = args[0].clone();
+                        a.shape = crate::shape::squeeze(&a.shape, axes, *insert)?;
+                        a.known = None;
+                        a
+                    }
+                    Op::Flatten { axis } => {
+                        let mut a = args[0].clone();
+                        let d = if *axis == a.shape.len() as i64 {
+                            a.shape.len()
+                        } else {
+                            crate::reduce::axis(*axis, a.shape.len())?
+                        };
+                        a.shape = vec![volume(&a.shape[..d])?, volume(&a.shape[d..])?];
+                        a.known = None;
+                        a
+                    }
+                    Op::Reshape { allow_zero } => {
+                        let mut a = args[0].clone();
+                        let dims = args[1]
+                            .integers
+                            .as_deref()
+                            .filter(|_| args[1].shape.len() == 1)
+                            .ok_or_else(|| {
+                                Error::Invalid("Reshape shape must be an int64 vector".into())
+                            })?;
+                        a.shape = crate::shape::reshape(&a.shape, dims, *allow_zero)?;
+                        a.known = None;
+                        a
+                    }
+                    op => {
+                        let next = instructions.peek();
+                        let fuse = passes.fuse
+                            && matches!(
+                                op,
+                                Op::Binary(_) | Op::BatchNorm { train: false, .. } | Op::Unary(..)
+                            )
+                            && !matches!(op, Op::Unary(crate::ir::Unary::Erf, ..))
+                            && uses.get(output_name) == Some(&1)
+                            && next.is_some_and(|n| {
+                                n.inputs.len() == 1
+                                    && &n.inputs[0] == output_name
+                                    && matches!(n.op, Op::Unary(..))
+                                    && !matches!(n.op, Op::Unary(crate::ir::Unary::Erf, ..))
+                            });
+                        let tail = if fuse {
+                            let n = instructions.next().unwrap();
+                            output_name = &n.outputs[0];
+                            let Op::Unary(f, a, b) = n.op else {
+                                unreachable!()
+                            };
+                            Some((f, a, b))
+                        } else {
+                            None
+                        };
+                        crate::wgsl::execute(self, op, &args, tail)?
+                    }
+                }
+            };
+            if passes.lifetimes {
+                for name in &inst.inputs {
+                    let left = uses.get_mut(name).unwrap();
+                    *left -= 1;
+                    if *left == 0 {
+                        values.remove(name);
+                    }
+                }
+            }
+            if !passes.lifetimes || uses.contains_key(output_name) {
+                values.insert(output_name, out);
+            }
         }
         let mut outputs = Vec::new();
         for name in &program.outputs {

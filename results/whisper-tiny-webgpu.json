@@ -1,0 +1,374 @@
+[
+  {
+    "model": "whisper-tiny/encoder_model.onnx",
+    "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
+    "backend": "webgpu",
+    "oracle": "1.24.2",
+    "inputs": {
+      "input_features": [
+        1,
+        80,
+        3000
+      ]
+    },
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "seconds": 0.63641,
+    "outputs": [
+      {
+        "name": "last_hidden_state",
+        "shape": [
+          1,
+          1500,
+          384
+        ],
+        "max_abs": 0.0001239776611328125,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.0",
+        "shape": [
+          1,
+          6,
+          1500,
+          1500
+        ],
+        "max_abs": 1.3113021850585938e-05,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.1",
+        "shape": [
+          1,
+          6,
+          1500,
+          1500
+        ],
+        "max_abs": 2.7567148208618164e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.2",
+        "shape": [
+          1,
+          6,
+          1500,
+          1500
+        ],
+        "max_abs": 6.794929504394531e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.3",
+        "shape": [
+          1,
+          6,
+          1500,
+          1500
+        ],
+        "max_abs": 6.861984729766846e-06,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "model": "whisper-tiny/decoder_model.onnx",
+    "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
+    "backend": "webgpu",
+    "oracle": "1.24.2",
+    "inputs": {
+      "input_ids": [
+        1,
+        3
+      ],
+      "encoder_hidden_states": [
+        1,
+        1500,
+        384
+      ]
+    },
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "seconds": 0.1723926,
+    "outputs": [
+      {
+        "name": "logits",
+        "shape": [
+          1,
+          3,
+          51865
+        ],
+        "max_abs": 2.6226043701171875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.key",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.value",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 8.940696716308594e-07,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.key",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.value",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 1.3113021850585938e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.key",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 4.76837158203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.value",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 4.287809133529663e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.key",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 1.9073486328125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.value",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 1.5497207641601562e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.key",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 5.044043064117432e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.value",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 4.0531158447265625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.key",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 2.5033950805664062e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.value",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.key",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 5.111098289489746e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.value",
+        "shape": [
+          1,
+          6,
+          3,
+          64
+        ],
+        "max_abs": 5.446374416351318e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.key",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 1.9073486328125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.value",
+        "shape": [
+          1,
+          6,
+          1500,
+          64
+        ],
+        "max_abs": 2.86102294921875e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.0",
+        "shape": [
+          1,
+          6,
+          3,
+          3
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.1",
+        "shape": [
+          1,
+          6,
+          3,
+          3
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.2",
+        "shape": [
+          1,
+          6,
+          3,
+          3
+        ],
+        "max_abs": 1.4901161193847656e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.3",
+        "shape": [
+          1,
+          6,
+          3,
+          3
+        ],
+        "max_abs": 7.450580596923828e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.0",
+        "shape": [
+          1,
+          6,
+          3,
+          1500
+        ],
+        "max_abs": 7.450580596923828e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.1",
+        "shape": [
+          1,
+          6,
+          3,
+          1500
+        ],
+        "max_abs": 2.980232238769531e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.2",
+        "shape": [
+          1,
+          6,
+          3,
+          1500
+        ],
+        "max_abs": 4.842877388000488e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.3",
+        "shape": [
+          1,
+          6,
+          3,
+          1500
+        ],
+        "max_abs": 2.7474015951156616e-08,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+]

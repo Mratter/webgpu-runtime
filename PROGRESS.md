@@ -1,14 +1,18 @@
 # CPU and WebGPU work
 
-The CPU runner now executes local and global pooling. Float16 and float64 work through decoding, casts, shape operations and basic arithmetic. The current CPU result is 854/1,450 with one failed comparison. The v1.18.0 AveragePool ceil-mode fixture hard-codes four decimal places. Its first window averages to 0.15105554 and the expected value is 0.1511. The runner retains the original tolerance and returns a failing exit code. See the [case records](results/conformance.json).
+The CPU runner now executes local and global pooling. Float16 and float64 work through decoding, casts, shape operations and basic arithmetic. The current CPU result is 859/1,450 with one failed comparison. The v1.18.0 AveragePool ceil-mode fixture hard-codes four decimal places. Its first window averages to 0.15105554 and the expected value is 0.1511. The runner retains the original tolerance and returns a failing exit code. See the [case records](results/conformance.json).
 
-The native WebGPU runner executes the same suite on the RTX 3050. It passes 168 cases and fails the same rounded pooling fixture. The generated graph test compares multi-node GPU results with the CPU interpreter. The GPU keeps float32 activations in storage buffers between nodes and reads back graph outputs.
+The native WebGPU runner executes the same suite on the RTX 3050. It passes 367 cases and fails the same rounded pooling fixture. The generated graph test compares multi-node GPU results with the CPU interpreter. The GPU keeps float32 activations in storage buffers between nodes and reads back graph outputs.
 
 ResNet-50 passes against ONNX Runtime CPU on both backends for the seeded input in `oracle/models.py`. Run `python scripts/fetch_models.py resnet50`, build `cargo build --locked --release --bin infer`, then run the oracle once per backend. The oracle needs NumPy, ONNX and ONNX Runtime. [CPU](results/resnet50-cpu.json) · [GPU](results/resnet50-webgpu.json).
 
 The WASM build runs an official MatMul fixture in Edge. Install the wasm32-unknown-unknown Rust target and wasm-bindgen-cli matching Cargo.lock, then run `scripts/build_web.ps1` and `python oracle/browser.py` with Python Playwright and Edge installed. The browser reported BrowserWebGpu without a hardware name. [Browser comparison](results/browser.json).
 
-Next are the Whisper and GPT-2 graphs, graph lifetime planning and training. The browser currently exposes a matrix product.
+Whisper tiny's encoder and decoder pass on both native backends with deterministic inputs. The decoder check covers every returned key, value, logit and attention tensor. MonoDiffuse's conditional MNIST denoiser passes at a fixed timestep on both backends. These are forward-pass measurements. The JSON files in results/ include input shapes, weight hashes, backend and error for each output.
+
+The WebGPU backend folds constant expressions and shape arithmetic, fuses a single-use producer with its next unary operation, and releases intermediate buffers after their last use. Run `cargo run --release --locked --bin passes` to compare each pass against the baseline and CPU output. Constants cost time on the measured graph. [Samples](results/compiler.json).
+
+Next are GPT-2 cache handling, browser generation and transcription checks, and training.
 
 
 ## What runs

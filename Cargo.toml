@@ -9,6 +9,7 @@ description = "Foundry"
 bytemuck = "1"
 futures-channel = "0.3"
 half = "2"
+libm = "0.2"
 pollster = "0.4"
 prost = "0.14"
 serde = { version = "1", features = ["derive"] }

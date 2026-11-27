@@ -15,3 +15,5 @@ The `half` crate stores and converts IEEE binary16 values. Numerical kernels liv
 Browser bindings use wasm-bindgen, wasm-bindgen-futures and js-sys. futures-channel delivers asynchronous buffer map callbacks. Python model checks under oracle/ use NumPy, ONNX and ONNX Runtime. Python Playwright drives the local Edge installation. Model pins and weight hashes are in scripts/models.json.
 
 The WebGPU device limits control buffer bindings and dispatch dimensions. Shader generation uses storage arrays, compute workgroups and the global invocation ID. [WebGPU](https://www.w3.org/TR/webgpu/) · [WGSL](https://www.w3.org/TR/WGSL/)
+
+libm supplies the scalar error function in CPU GELU expansions.

@@ -19,6 +19,7 @@ pub enum Unary {
     Cos,
     Cosh,
     Exp,
+    Erf,
     Floor,
     Log,
     Neg,
@@ -55,6 +56,7 @@ macro_rules! unary_float {
                 Self::Ceil => x.ceil(),
                 Self::Cos => x.cos(),
                 Self::Cosh => x.cosh(),
+                Self::Erf => libm::erf(x as f64) as $ty,
                 Self::Exp => x.exp(),
                 Self::Floor => x.floor(),
                 Self::Log => x.ln(),
@@ -276,6 +278,8 @@ pub enum Op {
     },
     Conv(crate::conv::Conv),
     MatMul,
+    InstanceNorm(f32),
+    ResizeNearest,
     Gemm {
         trans_a: bool,
         trans_b: bool,
@@ -388,6 +392,13 @@ impl Instruction {
             "BatchNormalization" if version >= 14 => &["epsilon", "momentum", "training_mode"],
             "BatchNormalization" if version >= 9 => &["epsilon", "momentum"],
             "ConstantOfShape" => &["value"],
+            "Resize" => &[
+                "mode",
+                "coordinate_transformation_mode",
+                "nearest_mode",
+                "cubic_coeff_a",
+            ],
+            "InstanceNormalization" => &["epsilon"],
             "Cast" => &["to", "saturate"],
             "CastLike" => &["saturate"],
             "Concat" | "Gather" | "GatherElements" => &["axis"],
@@ -615,6 +626,29 @@ impl Instruction {
                 include_pad: attr(n, "count_include_pad", 2)?.is_some_and(|a| a.i == 1),
                 columns: attr(n, "storage_order", 2)?.is_some_and(|a| a.i == 1),
             },
+            "InstanceNormalization" => {
+                Op::InstanceNorm(attr(n, "epsilon", 1)?.map_or(1e-5, |a| a.f))
+            }
+            "Resize" => {
+                let string = |name, default: &[u8]| -> Result<Vec<u8>> {
+                    Ok(attr(n, name, 3)?.map_or(default, |a| &a.s).to_vec())
+                };
+                if version < 11
+                    || string("mode", b"nearest")? != b"nearest"
+                    || string("coordinate_transformation_mode", b"half_pixel")? != b"asymmetric"
+                    || string("nearest_mode", b"round_prefer_floor")? != b"floor"
+                    || n.inputs.len() != 4
+                    || n.inputs[0].is_empty()
+                    || !n.inputs[1].is_empty()
+                    || !n.inputs[2].is_empty()
+                    || n.inputs[3].is_empty()
+                {
+                    return Err(Error::Unsupported(
+                        "Resize requires nearest, asymmetric, floor and sizes".into(),
+                    ));
+                }
+                Op::ResizeNearest
+            }
             "Conv" => Op::Conv(crate::conv::Conv::load(n)?),
             "MatMul" => Op::MatMul,
             "Gemm" if version >= 7 => Op::Gemm {
@@ -687,6 +721,7 @@ impl Instruction {
             "Ceil" => Op::Unary(Unary::Ceil, alpha, beta),
             "Cos" => Op::Unary(Unary::Cos, alpha, beta),
             "Cosh" => Op::Unary(Unary::Cosh, alpha, beta),
+            "Erf" => Op::Unary(Unary::Erf, alpha, beta),
             "Exp" => Op::Unary(Unary::Exp, alpha, beta),
             "Floor" => Op::Unary(Unary::Floor, alpha, beta),
             "Log" => Op::Unary(Unary::Log, alpha, beta),
@@ -773,7 +808,12 @@ impl Instruction {
         {
             inputs.pop();
         }
+        if matches!(op, Op::ResizeNearest) {
+            inputs.retain(|n| !n.is_empty());
+        }
         let arity = match op {
+            Op::InstanceNorm(_) => 3..=3,
+            Op::ResizeNearest => 2..=2,
             Op::Clip { .. } if version >= 11 => 1..=3,
             Op::Trilu { .. } => 1..=2,
             Op::Split { .. } if version >= 13 => 1..=2,

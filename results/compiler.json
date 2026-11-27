@@ -1,0 +1,91 @@
+{
+  "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+  "input_shape": [
+    512,
+    512
+  ],
+  "nodes": 25,
+  "results": [
+    {
+      "exact_cpu_match": true,
+      "median_ms": 3.8838000000000004,
+      "milliseconds": [
+        4.6624,
+        4.5148,
+        3.3178,
+        3.3308,
+        3.8838000000000004,
+        3.6830000000000003,
+        4.6809,
+        4.7192,
+        3.3585
+      ],
+      "variant": "baseline"
+    },
+    {
+      "exact_cpu_match": true,
+      "median_ms": 4.136,
+      "milliseconds": [
+        4.3489,
+        3.8154,
+        4.136,
+        4.0983,
+        4.7799000000000005,
+        4.6132,
+        3.9119999999999995,
+        4.1658,
+        4.0343
+      ],
+      "variant": "fold_constants"
+    },
+    {
+      "exact_cpu_match": true,
+      "median_ms": 2.9819,
+      "milliseconds": [
+        3.2745,
+        3.0938,
+        1.9848999999999999,
+        3.1047000000000002,
+        2.7416,
+        2.6673999999999998,
+        2.9668,
+        2.9819,
+        4.315
+      ],
+      "variant": "fuse_unary"
+    },
+    {
+      "exact_cpu_match": true,
+      "median_ms": 3.7413,
+      "milliseconds": [
+        4.483499999999999,
+        4.61,
+        3.7413,
+        3.2535,
+        3.6763999999999997,
+        4.733700000000001,
+        3.4896,
+        3.6336,
+        4.684
+      ],
+      "variant": "release_after_last_use"
+    },
+    {
+      "exact_cpu_match": true,
+      "median_ms": 3.0263,
+      "milliseconds": [
+        3.1118,
+        3.0699,
+        2.1442,
+        2.4291,
+        3.4183,
+        2.5969,
+        3.0263,
+        3.4362,
+        2.3813
+      ],
+      "variant": "combined"
+    }
+  ],
+  "warmup_per_variant": 1
+}

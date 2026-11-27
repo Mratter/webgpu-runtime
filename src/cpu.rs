@@ -217,7 +217,7 @@ fn select_where(condition: &Tensor, yes: &Tensor, no: &Tensor) -> Result<Tensor>
     Ok(Tensor { shape, data })
 }
 
-fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
+pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
     if let Op::Constant(t) = op {
         return Ok(t.clone());
     }
@@ -315,6 +315,10 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         }
         Op::Concat(axis) => return crate::shape::concat(args, *axis),
         Op::Gather { axis, elements } => return crate::shape::gather(a, args[1], *axis, *elements),
+        Op::ResizeNearest => {
+            return crate::shape::resize_nearest(a, crate::shape::int_vector(args[1])?);
+        }
+        Op::InstanceNorm(eps) => return crate::normalize::instance(args, *eps),
         Op::Conv(conv) => return conv.run(args),
         Op::MatMul => return crate::matrix::matmul(a, args[1]),
         Op::Gemm {

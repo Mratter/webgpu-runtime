@@ -104,7 +104,15 @@ fn reindex(t: &Tensor, shape: Vec<usize>, strides: &[usize]) -> Result<Tensor> {
 }
 
 pub fn transpose(t: &Tensor, perm: Option<&[i64]>) -> Result<Tensor> {
-    let rank = t.shape.len();
+    let (shape, strides) = transpose_layout(&t.shape, perm)?;
+    reindex(t, shape, &strides)
+}
+
+pub(crate) fn transpose_layout(
+    input: &[usize],
+    perm: Option<&[i64]>,
+) -> Result<(Vec<usize>, Vec<usize>)> {
+    let rank = input.len();
     let reverse;
     let perm = if let Some(p) = perm {
         p
@@ -115,7 +123,7 @@ pub fn transpose(t: &Tensor, perm: Option<&[i64]>) -> Result<Tensor> {
     if perm.len() != rank {
         return Err(Error::Invalid("transpose permutation length".into()));
     }
-    let source = broadcast_strides(&t.shape, &t.shape)?;
+    let source = broadcast_strides(input, input)?;
     let mut used = vec![false; rank];
     let mut shape = Vec::new();
     let mut strides = Vec::new();
@@ -128,10 +136,10 @@ pub fn transpose(t: &Tensor, perm: Option<&[i64]>) -> Result<Tensor> {
             return Err(Error::Invalid("repeated permutation axis".into()));
         }
         used[i] = true;
-        shape.push(t.shape[i]);
+        shape.push(input[i]);
         strides.push(source[i]);
     }
-    reindex(t, shape, &strides)
+    Ok((shape, strides))
 }
 
 pub fn concat(args: &[&Tensor], index: i64) -> Result<Tensor> {
@@ -239,4 +247,38 @@ fn reshape_infers_and_rejects_ambiguous_zero() {
         squeeze(&[2, 3], Some(&[-1, 0]), true).unwrap(),
         [1, 2, 3, 1]
     );
+}
+
+pub(crate) fn resize_shape(input: &[usize], sizes: &[i64]) -> Result<Vec<usize>> {
+    if input.len() != sizes.len() {
+        return Err(Error::Invalid("Resize sizes rank".into()));
+    }
+    input
+        .iter()
+        .zip(sizes)
+        .map(|(&d, &s)| {
+            usize::try_from(s)
+                .ok()
+                .filter(|&n| n == 0 || d > 0)
+                .ok_or_else(|| Error::Invalid("Resize dimension".into()))
+        })
+        .collect()
+}
+
+pub(crate) fn resize_nearest(x: &Tensor, sizes: &[i64]) -> Result<Tensor> {
+    let shape = resize_shape(&x.shape, sizes)?;
+    let strides = broadcast_strides(&x.shape, &x.shape)?;
+    let map = (0..volume(&shape)?).map(|mut i| {
+        let mut at = 0;
+        for d in (0..shape.len()).rev() {
+            let coord = ((i % shape[d]) as u128 * x.shape[d] as u128 / shape[d] as u128) as usize;
+            at += coord * strides[d];
+            i /= shape[d];
+        }
+        at
+    });
+    Ok(Tensor {
+        data: x.data.select(map),
+        shape,
+    })
 }

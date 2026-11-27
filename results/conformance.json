@@ -1108,7 +1108,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1156,7 +1156,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -1217,7 +1217,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1265,7 +1265,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -1298,7 +1298,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1345,7 +1345,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1393,7 +1393,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1440,7 +1440,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1473,7 +1473,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1534,7 +1534,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1582,7 +1582,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -1615,7 +1615,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1662,7 +1662,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1710,7 +1710,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1757,7 +1757,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1804,7 +1804,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1852,7 +1852,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -1899,7 +1899,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1960,7 +1960,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -1993,7 +1993,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2041,7 +2041,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2088,7 +2088,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2196,7 +2196,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2244,7 +2244,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -2305,7 +2305,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2353,7 +2353,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -2386,7 +2386,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2433,7 +2433,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2481,7 +2481,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2528,7 +2528,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2561,7 +2561,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2622,7 +2622,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2670,7 +2670,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Trilu { upper: false }",
         "status": "unsupported"
       }
     },
@@ -2703,7 +2703,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2750,7 +2750,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2798,7 +2798,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2845,7 +2845,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -2892,7 +2892,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2940,7 +2940,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -2987,7 +2987,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -3048,7 +3048,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -3081,7 +3081,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -3142,7 +3142,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -3175,7 +3175,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Not",
         "status": "unsupported"
       }
     },
@@ -3223,7 +3223,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -3270,7 +3270,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -5990,8 +5990,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(0)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6003,8 +6002,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-1)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6016,8 +6014,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(0)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6029,8 +6026,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(1)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6042,8 +6038,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-1)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6055,8 +6050,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-2)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6068,8 +6062,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(0)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6081,8 +6074,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(1)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6094,8 +6086,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(2)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6107,8 +6098,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-1)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6120,8 +6110,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-2)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6133,8 +6122,7 @@
         "Concat"
       ],
       "webgpu": {
-        "reason": "GPU Concat(-3)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7426,16 +7414,14 @@
     },
     {
       "cpu": {
-        "reason": "Erf",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_erf",
       "operators": [
         "Erf"
       ],
       "webgpu": {
-        "reason": "Erf",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7671,8 +7657,7 @@
         "Gather"
       ],
       "webgpu": {
-        "reason": "GPU Gather { axis: 0, elements: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7684,8 +7669,7 @@
         "Gather"
       ],
       "webgpu": {
-        "reason": "GPU Gather { axis: 1, elements: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7697,8 +7681,7 @@
         "Gather"
       ],
       "webgpu": {
-        "reason": "GPU Gather { axis: 1, elements: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7749,8 +7732,7 @@
         "Gather"
       ],
       "webgpu": {
-        "reason": "GPU Gather { axis: 0, elements: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7811,8 +7793,7 @@
     },
     {
       "cpu": {
-        "reason": "Erf",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_gelu_default_1_expanded",
       "operators": [
@@ -7825,7 +7806,7 @@
         "Sum"
       ],
       "webgpu": {
-        "reason": "Erf",
+        "reason": "GPU CastLike",
         "status": "unsupported"
       }
     },
@@ -7845,8 +7826,7 @@
     },
     {
       "cpu": {
-        "reason": "Erf",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_gelu_default_2_expanded",
       "operators": [
@@ -7859,7 +7839,7 @@
         "Sum"
       ],
       "webgpu": {
-        "reason": "Erf",
+        "reason": "GPU CastLike",
         "status": "unsupported"
       }
     },
@@ -9132,30 +9112,26 @@
     },
     {
       "cpu": {
-        "reason": "InstanceNormalization attribute epsilon",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_instancenorm_epsilon",
       "operators": [
         "InstanceNormalization"
       ],
       "webgpu": {
-        "reason": "InstanceNormalization attribute epsilon",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
-        "reason": "InstanceNormalization",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_instancenorm_example",
       "operators": [
         "InstanceNormalization"
       ],
       "webgpu": {
-        "reason": "InstanceNormalization",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -9277,7 +9253,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9305,7 +9281,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9346,7 +9322,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9374,7 +9350,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9416,7 +9392,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9445,7 +9421,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9487,7 +9463,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9516,7 +9492,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9557,7 +9533,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9585,7 +9561,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9626,7 +9602,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9654,7 +9630,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9695,7 +9671,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9723,7 +9699,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9765,7 +9741,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9794,7 +9770,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9836,7 +9812,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9865,7 +9841,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9907,7 +9883,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9936,7 +9912,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -9977,7 +9953,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10005,7 +9981,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10046,7 +10022,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10074,7 +10050,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10115,7 +10091,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10143,7 +10119,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10184,7 +10160,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10212,7 +10188,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10254,7 +10230,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10283,7 +10259,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10325,7 +10301,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10354,7 +10330,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10396,7 +10372,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10425,7 +10401,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10467,7 +10443,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10496,7 +10472,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10538,7 +10514,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10567,7 +10543,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -10773,8 +10749,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 0, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10791,8 +10766,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [0], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10809,8 +10783,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10822,8 +10795,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 1, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10840,8 +10812,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10858,8 +10829,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10871,8 +10841,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 2, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10889,8 +10858,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [2], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10907,8 +10875,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10920,8 +10887,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10938,8 +10904,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10956,8 +10921,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10969,8 +10933,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -10987,8 +10950,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11005,8 +10967,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11018,8 +10979,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11036,8 +10996,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11054,8 +11013,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11067,8 +11025,7 @@
         "LogSoftmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: true, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11085,8 +11042,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11103,8 +11059,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12393,8 +12348,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [0, 2, 3], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12412,8 +12366,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12481,7 +12434,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12513,7 +12466,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12551,7 +12504,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -12590,7 +12543,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -12625,7 +12578,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12664,7 +12617,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -12695,7 +12648,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12733,7 +12686,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -12765,7 +12718,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12797,7 +12750,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12830,7 +12783,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12865,7 +12818,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12899,7 +12852,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -12937,7 +12890,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -12973,7 +12926,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -13011,7 +12964,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -13046,7 +12999,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -13077,7 +13030,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
+        "reason": "GPU Gather { axis: 1, elements: true }",
         "status": "unsupported"
       }
     },
@@ -14169,8 +14122,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14183,8 +14135,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14196,8 +14147,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14210,8 +14160,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14223,8 +14172,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14237,8 +14185,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14250,8 +14197,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14264,8 +14210,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14277,8 +14222,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14291,8 +14235,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14304,8 +14247,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14318,8 +14260,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14331,8 +14272,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14345,8 +14285,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14358,8 +14297,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14372,8 +14310,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14385,8 +14322,7 @@
         "ReduceL1"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L1, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14399,8 +14335,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14412,8 +14347,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14429,7 +14363,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14442,8 +14376,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14459,7 +14392,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14472,8 +14405,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14489,7 +14421,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14502,8 +14434,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14519,7 +14450,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14532,8 +14463,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14549,7 +14479,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14562,8 +14492,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14579,7 +14508,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14592,8 +14521,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14609,7 +14537,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14622,8 +14550,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14639,7 +14566,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14652,8 +14579,7 @@
         "ReduceL2"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: L2, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14669,7 +14595,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU Cast(1)",
         "status": "unsupported"
       }
     },
@@ -14682,8 +14608,7 @@
         "ReduceLogSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14696,8 +14621,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14709,8 +14633,7 @@
         "ReduceLogSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14723,8 +14646,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14736,8 +14658,7 @@
         "ReduceLogSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14750,8 +14671,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14763,8 +14683,7 @@
         "ReduceLogSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14777,8 +14696,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14918,7 +14836,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSumExp, axes: [], keep: true, noop: false, input_axes: true }",
+        "reason": "GPU ReduceLogSumExp",
         "status": "unsupported"
       }
     },
@@ -15077,8 +14995,7 @@
         "ReduceLogSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: LogSum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15091,8 +15008,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15118,8 +15034,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15131,8 +15046,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15144,8 +15058,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15157,8 +15070,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15170,8 +15082,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15183,8 +15094,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15196,8 +15106,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15209,8 +15118,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15222,8 +15130,7 @@
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15235,8 +15142,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15248,8 +15154,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15261,8 +15166,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15274,8 +15178,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15287,8 +15190,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15300,8 +15202,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15313,8 +15214,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15326,8 +15226,7 @@
         "ReduceMean"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Mean, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15353,8 +15252,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15366,8 +15264,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15379,8 +15276,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15392,8 +15288,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15405,8 +15300,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15418,8 +15312,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15431,8 +15324,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15444,8 +15336,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15457,8 +15348,7 @@
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Min, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15470,8 +15360,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15483,8 +15372,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15496,8 +15384,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15509,8 +15396,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15522,8 +15408,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15535,8 +15420,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15548,8 +15432,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15561,8 +15444,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15574,8 +15456,7 @@
         "ReduceProd"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Prod, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15587,8 +15468,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15600,8 +15480,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15613,8 +15492,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15626,8 +15504,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15639,8 +15516,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15652,8 +15528,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15665,8 +15540,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15678,8 +15552,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15691,8 +15564,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15704,8 +15576,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15717,8 +15588,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15730,8 +15600,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15743,8 +15612,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15757,8 +15625,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15770,8 +15637,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15784,8 +15650,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15797,8 +15662,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15811,8 +15675,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15824,8 +15687,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15838,8 +15700,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: false, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15851,8 +15712,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15865,8 +15725,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15878,8 +15737,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15892,8 +15750,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15905,8 +15762,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15919,8 +15775,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15932,8 +15787,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15946,8 +15800,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15959,8 +15812,7 @@
         "ReduceSumSquare"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: SumSquare, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15973,8 +15825,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Sum, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -16182,7 +16033,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_cubic",
@@ -16190,13 +16041,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute cubic_coeff_a",
+        "reason": "Resize attribute exclude_outside",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_cubic_A_n0p5_exclude_outside",
@@ -16204,13 +16055,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute cubic_coeff_a",
+        "reason": "Resize attribute exclude_outside",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_cubic_align_corners",
@@ -16218,7 +16069,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16238,7 +16089,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_linear",
@@ -16246,13 +16097,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_linear_align_corners",
@@ -16260,7 +16111,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16280,7 +16131,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_linear_half_pixel_symmetric",
@@ -16288,13 +16139,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_scales_nearest",
@@ -16302,13 +16153,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_sizes_cubic",
@@ -16316,7 +16167,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16350,7 +16201,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_sizes_linear_pytorch_half_pixel",
@@ -16358,13 +16209,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_downsample_sizes_nearest",
@@ -16372,7 +16223,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16406,7 +16257,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_tf_crop_and_resize",
@@ -16414,7 +16265,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16448,7 +16299,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize attribute extrapolation_value",
         "status": "unsupported"
       },
       "name": "test_resize_tf_crop_and_resize_extrapolation_value",
@@ -16456,13 +16307,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize attribute extrapolation_value",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_cubic",
@@ -16470,13 +16321,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute cubic_coeff_a",
+        "reason": "Resize attribute exclude_outside",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_cubic_A_n0p5_exclude_outside",
@@ -16484,13 +16335,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute cubic_coeff_a",
+        "reason": "Resize attribute exclude_outside",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_cubic_align_corners",
@@ -16498,13 +16349,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_cubic_asymmetric",
@@ -16512,13 +16363,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_linear",
@@ -16526,13 +16377,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_linear_align_corners",
@@ -16540,13 +16391,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_linear_half_pixel_symmetric",
@@ -16554,13 +16405,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_scales_nearest",
@@ -16568,7 +16419,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16602,7 +16453,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_sizes_cubic",
@@ -16610,13 +16461,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_sizes_nearest",
@@ -16624,7 +16475,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16658,7 +16509,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_sizes_nearest_ceil_half_pixel",
@@ -16666,13 +16517,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_sizes_nearest_floor_align_corners",
@@ -16680,7 +16531,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16714,7 +16565,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       },
       "name": "test_resize_upsample_sizes_nearest_round_prefer_ceil_asymmetric",
@@ -16722,7 +16573,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute coordinate_transformation_mode",
+        "reason": "Resize requires nearest, asymmetric, floor and sizes",
         "status": "unsupported"
       }
     },
@@ -16786,7 +16637,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -16822,7 +16673,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -16857,7 +16708,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -16892,7 +16743,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -16928,7 +16779,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -16964,7 +16815,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17000,7 +16851,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17035,7 +16886,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17070,7 +16921,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17105,7 +16956,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17141,7 +16992,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17177,7 +17028,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17213,7 +17064,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17249,7 +17100,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17284,7 +17135,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17319,7 +17170,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17354,7 +17205,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17389,7 +17240,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17424,7 +17275,7 @@
         "Sqrt"
       ],
       "webgpu": {
-        "reason": "GPU Cast(1)",
+        "reason": "GPU Size",
         "status": "unsupported"
       }
     },
@@ -17534,7 +17385,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Concat(0)",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17561,7 +17412,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17602,7 +17453,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17642,7 +17493,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17682,7 +17533,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17722,7 +17573,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17762,7 +17613,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -17802,7 +17653,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1, 3]) }",
+        "reason": "GPU multi-output Split { axis: -1, lengths: None, allow_tail: false }",
         "status": "unsupported"
       }
     },
@@ -18055,7 +17906,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18087,7 +17938,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18118,7 +17969,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18150,7 +18001,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18181,7 +18032,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18213,7 +18064,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18244,7 +18095,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18276,7 +18127,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18307,7 +18158,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18339,7 +18190,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18383,7 +18234,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18415,7 +18266,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18433,7 +18284,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18465,7 +18316,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18509,7 +18360,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18541,7 +18392,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18572,7 +18423,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18604,7 +18455,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18622,7 +18473,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18654,7 +18505,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18685,7 +18536,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18729,7 +18580,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18761,7 +18612,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18792,7 +18643,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18824,7 +18675,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18842,7 +18693,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(0), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18874,7 +18725,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: Some(0), from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18906,7 +18757,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18937,7 +18788,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -18969,7 +18820,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -19000,7 +18851,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -19032,7 +18883,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -19063,7 +18914,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -19095,7 +18946,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
+        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
         "status": "unsupported"
       }
     },
@@ -19415,8 +19266,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 9223372036854775807 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19428,8 +19278,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 10 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19441,8 +19290,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: -10, end: 9223372036854775807 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19454,8 +19302,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 1 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19467,8 +19314,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: -1 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19480,8 +19326,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 0, end: 9223372036854775807 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19493,8 +19338,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 1, end: 9223372036854775807 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19506,8 +19350,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 1, end: 2 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19519,8 +19362,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: 1, end: -1 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19532,8 +19374,7 @@
         "Shape"
       ],
       "webgpu": {
-        "reason": "GPU Shape { start: -1, end: 9223372036854775807 }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19763,8 +19604,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19776,8 +19616,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: false, has_steps: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19789,8 +19628,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19802,8 +19640,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19815,8 +19652,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19828,8 +19664,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19841,8 +19676,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19854,8 +19688,7 @@
         "Slice"
       ],
       "webgpu": {
-        "reason": "GPU Slice { has_axes: true, has_steps: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19867,8 +19700,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 0, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19885,8 +19717,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [0], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19903,8 +19734,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19916,8 +19746,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 1, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19934,8 +19763,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19952,8 +19780,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19965,8 +19792,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: 2, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -19983,8 +19809,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [2], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20001,8 +19826,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20014,8 +19838,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20032,8 +19855,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20050,8 +19872,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20063,8 +19884,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20081,8 +19901,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20099,8 +19918,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20112,8 +19930,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20130,8 +19947,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20148,8 +19964,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20161,8 +19976,7 @@
         "Softmax"
       ],
       "webgpu": {
-        "reason": "GPU Softmax { axis: -1, log: false, flatten: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20179,8 +19993,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [-1], keep: true, noop: false, input_axes: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20197,8 +20010,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Reduce { kind: Max, axes: [], keep: true, noop: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20628,8 +20440,7 @@
         "Squeeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -20641,8 +20452,7 @@
         "Squeeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: false, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21447,8 +21257,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 1, 2]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21460,8 +21269,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([0, 2, 1]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21473,8 +21281,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([1, 0, 2]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21486,8 +21293,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([1, 2, 0]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21499,8 +21305,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([2, 0, 1]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21512,8 +21317,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: Some([2, 1, 0]) }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21525,8 +21329,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Transpose { perm: None }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21856,8 +21659,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21869,8 +21671,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21882,8 +21683,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21895,8 +21695,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21908,8 +21707,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21921,8 +21719,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -21934,8 +21731,7 @@
         "Unsqueeze"
       ],
       "webgpu": {
-        "reason": "GPU Squeeze { axes: None, insert: true, input_axes: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -22099,9 +21895,9 @@
   ],
   "cpu": {
     "failed": 1,
-    "passed": 854,
+    "passed": 859,
     "total": 1450,
-    "unsupported": 595
+    "unsupported": 590
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22120,7 +21916,7 @@
     "BitwiseXor": 4,
     "BlackmanWindow": 2,
     "Cast": 71,
-    "CastLike": 27,
+    "CastLike": 25,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
@@ -22128,7 +21924,7 @@
     "Col2Im": 5,
     "Compress": 4,
     "Concat": 10,
-    "Constant": 21,
+    "Constant": 19,
     "ConstantOfShape": 4,
     "ConvInteger": 2,
     "ConvTranspose": 11,
@@ -22138,12 +21934,11 @@
     "DepthToSpace": 2,
     "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 14,
+    "Div": 12,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
     "Equal": 6,
-    "Erf": 3,
     "Exp": 9,
     "EyeLike": 3,
     "GRU": 4,
@@ -22159,7 +21954,6 @@
     "Identity": 6,
     "If": 7,
     "ImageDecoder": 9,
-    "InstanceNormalization": 2,
     "IsInf": 4,
     "LRN": 2,
     "LSTM": 4,
@@ -22177,7 +21971,7 @@
     "Min": 9,
     "Mish": 1,
     "Mod": 6,
-    "Mul": 7,
+    "Mul": 5,
     "NonMaxSuppression": 9,
     "NonZero": 1,
     "OneHot": 4,
@@ -22218,12 +22012,10 @@
     "Slice": 10,
     "SpaceToDepth": 2,
     "SplitToSequence": 3,
-    "Sqrt": 2,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
     "Sub": 12,
-    "Sum": 2,
     "TfIdfVectorizer": 7,
     "TopK": 7,
     "Transpose": 4,
@@ -22245,8 +22037,8 @@
   },
   "webgpu": {
     "failed": 1,
-    "passed": 168,
+    "passed": 367,
     "total": 1450,
-    "unsupported": 1281
+    "unsupported": 1082
   }
 }

@@ -31,23 +31,45 @@ pub fn slice(args: &[&Tensor], has_axes: bool, has_steps: bool) -> Result<Tensor
     } else {
         vec![1; starts.len()]
     };
+    let (shape, first, step) = layout(&t.shape, &starts, &ends, &axes, &steps)?;
+    let mapped = (0..volume(&shape)?).map(|mut flat| {
+        let (mut source, mut stride) = (0, 1);
+        for d in (0..shape.len()).rev() {
+            let coord = first[d] + (flat % shape[d]) as i128 * step[d];
+            source += coord as usize * stride;
+            flat /= shape[d];
+            stride *= t.shape[d];
+        }
+        source
+    });
+    let data = t.data.select(mapped);
+    Ok(Tensor { shape, data })
+}
+
+pub(crate) fn layout(
+    input: &[usize],
+    starts: &[i64],
+    ends: &[i64],
+    axes: &[i64],
+    steps: &[i64],
+) -> Result<(Vec<usize>, Vec<i128>, Vec<i128>)> {
     if [ends.len(), axes.len(), steps.len()]
         .iter()
         .any(|&n| n != starts.len())
     {
         return Err(Error::Invalid("Slice parameter lengths differ".into()));
     }
-    let mut seen = vec![false; t.shape.len()];
-    let mut first = vec![0i128; t.shape.len()];
-    let mut step = vec![1i128; t.shape.len()];
-    let mut shape = t.shape.clone();
+    let mut seen = vec![false; input.len()];
+    let mut first = vec![0i128; input.len()];
+    let mut step = vec![1i128; input.len()];
+    let mut shape = input.to_vec();
     for i in 0..starts.len() {
         let d = axis(axes[i], shape.len())?;
         if seen[d] || steps[i] == 0 {
             return Err(Error::Invalid("Slice axis repeated or step zero".into()));
         }
         seen[d] = true;
-        let n = t.shape[d] as i128;
+        let n = input[d] as i128;
         if n == 0 {
             continue;
         }
@@ -72,18 +94,7 @@ pub fn slice(args: &[&Tensor], has_axes: bool, has_steps: bool) -> Result<Tensor
         first[d] = start;
         step[d] = stride;
     }
-    let mapped = (0..volume(&shape)?).map(|mut flat| {
-        let (mut source, mut stride) = (0, 1);
-        for d in (0..shape.len()).rev() {
-            let coord = first[d] + (flat % shape[d]) as i128 * step[d];
-            source += coord as usize * stride;
-            flat /= shape[d];
-            stride *= t.shape[d];
-        }
-        source
-    });
-    let data = t.data.select(mapped);
-    Ok(Tensor { shape, data })
+    Ok((shape, first, step))
 }
 
 #[test]

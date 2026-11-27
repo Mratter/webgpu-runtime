@@ -175,3 +175,30 @@ fn layer_optional_statistics_have_reduced_shape() {
     );
     assert_eq!(y[2].data, Data::F32(vec![1.]));
 }
+
+pub fn instance(args: &[&Tensor], eps: f32) -> Result<Tensor> {
+    let t = args[0];
+    let x = floats(t)?;
+    let [_, c, spatial @ ..] = t.shape.as_slice() else {
+        return Err(Error::Invalid("InstanceNormalization rank".into()));
+    };
+    if spatial.is_empty() || args[1].shape != [*c] || args[2].shape != [*c] {
+        return Err(Error::Invalid("InstanceNormalization shape".into()));
+    }
+    let (s, b) = (floats(args[1])?, floats(args[2])?);
+    let width = volume(spatial)?;
+    let mut y = Vec::with_capacity(x.len());
+    for (j, row) in x.chunks(width.max(1)).enumerate() {
+        let mean = row.iter().map(|&x| x as f64).sum::<f64>() / width as f64;
+        let var = row.iter().map(|&x| (x as f64 - mean).powi(2)).sum::<f64>() / width as f64;
+        let factor = s[j % c] as f64 / (var + eps as f64).sqrt();
+        y.extend(
+            row.iter()
+                .map(|&x| ((x as f64 - mean) * factor + b[j % c] as f64) as f32),
+        );
+    }
+    Ok(Tensor {
+        shape: t.shape.clone(),
+        data: Data::F32(y),
+    })
+}

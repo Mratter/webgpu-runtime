@@ -21,6 +21,9 @@ def inputs_for(name, session):
     for value in session.get_inputs():
         if name == "resnet50":
             x = rng.standard_normal((1, 3, 224, 224), dtype=np.float32)
+        elif name == "monodiffuse":
+            x = {"image": rng.standard_normal((1, 1, 28, 28), dtype=np.float32),
+                 "label": np.array([3], np.int64), "timestep": np.array([500], np.int64)}[value.name]
         elif value.name == "input_features":
             x = rng.standard_normal((1, 80, 3000), dtype=np.float32)
         elif value.name == "input_ids":

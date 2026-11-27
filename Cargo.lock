@@ -726,6 +726,7 @@ dependencies = [
  "futures-channel",
  "half",
  "js-sys",
+ "libm",
  "pollster",
  "prost",
  "serde",

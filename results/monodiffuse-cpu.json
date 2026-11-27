@@ -1,0 +1,40 @@
+[
+  {
+    "model": "monodiffuse/mnist_conditional_fp32.onnx",
+    "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
+    "backend": "cpu",
+    "oracle": "1.24.2",
+    "inputs": {
+      "image": [
+        1,
+        1,
+        28,
+        28
+      ],
+      "timestep": [
+        1
+      ],
+      "label": [
+        1
+      ]
+    },
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "adapter": null,
+    "seconds": 0.0313075,
+    "outputs": [
+      {
+        "name": "predicted_noise",
+        "shape": [
+          1,
+          1,
+          28,
+          28
+        ],
+        "max_abs": 1.1920928955078125e-06,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+]
