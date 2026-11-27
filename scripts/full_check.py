@@ -44,6 +44,7 @@ if run(python, "oracle/gradients.py"):
 training = run(python, "oracle/tinylm.py")
 if training:
     run(ROOT / "target/release/train.exe")
+    run(cuda, "oracle/training_speed.py")
 web = run("powershell", "-NoProfile", "-File", "scripts/build_web.ps1")
 if web:
     run(python, "oracle/browser.py")

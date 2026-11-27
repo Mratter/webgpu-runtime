@@ -112,8 +112,13 @@ wire('train','train-status',async status=>{
         const reference=cfg.losses.slice(0,steps);
         for(let step=0;step<steps;step++){
             status.textContent='Training step '+(step+1)+' of '+steps;
-            const loss=await trainer.step(runtime,step===0?first:await batch(step));losses.push(loss);
+            const inputs=step===0?first:await batch(step);
+            const start=performance.now();
+            const loss=await trainer.step(runtime,inputs);
+            const seconds=(performance.now()-start)/1000;
+            losses.push(loss);
             const row=table.tBodies[0].insertRow();
+            row.dataset.seconds=String(seconds);
             for(const val of [step+1,loss,cfg.losses[step]])row.insertCell().textContent=String(val);
             const lo=Math.min(...losses,...reference)-.01,hi=Math.max(...losses,...reference)+.01;
             ctx.clearRect(0,0,canvas.width,canvas.height);

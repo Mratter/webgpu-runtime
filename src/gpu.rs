@@ -5,6 +5,9 @@ use crate::{
 };
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 use wgpu::util::DeviceExt;
+mod fusion;
+mod training;
+pub(crate) use training::DeviceTraining;
 
 #[derive(Clone, Copy)]
 pub struct Passes {
@@ -29,8 +32,24 @@ pub struct Gpu {
     pipelines: RefCell<HashMap<String, wgpu::ComputePipeline>>,
     scratch: Rc<RefCell<ScratchPool>>,
     encoder: RefCell<Option<wgpu::CommandEncoder>>,
+    small_ints: RefCell<HashMap<(Vec<usize>, Vec<i64>), Value>>,
     pub adapter: String,
     dispatched: std::cell::Cell<u64>,
+    #[cfg(not(target_arch = "wasm32"))]
+    profile: RefCell<Option<NativeProfile>>,
+}
+
+/// Instrumented replay fences each instruction. Durations include driver and fence overhead.
+#[cfg(not(target_arch = "wasm32"))]
+#[derive(Default, serde::Serialize)]
+pub struct NativeProfile {
+    operators: std::collections::BTreeMap<String, (u64, f64)>,
+    upload_bytes: u64,
+    dispatch_output_bytes: u64,
+    allocated_scratch_bytes: u64,
+    staging_bytes: u64,
+    staging_maps: u64,
+    readback_ms: f64,
 }
 
 /// An immutable inference graph and its device-local weights. Training uses a mutable Program.
@@ -66,11 +85,13 @@ impl InferenceSession {
             feeds.upload(gpu, name, &t)?;
         }
         let outputs = self.run_device(gpu, &feeds).await?;
-        let mut tensors = Vec::new();
-        for name in &self.program.outputs {
-            tensors.push(outputs.read(gpu, name).await?);
-        }
-        Ok(tensors)
+        let ordered = self
+            .program
+            .outputs
+            .iter()
+            .map(|n| outputs.get(n))
+            .collect::<Result<Vec<_>>>()?;
+        gpu.download_many(&ordered).await
     }
 
     pub async fn run_device(&mut self, gpu: &Gpu, feeds: &DeviceTensors) -> Result<DeviceTensors> {
@@ -95,6 +116,23 @@ impl InferenceSession {
                 for (name, tensor) in &self.program.initializers {
                     weights.insert(name.clone(), gpu.constant(tensor)?);
                 }
+                if self.passes.constants {
+                    for inst in &self.program.instructions {
+                        let value = match &inst.op {
+                            Op::Constant(t) => gpu.constant(t)?,
+                            Op::Transpose { .. } if weights.contains_key(&inst.inputs[0]) => {
+                                crate::wgsl::execute(
+                                    gpu,
+                                    &inst.op,
+                                    &[&weights[&inst.inputs[0]]],
+                                    None,
+                                )?
+                            }
+                            _ => continue,
+                        };
+                        weights.insert(inst.outputs[0].clone(), value);
+                    }
+                }
                 self.weights = Some((gpu.device.clone(), weights));
             }
             gpu.submit(
@@ -106,6 +144,10 @@ impl InferenceSession {
                 self.weights.as_ref().map(|(_, w)| w),
             )
         })();
+        if result.is_err() {
+            self.weights = None;
+            gpu.encoder.take();
+        }
         if let Some(err) = gpu.device.pop_error_scope().await {
             self.weights = None;
             return Err(Error::Invalid(format!("WebGPU validation: {err}")));
@@ -114,6 +156,34 @@ impl InferenceSession {
             device: gpu.device.clone(),
             values: self.program.outputs.iter().cloned().zip(result?).collect(),
         })
+    }
+
+    /// Repeat a warmed session with logical memory accounting outside the timer.
+    pub async fn peak_graph_bytes(&self, gpu: &Gpu, inputs: Vec<Tensor>) -> Result<u64> {
+        let weights = self
+            .weights
+            .as_ref()
+            .filter(|(device, _)| *device == gpu.device)
+            .ok_or_else(|| {
+                Error::Invalid("profile needs a warmed session on this device".into())
+            })?;
+        let mut peak = 0;
+        gpu.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let result = gpu
+            .execute(
+                &self.program,
+                inputs,
+                self.passes,
+                None,
+                Some(&mut peak),
+                Some(&weights.1),
+            )
+            .await;
+        if let Some(err) = gpu.device.pop_error_scope().await {
+            return Err(Error::Invalid(err.to_string()));
+        }
+        result?;
+        Ok(peak)
     }
 }
 
@@ -222,6 +292,14 @@ impl Value {
 }
 
 impl Gpu {
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn start_profile(&self) {
+        self.profile.replace(Some(NativeProfile::default()));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn finish_profile(&self) -> Option<NativeProfile> {
+        self.profile.take()
+    }
     pub fn dispatch_count(&self) -> u64 {
         self.dispatched.get()
     }
@@ -249,21 +327,50 @@ impl Gpu {
             .await
             .map_err(|e| Error::Invalid(format!("WebGPU device: {e}")))?;
         let info = adapter.get_info();
-        Ok(Self {
+        Ok(Self::from_handles(
+            device,
+            queue,
+            format!("{} ({:?}, {:?})", info.name, info.backend, info.device_type),
+        ))
+    }
+
+    fn from_handles(device: wgpu::Device, queue: wgpu::Queue, adapter: String) -> Self {
+        Self {
             device,
             queue,
             pipelines: Default::default(),
+            small_ints: Default::default(),
             dispatched: Default::default(),
+            #[cfg(not(target_arch = "wasm32"))]
+            profile: Default::default(),
             scratch: Default::default(),
             encoder: Default::default(),
-            adapter: format!("{} ({:?}, {:?})", info.name, info.backend, info.device_type),
-        })
+            adapter,
+        }
     }
 
     fn constant(&self, t: &Tensor) -> Result<Value> {
+        // Shape programs often recompute the same short integer vectors each call.
+        let key = match &t.data {
+            Data::I64(v) if v.len() <= 16 => Some((t.shape.clone(), v.clone())),
+            _ => None,
+        };
+        if let Some(value) = key
+            .as_ref()
+            .and_then(|k| self.small_ints.borrow().get(k).cloned())
+        {
+            return Ok(value);
+        }
         let mut value = self.upload(t)?;
         if volume(&t.shape)? <= 65536 || matches!(t.data, Data::Bool(_)) {
             value.known = Some(std::rc::Rc::new(t.clone()));
+        }
+        if let Some(key) = key {
+            let mut cache = self.small_ints.borrow_mut();
+            if cache.len() >= 1024 {
+                cache.clear();
+            }
+            cache.insert(key, value.clone());
         }
         Ok(value)
     }
@@ -371,6 +478,10 @@ impl Gpu {
             }
         };
         self.check_size(value.bytes()?)?;
+        #[cfg(not(target_arch = "wasm32"))]
+        if let Some(p) = self.profile.borrow_mut().as_mut() {
+            p.upload_bytes += value.bytes()?;
+        }
         let bytes = if floats.is_empty() {
             &[0u8; 4]
         } else {
@@ -415,6 +526,32 @@ impl Gpu {
         block: u64,
         dtype: i32,
     ) -> Result<Value> {
+        self.kernel(args, shape, body, dtype, block, None)
+    }
+
+    /// Each full 64-lane workgroup executes the same barriers, including edge tiles.
+    pub(crate) fn tiled(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        body: &str,
+        groups: u64,
+    ) -> Result<Value> {
+        if args.iter().any(|v| v.dtype != 1) {
+            return Err(Error::Unsupported("tiled kernel requires float32".into()));
+        }
+        self.kernel(args, shape, body, 1, 1, Some(groups))
+    }
+
+    fn kernel(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        body: &str,
+        dtype: i32,
+        block: u64,
+        tiles: Option<u64>,
+    ) -> Result<Value> {
         let mut out = Value {
             dtype,
             shape,
@@ -432,7 +569,7 @@ impl Gpu {
         self.check_size(size)?;
         let n = size / 4 / block;
         let limit = self.device.limits().max_compute_workgroups_per_dimension as u64;
-        let groups = n.div_ceil(64);
+        let groups = tiles.unwrap_or_else(|| n.div_ceil(64));
         let gx = groups.min(limit).max(1);
         let gy = groups.div_ceil(gx);
         if gy > limit {
@@ -449,6 +586,10 @@ impl Gpu {
             self.scratch.borrow_mut().bytes -= size;
             buffer
         } else {
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(p) = self.profile.borrow_mut().as_mut() {
+                p.allocated_scratch_bytes += size;
+            }
             self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: None,
                 size,
@@ -467,10 +608,18 @@ impl Gpu {
                     "@group(0) @binding({j}) var<storage,read> a{j}:array<{word}>;\n"
                 ));
             }
+            let guard = if let Some(tiles) = tiles {
+                src.push_str(
+                    "var<workgroup> lhs:array<f32,256>;var<workgroup> rhs:array<f32,256>;\n",
+                );
+                format!("let tile=gid.x+gid.y*{gx}u; if tile>={tiles}u {{return;}}")
+            } else {
+                format!("if i>={n}u {{return;}}")
+            };
             src.push_str(&format!(
                 "@group(0) @binding({}) var<storage,read_write> dst:array<{}>;
-                @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>) {{
-                let i=id.x+id.y*{}u; if i>={n}u {{return;}} {body} }}",
+                @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>,@builtin(workgroup_id) gid:vec3<u32>,@builtin(local_invocation_index) lane:u32) {{
+                let i=id.x+id.y*{}u; {guard} {body} }}",
                 args.len(),
                 if dtype == 6 { "i32" } else { "f32" },
                 gx * 64
@@ -518,6 +667,10 @@ impl Gpu {
                 pass.dispatch_workgroups(gx as u32, gy as u32, 1);
             }
             self.dispatched.set(self.dispatched.get() + 1);
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(p) = self.profile.borrow_mut().as_mut() {
+                p.dispatch_output_bytes += size;
+            }
         }
         out.buffer = Some(Rc::new(Storage {
             raw: buf,
@@ -527,40 +680,103 @@ impl Gpu {
     }
 
     async fn download(&self, v: &Value) -> Result<Tensor> {
-        let data = if v.buffer.is_none()
-            && let Some(t) = &v.known
-        {
-            t.data.clone()
-        } else if let Some(ints) = &v.integers {
-            Data::I64(ints.clone())
-        } else if v.bytes()? == 0 {
-            Data::F32(vec![])
-        } else {
-            let size = v.bytes()?;
-            let staging = self.device.create_buffer(&wgpu::BufferDescriptor {
-                label: None,
-                size,
-                usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
-                mapped_at_creation: false,
-            });
-            let mut encoder = self.device.create_command_encoder(&Default::default());
-            encoder.copy_buffer_to_buffer(&v.buffer.as_ref().unwrap().raw, 0, &staging, 0, size);
-            self.queue.submit([encoder.finish()]);
-            let (tx, rx) = futures_channel::oneshot::channel();
-            staging.slice(..).map_async(wgpu::MapMode::Read, move |r| {
-                let _ = tx.send(r);
-            });
+        Ok(self.download_many(&[v]).await?.pop().unwrap())
+    }
+
+    async fn download_many(&self, values: &[&Value]) -> Result<Vec<Tensor>> {
+        let mut tensors = Vec::with_capacity(values.len());
+        let mut remaining = values;
+        while !remaining.is_empty() {
+            let mut size = 0u64;
+            let mut ranges = Vec::new();
+            for v in remaining {
+                let bytes = if v.integers.is_none() && v.buffer.is_some() {
+                    v.bytes()?
+                } else {
+                    0
+                };
+                if size + bytes > self.device.limits().max_buffer_size {
+                    break;
+                }
+                ranges.push(size as usize..(size + bytes) as usize);
+                size += bytes;
+            }
+            if ranges.is_empty() {
+                return Err(Error::Unsupported(
+                    "readback exceeds device buffer limit".into(),
+                ));
+            }
+            let (group, rest) = remaining.split_at(ranges.len());
+            remaining = rest;
             #[cfg(not(target_arch = "wasm32"))]
-            self.device
-                .poll(wgpu::PollType::Wait)
-                .map_err(|e| Error::Invalid(e.to_string()))?;
-            rx.await
-                .map_err(|e| Error::Invalid(e.to_string()))?
-                .map_err(|e| Error::Invalid(e.to_string()))?;
-            let data = bytemuck::cast_slice(&staging.slice(..).get_mapped_range()).to_vec();
-            staging.unmap();
-            Data::F32(data)
-        };
+            let start = std::time::Instant::now();
+            let staging = if size > 0 {
+                let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+                    label: None,
+                    size,
+                    usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+                    mapped_at_creation: false,
+                });
+                let mut encoder = self.device.create_command_encoder(&Default::default());
+                for (v, range) in group.iter().zip(&ranges) {
+                    if !range.is_empty() {
+                        encoder.copy_buffer_to_buffer(
+                            &v.buffer.as_ref().unwrap().raw,
+                            0,
+                            &buffer,
+                            range.start as u64,
+                            range.len() as u64,
+                        );
+                    }
+                }
+                self.queue.submit([encoder.finish()]);
+                let (tx, rx) = futures_channel::oneshot::channel();
+                buffer.slice(..).map_async(wgpu::MapMode::Read, move |r| {
+                    let _ = tx.send(r);
+                });
+                #[cfg(not(target_arch = "wasm32"))]
+                self.device
+                    .poll(wgpu::PollType::Wait)
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+                rx.await
+                    .map_err(|e| Error::Invalid(e.to_string()))?
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+                Some(buffer)
+            } else {
+                None
+            };
+            let mapped = staging.as_ref().map(|b| b.slice(..).get_mapped_range());
+            for (v, range) in group.iter().zip(ranges) {
+                let data = if v.buffer.is_none()
+                    && let Some(t) = &v.known
+                {
+                    t.data.clone()
+                } else if let Some(ints) = &v.integers {
+                    Data::I64(ints.clone())
+                } else if range.is_empty() {
+                    Data::F32(vec![])
+                } else {
+                    Data::F32(bytemuck::cast_slice(&mapped.as_ref().unwrap()[range]).to_vec())
+                };
+                tensors.push(Self::host_tensor(v, data));
+            }
+            drop(mapped);
+            if let Some(b) = staging {
+                b.unmap();
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            if size > 0
+                && let Some(p) = self.profile.borrow_mut().as_mut()
+            {
+                p.readback_ms += start.elapsed().as_secs_f64() * 1000.;
+                p.staging_bytes += size;
+                p.staging_maps += 1;
+            }
+        }
+        Ok(tensors)
+    }
+
+    fn host_tensor(v: &Value, data: Data) -> Tensor {
         let data = match (v.dtype, data) {
             (6, Data::I64(x)) => Data::I32(x.into_iter().map(|v| v as i32).collect()),
             (6, Data::F32(x)) => Data::I32(x.into_iter().map(|v| v.to_bits() as i32).collect()),
@@ -569,10 +785,10 @@ impl Gpu {
             (9, Data::F32(x)) => Data::Bool(x.into_iter().map(|v| v != 0.).collect()),
             (_, d) => d,
         };
-        Ok(Tensor {
+        Tensor {
             shape: v.shape.clone(),
             data,
-        })
+        }
     }
 
     pub async fn run(&self, program: &Program, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
@@ -740,6 +956,41 @@ impl Gpu {
         }
         let mut instructions = program.instructions.iter().peekable();
         while let Some(inst) = instructions.next() {
+            if weights.is_some_and(|w| w.contains_key(&inst.outputs[0])) {
+                continue;
+            }
+            #[cfg(not(target_arch = "wasm32"))]
+            let start = self
+                .profile
+                .borrow()
+                .as_ref()
+                .map(|_| std::time::Instant::now());
+            if passes.fuse
+                && program.gradient_shapes.is_empty()
+                && let Some((out, nodes)) =
+                    fusion::chain(self, inst, instructions.clone(), &values, &uses)?
+            {
+                for _ in 1..nodes.len() {
+                    instructions.next();
+                }
+                sample(&values, Some(&out));
+                #[cfg(not(target_arch = "wasm32"))]
+                self.profile_op(&inst.op, start)?;
+                for n in &nodes {
+                    program.observe_shape(&n.outputs[0], &out.shape, &mut trace)?;
+                    if passes.lifetimes {
+                        for name in &n.inputs {
+                            let count = uses.get_mut(name).unwrap();
+                            *count -= 1;
+                            if *count == 0 {
+                                values.remove(name);
+                            }
+                        }
+                    }
+                }
+                values.insert(&nodes.last().unwrap().outputs[0], out);
+                continue;
+            }
             let multi = if let Op::Split {
                 axis,
                 lengths,
@@ -803,6 +1054,8 @@ impl Gpu {
                 None
             };
             if let Some(outputs) = multi {
+                #[cfg(not(target_arch = "wasm32"))]
+                self.profile_op(&inst.op, start)?;
                 for (name, out) in inst.outputs.iter().zip(outputs) {
                     program.observe_shape(name, &out.shape, &mut trace)?;
                     values.insert(name, out);
@@ -930,6 +1183,8 @@ impl Gpu {
                 }
             };
             sample(&values, Some(&out));
+            #[cfg(not(target_arch = "wasm32"))]
+            self.profile_op(&inst.op, start)?;
             program.observe_shape(output_name, &out.shape, &mut trace)?;
             if output_name != &inst.outputs[0] {
                 program.observe_shape(&inst.outputs[0], &out.shape, &mut trace)?;
@@ -952,5 +1207,28 @@ impl Gpu {
             .iter()
             .map(|name| values[name].clone())
             .collect())
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    fn profile_op(&self, op: &Op, start: Option<std::time::Instant>) -> Result<()> {
+        if let Some(start) = start {
+            if let Some(encoder) = self.encoder.take() {
+                self.queue.submit([encoder.finish()]);
+                self.device
+                    .poll(wgpu::PollType::Wait)
+                    .map_err(|e| Error::Invalid(e.to_string()))?;
+            }
+            let ms = start.elapsed().as_secs_f64() * 1000.;
+            let desc = match op {
+                Op::Constant(_) => "Constant".into(),
+                _ => format!("{op:?}"),
+            };
+            let name = desc.split(['{', '(']).next().unwrap().trim().to_owned();
+            let mut profile = self.profile.borrow_mut();
+            let row = profile.as_mut().unwrap().operators.entry(name).or_default();
+            row.0 += 1;
+            row.1 += ms;
+        }
+        Ok(())
     }
 }

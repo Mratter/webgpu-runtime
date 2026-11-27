@@ -323,6 +323,9 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         Op::Trilu { upper } => return crate::index::trilu(a, args.get(1).copied(), *upper),
         Op::Tile => return crate::index::tile(a, args[1]),
         Op::Range => return crate::index::range(args),
+        Op::CumSum { exclusive, reverse } => {
+            return crate::reduce::cumsum(a, args[1], *exclusive, *reverse);
+        }
         Op::ArgExtreme {
             axis,
             keep,
@@ -470,6 +473,8 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             (Op::IsNaN, Data::F16(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::IsNaN, Data::F32(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::Not, Data::Bool(v)) => Data::Bool(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::I32(v)) => Data::I32(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::I64(v)) => Data::I64(v.iter().map(|x| !x).collect()),
             (Op::Unary(Unary::Neg, ..), Data::I32(v)) => {
                 Data::I32(v.iter().map(|x| x.wrapping_neg()).collect())
             }
@@ -507,6 +512,12 @@ fn elementwise(op: &Op, a: &Tensor, b: &Tensor) -> Result<Tensor> {
     let sb = broadcast_strides(&b.shape, &shape)?;
     let pairs = (0..volume(&shape)?).map(|i| (offset(i, &shape, &sa), offset(i, &shape, &sb)));
     let data = match (op, &a.data, &b.data) {
+        (Op::Bitwise(f), Data::I32(a), Data::I32(b)) => {
+            Data::I32(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect())
+        }
+        (Op::Bitwise(f), Data::I64(a), Data::I64(b)) => {
+            Data::I64(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect())
+        }
         (Op::Binary(Binary::Mod { fmod: false }), Data::F32(_), _) => {
             return Err(Error::Invalid("floating Mod requires fmod=1".into()));
         }

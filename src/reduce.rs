@@ -29,6 +29,57 @@ pub fn axis(index: i64, rank: usize) -> Result<usize> {
     })
 }
 
+pub fn cumsum(input: &Tensor, dim: &Tensor, exclusive: bool, reverse: bool) -> Result<Tensor> {
+    use crate::tensor::Data;
+    let axis_index = match &dim.data {
+        Data::I64(v) if dim.shape.is_empty() => v[0],
+        Data::I32(v) if dim.shape.is_empty() => i64::from(v[0]),
+        _ => {
+            return Err(Error::Invalid(
+                "CumSum axis must be an integer scalar".into(),
+            ));
+        }
+    };
+    let d = axis(axis_index, input.shape.len())?;
+    let width = input.shape[d];
+    let inner = volume(&input.shape[d + 1..])?;
+    let outer = volume(&input.shape[..d])?;
+    fn scan<T: Copy + Default>(
+        values: &[T],
+        dims: [usize; 3],
+        exclusive: bool,
+        reverse: bool,
+        add: impl Fn(T, T) -> T,
+    ) -> Vec<T> {
+        let [outer, width, inner] = dims;
+        let mut out = values.to_vec();
+        for row in 0..outer {
+            for col in 0..inner {
+                let mut sum = T::default();
+                for k in 0..width {
+                    let j = (row * width + if reverse { width - 1 - k } else { k }) * inner + col;
+                    let next = add(sum, values[j]);
+                    out[j] = if exclusive { sum } else { next };
+                    sum = next;
+                }
+            }
+        }
+        out
+    }
+    let dims = [outer, width, inner];
+    let data = match &input.data {
+        Data::I32(v) => Data::I32(scan(v, dims, exclusive, reverse, i32::wrapping_add)),
+        Data::I64(v) => Data::I64(scan(v, dims, exclusive, reverse, i64::wrapping_add)),
+        Data::F32(v) => Data::F32(scan(v, dims, exclusive, reverse, |x, y| x + y)),
+        Data::F64(v) => Data::F64(scan(v, dims, exclusive, reverse, |x, y| x + y)),
+        _ => return Err(Error::Unsupported("CumSum input type".into())),
+    };
+    Ok(Tensor {
+        shape: input.shape.clone(),
+        data,
+    })
+}
+
 pub fn reduce(
     input: &Tensor,
     axes: &[i64],
@@ -36,7 +87,6 @@ pub fn reduce(
     noop: bool,
     op: Reduction,
 ) -> Result<Tensor> {
-    let data = input.data.floats()?;
     let rank = input.shape.len();
     let mut mask = vec![axes.is_empty() && !noop; rank];
     for &index in axes {
@@ -58,18 +108,52 @@ pub fn reduce(
         .collect();
     let mut strides = vec![0; rank];
     let size = volume(&shape)?;
-    if size == 0 {
-        return Ok(Tensor {
-            shape,
-            data: data.pack(Vec::new()),
-        });
-    }
     let mut stride = 1;
     for d in (0..rank).rev() {
         if !mask[d] {
             strides[d] = stride;
             stride *= input.shape[d];
         }
+    }
+    use crate::tensor::Data;
+    macro_rules! extremes {
+        ($values:expr, $variant:ident, $min:expr, $max:expr) => {{
+            let mut out = vec![
+                if matches!(op, Reduction::Min) {
+                    $max
+                } else {
+                    $min
+                };
+                size
+            ];
+            for (i, &x) in $values.iter().enumerate() {
+                let v = &mut out[offset(i, &input.shape, &strides)];
+                *v = if matches!(op, Reduction::Min) {
+                    (*v).min(x)
+                } else {
+                    (*v).max(x)
+                };
+            }
+            return Ok(Tensor {
+                shape,
+                data: Data::$variant(out),
+            });
+        }};
+    }
+    if matches!(op, Reduction::Min | Reduction::Max) {
+        match &input.data {
+            Data::Bool(v) => extremes!(v, Bool, false, true),
+            Data::I32(v) => extremes!(v, I32, i32::MIN, i32::MAX),
+            Data::I64(v) => extremes!(v, I64, i64::MIN, i64::MAX),
+            _ => (),
+        }
+    }
+    let data = input.data.floats()?;
+    if size == 0 {
+        return Ok(Tensor {
+            shape,
+            data: data.pack(Vec::new()),
+        });
     }
     // Accumulate in f64 on the reference backend, including the denominator for Mean.
     let initial = match op {

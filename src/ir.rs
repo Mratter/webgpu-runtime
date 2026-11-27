@@ -213,8 +213,24 @@ pub enum Logical {
     Or,
     Xor,
 }
+impl Logical {
+    pub(crate) fn bits<T>(self, x: T, y: T) -> T
+    where
+        T: std::ops::BitAnd<Output = T>
+            + std::ops::BitOr<Output = T>
+            + std::ops::BitXor<Output = T>,
+    {
+        match self {
+            Self::And => x & y,
+            Self::Or => x | y,
+            Self::Xor => x ^ y,
+        }
+    }
+}
 #[derive(Debug, Clone)]
 pub enum Op {
+    Bitwise(Logical),
+    BitwiseNot,
     Clip {
         min_attr: f32,
         max_attr: f32,
@@ -230,6 +246,10 @@ pub enum Op {
     },
     Tile,
     Range,
+    CumSum {
+        exclusive: bool,
+        reverse: bool,
+    },
     ArgExtreme {
         axis: i64,
         keep: bool,
@@ -396,6 +416,7 @@ impl Instruction {
         let attrs: &[&str] = match n.op.as_str() {
             "Clip" if version < 11 => &["min", "max"],
             "Trilu" => &["upper"],
+            "CumSum" if version >= 11 => &["exclusive", "reverse"],
             "Split" if version >= 18 => &["axis", "num_outputs"],
             "Split" if version >= 13 => &["axis"],
             "Split" => &["axis", "split"],
@@ -505,6 +526,10 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "BitwiseAnd" if version >= 18 => Op::Bitwise(Logical::And),
+            "BitwiseOr" if version >= 18 => Op::Bitwise(Logical::Or),
+            "BitwiseXor" if version >= 18 => Op::Bitwise(Logical::Xor),
+            "BitwiseNot" if version >= 18 => Op::BitwiseNot,
             "Clip" => Op::Clip {
                 min_attr: attr(n, "min", 1)?.map_or(f32::MIN, |a| a.f),
                 max_attr: attr(n, "max", 1)?.map_or(f32::MAX, |a| a.f),
@@ -529,6 +554,10 @@ impl Instruction {
             }
             "Tile" => Op::Tile,
             "Range" => Op::Range,
+            "CumSum" if version >= 11 => Op::CumSum {
+                exclusive: attr(n, "exclusive", 2)?.is_some_and(|a| a.i != 0),
+                reverse: attr(n, "reverse", 2)?.is_some_and(|a| a.i != 0),
+            },
             "ArgMax" | "ArgMin" => Op::ArgExtreme {
                 axis: attr(n, "axis", 2)?.map_or(0, |a| a.i),
                 keep: attr(n, "keepdims", 2)?.is_none_or(|a| a.i != 0),
@@ -834,7 +863,7 @@ impl Instruction {
             Op::Trilu { .. } => 1..=2,
             Op::Split { .. } if version >= 13 => 1..=2,
             Op::Range => 3..=3,
-            Op::Tile => 2..=2,
+            Op::Tile | Op::CumSum { .. } => 2..=2,
             Op::Variadic { .. } => 1..=usize::MAX,
             Op::Loss { .. } => 2..=3,
             Op::LayerNorm { rms: true, .. } => 2..=2,
@@ -859,7 +888,7 @@ impl Instruction {
                 ..
             } => 1..=2,
             Op::Constant(_) => 0..=0,
-            Op::Binary(_) | Op::Compare(_) | Op::Logical(_) => 2..=2,
+            Op::Binary(_) | Op::Compare(_) | Op::Logical(_) | Op::Bitwise(_) => 2..=2,
             Op::Reduce {
                 input_axes: true, ..
             } => 1..=2,

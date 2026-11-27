@@ -63,6 +63,18 @@ def fixture(kind, seed):
         b = arg("b", (6,))
         y = F.conv1d(x, w, b, padding=2, dilation=2, groups=2, stride=2)
         node("Conv", ["x", "w", "b"], pads=[2, 2], dilations=[2], strides=[2], group=2)
+    elif kind == "CumSum":
+        x = arg("x", (2,rows,cols))
+        axis = -1 if seed % 2 else 1
+        reverse, exclusive = bool(seed & 2), bool(seed & 4)
+        z = x.flip([axis]) if reverse else x
+        y = z.cumsum(axis)
+        if exclusive:
+            y = y - z
+        if reverse:
+            y = y.flip([axis])
+        const("axis", np.int64(axis))
+        node(kind, ["x","axis"], reverse=int(reverse),exclusive=int(exclusive))
     elif kind == "attention":
         q = arg("q", (2, rows, 3))
         k = arg("k", (2, cols, 3))
@@ -506,6 +518,7 @@ if __name__ == "__main__":
         list(EXTRA_UNARY)
         + "MaxPool AveragePool GlobalAveragePool GlobalMaxPool InstanceNormalization BatchNormalization batch-train RMSNormalization layer-stats SoftmaxCrossEntropyLoss NegativeLogLikelihoodLoss Identity Cast CastLike Expand Flatten Transpose Squeeze Unsqueeze legacy-softmax shape-and-mask Gemm Sum Mean Where Concat Tile Slice Resize Gather GatherElements Split Trilu Clip PRelu Mod Max Min ReduceProd ReduceMax ReduceMin ReduceL1 ReduceL2 ReduceLogSum ReduceLogSumExp".split()
     )
+    kinds.append("CumSum")
     for kind in kinds:
         for seed in range(10):
             fixture(kind, seed)

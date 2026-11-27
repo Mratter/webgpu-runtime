@@ -5,7 +5,10 @@ use crate::{
     tensor::{broadcast, broadcast_strides, volume},
 };
 
-fn index(input: &[usize], output: &[usize], var: &str) -> Result<String> {
+pub(crate) fn index(input: &[usize], output: &[usize], var: &str) -> Result<String> {
+    if input == output {
+        return Ok(var.to_owned());
+    }
     coordinate(output, &broadcast_strides(input, output)?, var)
 }
 
@@ -39,6 +42,80 @@ fn unary(op: Unary, alpha: f32, beta: f32) -> String {
         Unary::Selu => format!("{b}*select(x,{a}*(exp(x)-1.0),x<0.0)"),
         f => format!("{}(x)", format!("{f:?}").to_lowercase()),
     }
+}
+
+fn binary_expr(f: Binary) -> Result<&'static str> {
+    Ok(match f {
+        Binary::Add => "x+y",
+        Binary::Mul => "x*y",
+        Binary::Sub => "x-y",
+        Binary::Div => "x/y",
+        Binary::Mod { fmod: true } => "x%y",
+        Binary::Mod { fmod: false } => {
+            return Err(Error::Unsupported("GPU integer Mod".into()));
+        }
+        Binary::PRelu => "select(x,x*y,x<0.0)",
+        Binary::Max => "max(x,y)",
+        Binary::Min => "min(x,y)",
+        Binary::Pow => {
+            "select(select(pow(abs(x),y),-pow(abs(x),y),x<0.0 && abs(y)%2.0==1.0),bitcast<f32>(0x7fc00000u),x<0.0 && y!=trunc(y))"
+        }
+    })
+}
+
+/// Emit live elementwise results into registers. Inputs already have offsets in the output grid.
+pub(crate) fn chain_statement(op: &Op, inputs: &[String], body: &mut String) -> Result<()> {
+    let x = &inputs[0];
+    match op {
+        Op::Unary(f, a, b) => {
+            body.push_str(&format!("{{let x={x}; value={};}}", unary(*f, *a, *b)))
+        }
+        Op::Binary(f) => body.push_str(&format!(
+            "{{let x={x};let y={};value={};}}",
+            inputs[1],
+            binary_expr(*f)?
+        )),
+        _ => unreachable!(),
+    }
+    Ok(())
+}
+
+// A workgroup produces a 32 x 32 output tile in chunks of eight contracted
+// elements. Each lane keeps sixteen sums. All lanes participate in edge loads.
+fn tiled_product(
+    gpu: &Gpu,
+    args: &[&Value],
+    shape: Vec<usize>,
+    dims: [usize; 4],
+    left: &str,
+    right: &str,
+    finish: &str,
+) -> Result<Value> {
+    let [batches, m, n, k] = dims;
+    let (rows, cols) = (m.div_ceil(32).max(1), n.div_ceil(32).max(1));
+    let body = format!("
+        let batch=tile/{cols}u/{rows}u;
+        let row0=tile/{cols}u%{rows}u*32u;let col0=tile%{cols}u*32u;
+        var sums:array<vec4<f32>,4>;
+        for(var base=0u;base<{k}u;base+=8u){{
+            for(var q=lane;q<256u;q+=64u){{
+                {{let row=row0+q/8u;let j=base+q%8u;var x=0.;if row<{m}u && j<{k}u {{{left}}}lhs[q]=x;}}
+                {{let col=col0+q%32u;let j=base+q/32u;var x=0.;if col<{n}u && j<{k}u {{{right}}}rhs[q]=x;}}
+            }}
+            workgroupBarrier();
+            for(var t=0u;t<8u;t++){{
+                let p=t*32u+lane%8u*4u;
+                let v=vec4<f32>(rhs[p],rhs[p+1u],rhs[p+2u],rhs[p+3u]);
+                for(var r=0u;r<4u;r++){{sums[r]+=lhs[(lane/8u*4u+r)*8u+t]*v;}}
+            }}
+            workgroupBarrier();
+        }}
+        for(var r=0u;r<4u;r++){{let row=row0+lane/8u*4u+r;
+            for(var c=0u;c<4u;c++){{let col=col0+lane%8u*4u+c;
+                if row<{m}u && col<{n}u {{dst[(batch*{m}u+row)*{n}u+col]=sums[r][c]{finish};}}
+            }}
+        }}");
+    gpu.tiled(args, shape, &body, (batches * rows * cols) as u64)
 }
 
 pub(crate) fn execute(
@@ -148,6 +225,29 @@ pub(crate) fn execute(
         );
     }
     let (shape, mut body) = match op {
+        Op::Bitwise(f) if a.dtype == 6 && args[1].dtype == 6 => {
+            let shape = broadcast(&a.shape, &args[1].shape)?;
+            let x = index(&a.shape, &shape, "i")?;
+            let y = index(&args[1].shape, &shape, "i")?;
+            let op = match f {
+                crate::ir::Logical::And => "&",
+                crate::ir::Logical::Or => "|",
+                crate::ir::Logical::Xor => "^",
+            };
+            return gpu.dispatch_typed(args, shape, &format!("dst[i]=a0[{x}]{op}a1[{y}];"), 1, 6);
+        }
+        Op::BitwiseNot if a.dtype == 6 => {
+            return gpu.dispatch_typed(args, a.shape.clone(), "dst[i]=~a0[i];", 1, 6);
+        }
+        Op::Unary(f, ..) if a.dtype == 6 => {
+            let expr = match f {
+                Unary::Neg => "-a0[i]",
+                Unary::Abs => "abs(a0[i])",
+                Unary::Sign => "sign(a0[i])",
+                _ => return Err(Error::Unsupported("GPU int32 unary operator".into())),
+            };
+            return gpu.dispatch_typed(args, a.shape.clone(), &format!("dst[i]={expr};"), 1, 6);
+        }
         Op::Unary(f, alpha, beta) => (
             a.shape.clone(),
             format!("let x=a0[i]; dst[i]={};", unary(*f, *alpha, *beta)),
@@ -156,22 +256,7 @@ pub(crate) fn execute(
             let shape = broadcast(&a.shape, &args[1].shape)?;
             let x = index(&a.shape, &shape, "i")?;
             let y = index(&args[1].shape, &shape, "i")?;
-            let expr = match f {
-                Binary::Add => "x+y",
-                Binary::Mul => "x*y",
-                Binary::Sub => "x-y",
-                Binary::Div => "x/y",
-                Binary::Mod { fmod: true } => "x%y",
-                Binary::Mod { fmod: false } => {
-                    return Err(Error::Unsupported("GPU integer Mod".into()));
-                }
-                Binary::PRelu => "select(x,x*y,x<0.0)",
-                Binary::Max => "max(x,y)",
-                Binary::Min => "min(x,y)",
-                Binary::Pow => {
-                    "select(select(pow(abs(x),y),-pow(abs(x),y),x<0.0 && abs(y)%2.0==1.0),bitcast<f32>(0x7fc00000u),x<0.0 && y!=trunc(y))"
-                }
-            };
+            let expr = binary_expr(*f)?;
             (
                 shape,
                 format!("let x=a0[{x}]; let y=a1[{y}]; dst[i]={expr};"),
@@ -204,6 +289,91 @@ pub(crate) fn execute(
             let starts = upload(starts)?;
             let positions = upload(positions)?;
             return gpu.dispatch(&[a,&starts,&positions],shape.clone(),"var sum=0.;for(var j=bitcast<u32>(a1[i]);j<bitcast<u32>(a1[i+1u]);j++){sum+=a0[bitcast<u32>(a2[j])];}dst[i]=sum;");
+        }
+        Op::ArgExtreme {
+            axis,
+            keep,
+            last,
+            max,
+        } => {
+            let d = crate::reduce::axis(*axis, a.shape.len())?;
+            let width = a.shape[d];
+            if width == 0 {
+                return Err(Error::Invalid("arg reduction over empty axis".into()));
+            }
+            if width > 16_777_217 {
+                return Err(Error::Unsupported(
+                    "GPU arg index exceeds exact int64 representation".into(),
+                ));
+            }
+            let inner = volume(&a.shape[d + 1..])?.max(1);
+            let mut shape = a.shape.clone();
+            if *keep {
+                shape[d] = 1;
+            } else {
+                shape.remove(d);
+            }
+            let cmp = match (max, last) {
+                (true, true) => ">=",
+                (true, false) => ">",
+                (false, true) => "<=",
+                (false, false) => "<",
+            };
+            return gpu.dispatch_typed(&[a],shape,&format!("let base=i/{inner}u*{width}u*{inner}u+i%{inner}u;
+                var best=a0[base];var idx=0u;for(var j=1u;j<{width}u;j++){{let v=a0[base+j*{inner}u];if v{cmp}best {{best=v;idx=j;}}}}dst[i]=f32(idx);"),1,7);
+        }
+        Op::CumSum { exclusive, reverse } if matches!(a.dtype, 1 | 6) => {
+            let dim = args[1];
+            let axis = dim
+                .integers
+                .as_ref()
+                .filter(|_| dim.shape.is_empty())
+                .ok_or_else(|| {
+                    Error::Unsupported("CumSum needs a host-known scalar axis".into())
+                })?[0];
+            let d = crate::reduce::axis(axis, a.shape.len())?;
+            let (width, inner) = (a.shape[d], volume(&a.shape[d + 1..])?.max(1));
+            let mut current = a.clone();
+            let direction = if *reverse { "+" } else { "-" };
+            if *exclusive && width > 0 {
+                let valid = if *reverse {
+                    format!("pos+1u<{width}u")
+                } else {
+                    "pos>=1u".into()
+                };
+                let zero = if a.dtype == 6 { "0i" } else { "0." };
+                let body = format!(
+                    "let pos=i/{inner}u%{width}u;var x={zero};if {valid} {{x=a0[i{direction}{inner}u];}}dst[i]=x;"
+                );
+                current = gpu.dispatch_typed(&[a], a.shape.clone(), &body, 1, a.dtype)?;
+            }
+            let mut gap = 1;
+            while gap < width {
+                let valid = if *reverse {
+                    format!("pos+{gap}u<{width}u")
+                } else {
+                    format!("pos>={gap}u")
+                };
+                let body = format!(
+                    "let pos=i/{inner}u%{}u;var sum=a0[i];if {valid} {{sum+=a0[i{direction}{}u];}}dst[i]=sum;",
+                    width.max(1),
+                    gap * inner
+                );
+                current = gpu.dispatch_typed(&[&current], a.shape.clone(), &body, 1, a.dtype)?;
+                gap *= 2;
+            }
+            return Ok(current);
+        }
+        Op::ConstantOfShape(fill) => {
+            let shape = a
+                .int_vector()?
+                .iter()
+                .map(|&n| {
+                    usize::try_from(n).map_err(|_| Error::Invalid("invalid fill shape".into()))
+                })
+                .collect::<Result<_>>()?;
+            let value = gpu.upload(fill)?;
+            return gpu.dispatch_typed(&[&value], shape, "dst[i]=a0[0];", 1, value.dtype);
         }
         Op::Trilu { upper } => {
             let [.., rows, cols] = a.shape.as_slice() else {
@@ -293,7 +463,12 @@ pub(crate) fn execute(
                 .with_dtype(a.dtype));
         }
         Op::Variadic { binary, mean } => {
-            if args.iter().any(|v| v.dtype != 1) {
+            if args.iter().any(|v| v.dtype != a.dtype)
+                || !(a.dtype == 1
+                    || matches!(a.dtype, 6 | 7 | 10)
+                        && !mean
+                        && matches!(binary, Binary::Min | Binary::Max))
+            {
                 return Err(Error::Unsupported("GPU variadic type".into()));
             }
             let mut shape = a.shape.clone();
@@ -317,7 +492,7 @@ pub(crate) fn execute(
             if *mean {
                 expr = format!("{expr}/f32({}u)", args.len());
             }
-            (shape, format!("dst[i]={expr};"))
+            return gpu.dispatch_typed(args, shape, &format!("dst[i]={expr};"), 1, a.dtype);
         }
         Op::Gemm {
             trans_a,
@@ -350,6 +525,27 @@ pub(crate) fn execute(
             } else {
                 String::new()
             };
+            // Short prompts have too few rows to occupy the GPU during a long contraction.
+            if m <= 8 && n >= 128 && k >= 256 && !trans_b {
+                let chunks = k.div_ceil(64);
+                let partial = gpu.dispatch(&args[..2], vec![m, chunks, n], &format!(
+                    "let row=i/{n}u/{chunks}u;let col=i%{n}u;let start=i/{n}u%{chunks}u*64u;
+                    var sum=0.;for(var j=start;j<min(start+64u,{k}u);j++){{sum+=a0[{sa}]*a1[{sb}];}}dst[i]=sum;"
+                ))?;
+                let mut finish = vec![&partial];
+                finish.extend_from_slice(&args[2..]);
+                return gpu.dispatch(
+                    &finish,
+                    vec![m, n],
+                    &format!(
+                        "let base=i/{n}u*{chunks}u*{n}u+i%{n}u;var sum=0.;
+                    for(var j=0u;j<{chunks}u;j++){{sum+=a0[base+j*{n}u];}}
+                    dst[i]=from_bits({}u)*sum{};",
+                        alpha.to_bits(),
+                        bias.replace("a2[", "a1[")
+                    ),
+                );
+            }
             (
                 vec![m, n],
                 format!(
@@ -377,11 +573,23 @@ pub(crate) fn execute(
             let mut shape = broadcast(ab, bb)?;
             let ai = index(ab, &shape, "batch")?;
             let bi = index(bb, &shape, "batch")?;
+            let batches = volume(&shape)?;
             if a.shape.len() > 1 {
                 shape.push(m);
             }
             if b.shape.len() > 1 {
                 shape.push(n);
+            }
+            if m >= 32 && n >= 32 && k >= 32 {
+                return tiled_product(
+                    gpu,
+                    args,
+                    shape,
+                    [batches, m, n, k],
+                    &format!("x=a0[(({ai})*{m}u+row)*{k}u+j];"),
+                    &format!("x=a1[(({bi})*{k}u+j)*{n}u+col];"),
+                    "",
+                );
             }
             // Keep four adjacent columns in registers and reuse each right-hand
             // load across four rows. The scalar kernel handles ragged matrices.
@@ -779,6 +987,15 @@ pub(crate) fn execute(
             let base = coordinate(&rows, &sr, "i")?;
             let j = coordinate(&red, &sk, "k")?;
             let count = volume(&red)?;
+            if matches!(a.dtype, 6 | 9) && matches!(kind, Min | Max) {
+                let (start, func) = match (a.dtype, kind) {
+                    (6, Min) => ("2147483647i", "min"),
+                    (6, _) => ("(-2147483647i-1i)", "max"),
+                    (_, Min) => ("1.", "min"),
+                    _ => ("0.", "max"),
+                };
+                return gpu.dispatch_typed(&[a],shape,&format!("let base={base};var acc={start};for(var k=0u;k<{count}u;k++){{acc={func}(acc,a0[base+({j})]);}}dst[i]=acc;"),1,a.dtype);
+            }
             let (init, update, end) = match kind {
                 Sum => ("0.0", "acc+=x;", "acc".into()),
                 Mean => ("0.0", "acc+=x;", format!("acc/f32({count}u)")),
@@ -825,6 +1042,18 @@ pub(crate) fn execute(
             }
             .max(1);
             let rows = volume(&a.shape)? / width;
+            if !log && width >= 128 && step == 1 {
+                let body=format!("let base=tile*{width}u;var peak=from_bits(0xff800000u);
+                    for(var j=lane;j<{width}u;j+=64u){{peak=max(peak,a0[base+j]);}}
+                    lhs[lane]=peak;workgroupBarrier();
+                    for(var gap=32u;gap>0u;gap/=2u){{if lane<gap {{lhs[lane]=max(lhs[lane],lhs[lane+gap]);}}workgroupBarrier();}}
+                    peak=lhs[0];var sum=0.;
+                    for(var j=lane;j<{width}u;j+=64u){{sum+=exp(a0[base+j]-peak);}}
+                    rhs[lane]=sum;workgroupBarrier();
+                    for(var gap=32u;gap>0u;gap/=2u){{if lane<gap {{rhs[lane]+=rhs[lane+gap];}}workgroupBarrier();}}
+                    for(var j=lane;j<{width}u;j+=64u){{dst[base+j]=exp(a0[base+j]-peak)/rhs[0];}}");
+                return gpu.tiled(args, a.shape.clone(), &body, rows as u64);
+            }
             let stats=gpu.dispatch(args,vec![rows,2],&format!(
                 "let row=i/2u;let base=(row/{step}u)*{width}u*{step}u+row%{step}u;
                  var m=bitcast<f32>(0xff800000u);for(var j=0u;j<{width}u;j++){{m=max(m,a0[base+j*{step}u]);}}
@@ -1001,6 +1230,46 @@ fn spatial(
     let out = volume(&w.shape)?.max(1);
     let taps = volume(kernel)?;
     let f = filters.max(1);
+    if pool.is_none() && spec.groups == 1 && filters >= 32 && out >= 32 && per >= 16 {
+        return tiled_product(
+            gpu,
+            args,
+            shape,
+            [*batch, filters, out, per * taps],
+            &format!("x=a1[row*{}u+j];", per * taps),
+            &format!(
+                "let pos=col;let tap=j%{taps}u;{coords} if inside {{x=a0[(batch*{channels}u+j/{taps}u)*{plane}u+at];}}"
+            ),
+            if args.len() == 3 { "+a2[row]" } else { "" },
+        );
+    }
+    // Adjacent output channels share the same input window. Each invocation
+    // accumulates four filters while neighboring invocations cover spatial positions.
+    if pool.is_none() && (filters / spec.groups).is_multiple_of(4) && per >= 8 {
+        let init = if args.len() == 3 {
+            "vec4<f32>(a2[f],a2[f+1u],a2[f+2u],a2[f+3u])"
+        } else {
+            "vec4<f32>(0.)"
+        };
+        let fs = per * taps;
+        let body = format!(
+            "let pos=i%{out}u;let f=i/{out}u%{}u*4u;let batch=i/{out}u/{}u;
+            let g=f/{}u;var sums={init};
+            for(var tap=0u;tap<{taps}u;tap++){{{coords} if inside {{
+                for(var c=0u;c<{per}u;c++){{
+                    let x=a0[(batch*{channels}u+g*{per}u+c)*{plane}u+at];
+                    let j=(f*{per}u+c)*{taps}u+tap;
+                    sums+=x*vec4<f32>(a1[j],a1[j+{fs}u],a1[j+2u*{fs}u],a1[j+3u*{fs}u]);
+                }}
+            }} }}
+            let base=(batch*{filters}u+f)*{out}u+pos;
+            for(var j=0u;j<4u;j++){{dst[base+j*{out}u]=sums[j];}}",
+            (filters / 4).max(1),
+            (filters / 4).max(1),
+            (filters / spec.groups).max(1)
+        );
+        return gpu.dispatch_blocks(args, shape, &body, 4);
+    }
     let mut body =
         format!("let pos=i%{out}u; let f=i/{out}u%{f}u; let batch=i/{out}u/{f}u; var count=0u;");
     if pool.is_some() {

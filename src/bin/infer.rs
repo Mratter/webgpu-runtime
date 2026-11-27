@@ -11,7 +11,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args_os().skip(1).collect::<Vec<_>>();
     if !(4..=6).contains(&args.len()) {
         return Err(
-            "usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY [TIMED_REPEATS [all|no-fusion|hold-buffers]]".into(),
+            "usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY [TIMED_REPEATS [all|no-fusion|hold-buffers|profile]]".into(),
         );
     }
     let program = Program::load(&Model::decode(&fs::read(&args[1])?[..])?)?;
@@ -45,7 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             return Err("pass variants require WebGPU".into());
         }
         match variant.to_str() {
-            Some("all") => (),
+            Some("all" | "profile") => (),
             Some("no-fusion") => passes.fuse = false,
             Some("hold-buffers") => passes.lifetimes = false,
             _ => return Err("unknown pass variant".into()),
@@ -54,14 +54,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut session = InferenceSession::with_passes(program, passes);
     let mut samples = Vec::new();
     let mut outputs = Vec::new();
+    let mut dispatches = 0;
     for i in 0..repeats.map_or(1, |n| n + 1) {
         let batch = inputs.clone();
+        let before = gpu.as_ref().map_or(0, Gpu::dispatch_count);
         let start = Instant::now();
         outputs = match &gpu {
             Some(g) => pollster::block_on(session.run(g, batch))?,
             None => session.program().run(batch)?,
         };
         let seconds = start.elapsed().as_secs_f64();
+        dispatches = gpu.as_ref().map_or(0, Gpu::dispatch_count) - before;
         if repeats.is_none() || i > 0 {
             samples.push(seconds);
         }
@@ -81,10 +84,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         )?;
     }
     // Gather the logical peak separately so sampling does not affect timed calls.
-    let profile = if args.get(5).is_some() {
+    let profile = if args.get(5).and_then(|v| v.to_str()) == Some("profile") {
         let g = gpu.as_ref().unwrap();
-        let dispatches = g.dispatch_count() / repeats.map_or(1, |n| n as u64 + 1);
-        let peak = pollster::block_on(g.peak_graph_bytes(session.program(), inputs, passes))?;
+        let before = g.dispatch_count();
+        g.start_profile();
+        pollster::block_on(session.run(g, inputs))?;
+        Some(
+            serde_json::json!({"dispatches":g.dispatch_count()-before,"serialized":g.finish_profile()}),
+        )
+    } else if args.get(5).is_some() {
+        let g = gpu.as_ref().unwrap();
+        let peak = pollster::block_on(session.peak_graph_bytes(g, inputs))?;
         Some(serde_json::json!({"dispatches":dispatches,"peak_graph_bytes":peak}))
     } else {
         None

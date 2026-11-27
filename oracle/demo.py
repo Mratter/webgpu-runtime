@@ -132,7 +132,12 @@ def check(name):
         if name == "gpt2":
             record["oracle_token_ids"] = ids
         if name == "tinylm":
+            seconds = page.locator("#loss-table tbody tr").evaluate_all(
+                "rows => rows.map(row => Number(row.dataset.seconds))"
+            )
             record.update(
+                optimizer_device="WebGPU", seconds=seconds,
+                tokens_per_second=(len(losses)*cfg["batch_size"]*cfg["context"]/sum(seconds)) if seconds else None,
                 losses=losses, expected=expected, atol=cfg["atol"], rtol=cfg["rtol"]
             )
         (ROOT / "results" / f"browser-{name}.json").write_text(

@@ -149,6 +149,8 @@ fn differentiable_input(op: &Op, j: usize) -> bool {
         | Op::ArgExtreme { .. }
         | Op::Compare(_)
         | Op::Logical(_)
+        | Op::Bitwise(_)
+        | Op::BitwiseNot
         | Op::Not
         | Op::IsNaN
         | Op::ConstantOfShape(_)
@@ -165,6 +167,7 @@ fn differentiable_input(op: &Op, j: usize) -> bool {
         | Op::Reshape { .. }
         | Op::Tile
         | Op::Trilu { .. }
+        | Op::CumSum { .. }
         | Op::CastLike
         | Op::Reduce { .. } => j == 0,
         Op::Where => j != 0,
@@ -304,6 +307,13 @@ impl Program {
                 let sx = shape(x)?;
                 let dx = match &n.op {
                     Op::Identity => g.clone(),
+                    Op::CumSum { exclusive, reverse } if j == 0 => e.node(
+                        Op::CumSum {
+                            exclusive: *exclusive,
+                            reverse: !*reverse,
+                        },
+                        &[&g, &n.inputs[1]],
+                    ),
                     Op::Reshape { .. } | Op::Flatten { .. } | Op::Squeeze { .. } if j == 0 => {
                         e.reshape(&g, sx)
                     }

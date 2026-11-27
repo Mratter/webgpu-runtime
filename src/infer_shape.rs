@@ -36,14 +36,21 @@ pub(crate) fn output_shapes(
         | Op::Unary(..)
         | Op::Softmax { .. }
         | Op::Not
+        | Op::BitwiseNot
         | Op::IsNaN
         | Op::Identity
         | Op::Cast(_)
         | Op::CastLike
         | Op::Clip { .. }
         | Op::Trilu { .. }
+        | Op::CumSum { .. }
         | Op::InstanceNorm(_) => a.to_vec(),
-        Op::Binary(_) | Op::Compare(_) | Op::Logical(_) | Op::Variadic { .. } | Op::Where => {
+        Op::Binary(_)
+        | Op::Compare(_)
+        | Op::Logical(_)
+        | Op::Bitwise(_)
+        | Op::Variadic { .. }
+        | Op::Where => {
             let mut v = a.to_vec();
             for b in &s[1..] {
                 v = broadcast(&v, b)?;
