@@ -204,6 +204,72 @@ fn floating_point_special_values() {
 }
 
 #[test]
+fn a_mismatch_in_the_last_dataset_and_output_fails_the_case() -> Result<()> {
+    use tensor_runtime::onnx::{Graph, Node, Opset, TensorType, Value, ValueType};
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("target");
+    let case = root.join(format!(
+        "conformance-test-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)?
+            .as_nanos()
+    ));
+    fs::create_dir_all(&case)?;
+    let value = |name: &str| Value {
+        name: name.into(),
+        ty: Some(ValueType {
+            tensor: Some(TensorType {
+                dtype: 7,
+                shape: None,
+            }),
+        }),
+    };
+    let graph = Graph {
+        inputs: vec![value("x")],
+        outputs: vec![value("x"), value("y")],
+        nodes: vec![Node {
+            op: "Identity".into(),
+            inputs: vec!["x".into()],
+            outputs: vec!["y".into()],
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let model = Model {
+        graph: Some(graph),
+        opsets: vec![Opset {
+            domain: String::new(),
+            version: 13,
+        }],
+    };
+    fs::write(case.join("model.onnx"), model.encode_to_vec())?;
+    let scalar = |n: i64| {
+        TensorProto {
+            dtype: 7,
+            longs: vec![n],
+            ..Default::default()
+        }
+        .encode_to_vec()
+    };
+    for i in 0..2 {
+        let set = case.join(format!("test_data_set_{i}"));
+        fs::create_dir(&set)?;
+        for name in ["input_0.pb", "output_0.pb", "output_1.pb"] {
+            fs::write(set.join(name), scalar(i))?;
+        }
+    }
+    let before = run_case(&case);
+    fs::write(case.join("test_data_set_1/output_1.pb"), scalar(42))?;
+    let after = run_case(&case);
+    fs::remove_dir_all(&case)?;
+    assert!(matches!(before.cpu, Outcome::Passed));
+    assert!(
+        matches!(after.cpu,Outcome::Failed(reason) if reason.contains("test_data_set_1 output 1"))
+    );
+    Ok(())
+}
+
+#[test]
 fn unsupported_cases_stay_in_the_denominator() {
     let cases = [
         Outcome::Passed,
