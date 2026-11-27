@@ -291,6 +291,32 @@ pub(crate) fn execute(
             if b.shape.len() > 1 {
                 shape.push(n);
             }
+            // Keep four adjacent columns in registers and reuse each right-hand
+            // load across four rows. The scalar kernel handles ragged matrices.
+            if m.is_multiple_of(4) && n.is_multiple_of(4) && m >= 4 && n >= 16 && k >= 16 {
+                let body = format!(
+                    "
+                    let batch=i/{tiles}u;
+                    let row=i/{tile_cols}u%{tile_rows}u*4u;
+                    let col=i%{tile_cols}u*4u;
+                    let l=(({ai})*{m}u+row)*{k}u;
+                    let r=({bi})*{k}u*{n}u+col;
+                    var sums:array<vec4<f32>,4>;
+                    for(var j=0u;j<{k}u;j++){{
+                        let b=r+j*{n}u;
+                        let v=vec4<f32>(a1[b],a1[b+1u],a1[b+2u],a1[b+3u]);
+                        for(var h=0u;h<4u;h++){{sums[h]+=a0[l+h*{k}u+j]*v;}}
+                    }}
+                    for(var h=0u;h<4u;h++){{
+                        let o=((batch*{m}u+row+h)*{n}u)+col;
+                        for(var w=0u;w<4u;w++){{dst[o+w]=sums[h][w];}}
+                    }}",
+                    tiles = m / 4 * (n / 4),
+                    tile_rows = m / 4,
+                    tile_cols = n / 4
+                );
+                return gpu.dispatch_blocks(args, shape, &body, 16);
+            }
             let cols = n.max(1);
             let rows = m.max(1);
             (

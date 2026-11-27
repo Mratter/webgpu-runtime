@@ -304,6 +304,17 @@ impl Gpu {
     }
 
     pub(crate) fn dispatch(&self, args: &[&Value], shape: Vec<usize>, body: &str) -> Result<Value> {
+        self.dispatch_blocks(args, shape, body, 1)
+    }
+
+    /// Each invocation writes a fixed block of the output in full.
+    pub(crate) fn dispatch_blocks(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        body: &str,
+        block: u64,
+    ) -> Result<Value> {
         let mut out = Value {
             dtype: 1,
             shape,
@@ -319,7 +330,7 @@ impl Gpu {
         }
         let size = out.bytes()?;
         self.check_size(size)?;
-        let n = size / 4;
+        let n = size / 4 / block;
         let limit = self.device.limits().max_compute_workgroups_per_dimension as u64;
         let groups = n.div_ceil(64);
         let gx = groups.min(limit).max(1);

@@ -1,9 +1,9 @@
 [
   {
     "milliseconds": [
-      133.9027,
-      143.11960000000002,
-      143.914
+      53.5745,
+      51.3671,
+      51.249900000000004
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -14,7 +14,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 143.11960000000002,
+    "median_ms": 51.3671,
     "model": "resnet50/resnet50-v1-12.onnx",
     "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
     "machine": {
@@ -33,9 +33,9 @@
   },
   {
     "milliseconds": [
-      404.8469,
-      330.679,
-      327.565
+      86.9387,
+      84.85589999999999,
+      84.2519
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -166,7 +166,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 330.679,
+    "median_ms": 84.85589999999999,
     "model": "gpt2/model.onnx",
     "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
     "machine": {
@@ -185,9 +185,9 @@
   },
   {
     "milliseconds": [
-      669.4031,
-      662.7529,
-      646.15
+      157.39839999999998,
+      160.0764,
+      153.4873
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -218,7 +218,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 662.7529,
+    "median_ms": 157.39839999999998,
     "model": "whisper-tiny/encoder_model.onnx",
     "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
     "machine": {
@@ -237,9 +237,9 @@
   },
   {
     "milliseconds": [
-      170.68189999999998,
-      188.4121,
-      175.8122
+      62.051,
+      60.9015,
+      60.419
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -370,7 +370,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 175.8122,
+    "median_ms": 60.9015,
     "model": "whisper-tiny/decoder_model.onnx",
     "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
     "machine": {
@@ -389,9 +389,9 @@
   },
   {
     "milliseconds": [
-      11.0042,
-      8.9385,
-      10.2571
+      6.8782000000000005,
+      6.311,
+      6.2482
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -402,7 +402,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 10.2571,
+    "median_ms": 6.311,
     "model": "monodiffuse/mnist_conditional_fp32.onnx",
     "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
     "machine": {
