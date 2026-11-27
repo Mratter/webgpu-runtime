@@ -11,7 +11,7 @@
   ],
   "status": "Completed on (BrowserWebGpu, Other)",
   "text": " And so my fellow Americans ask not what your country can do for you ask what you can do for your country.",
-  "expected_phrase": "ask not what your country can do for you",
+  "expected_phrase": "and so my fellow americans ask not what your country can do for you ask what you can do for your country",
   "browser": "158.0.4370.45",
   "passed": true
 }

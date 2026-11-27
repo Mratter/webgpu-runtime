@@ -14,7 +14,11 @@
     "atol": 0.0001,
     "rtol": 0.0001,
     "adapter": null,
-    "seconds": 14.181747,
+    "samples_seconds": [
+      24.4287953
+    ],
+    "seconds": 24.4287953,
+    "shapes_inferred": true,
     "outputs": [
       {
         "name": "last_hidden_state",
@@ -92,7 +96,11 @@
     "atol": 0.0001,
     "rtol": 0.0001,
     "adapter": null,
-    "seconds": 1.6827166,
+    "samples_seconds": [
+      1.8796713
+    ],
+    "seconds": 1.8796713,
+    "shapes_inferred": false,
     "outputs": [
       {
         "name": "logits",

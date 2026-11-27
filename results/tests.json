@@ -1,0 +1,99 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "ignored": 0,
+  "cases": [
+    {
+      "name": "conv::grouped_dilated_conv_with_bias",
+      "outcome": "ok"
+    },
+    {
+      "name": "index::range_accepts_scalar_and_singleton_vector_arguments",
+      "outcome": "ok"
+    },
+    {
+      "name": "index::integer_range_handles_reversed_and_extreme_bounds",
+      "outcome": "ok"
+    },
+    {
+      "name": "cpu::input_contract_is_checked_before_execution",
+      "outcome": "ok"
+    },
+    {
+      "name": "infer_shape::propagates_integer_shape_expressions_and_split_outputs",
+      "outcome": "ok"
+    },
+    {
+      "name": "loss::ignored_out_of_range_label_contributes_no_weight",
+      "outcome": "ok"
+    },
+    {
+      "name": "matrix::double_precision_survives_cancellation",
+      "outcome": "ok"
+    },
+    {
+      "name": "matrix::vector_promotion_and_empty_contraction",
+      "outcome": "ok"
+    },
+    {
+      "name": "normalize::layer_optional_statistics_have_reduced_shape",
+      "outcome": "ok"
+    },
+    {
+      "name": "autodiff::failed_specialization_preserves_the_forward_graph",
+      "outcome": "ok"
+    },
+    {
+      "name": "pool::pooling_preserves_double_precision_and_half_indices",
+      "outcome": "ok"
+    },
+    {
+      "name": "reduce::composite_noop_still_squares_each_value",
+      "outcome": "ok"
+    },
+    {
+      "name": "reduce::double_softmax_and_half_reduction_keep_the_input_dtype",
+      "outcome": "ok"
+    },
+    {
+      "name": "shape::reshape_infers_and_rejects_ambiguous_zero",
+      "outcome": "ok"
+    },
+    {
+      "name": "slice::reverse_slice_with_omitted_axes_and_extreme_bounds",
+      "outcome": "ok"
+    },
+    {
+      "name": "tensor::empty_and_scalar_broadcast",
+      "outcome": "ok"
+    },
+    {
+      "name": "tensor::half_cast_rounds_ties_and_preserves_special_values",
+      "outcome": "ok"
+    },
+    {
+      "name": "tensor::raw_tensor_lengths_are_exact",
+      "outcome": "ok"
+    },
+    {
+      "name": "train::sgd_updates_shared_weight_once_and_rejects_a_nonfinite_step",
+      "outcome": "ok"
+    },
+    {
+      "name": "floating_point_special_values",
+      "outcome": "ok"
+    },
+    {
+      "name": "unsupported_cases_stay_in_the_denominator",
+      "outcome": "ok"
+    },
+    {
+      "name": "a_mismatch_in_the_last_dataset_and_output_fails_the_case",
+      "outcome": "ok"
+    },
+    {
+      "name": "generated_graphs_agree_on_cpu_and_gpu",
+      "outcome": "ok"
+    }
+  ]
+}

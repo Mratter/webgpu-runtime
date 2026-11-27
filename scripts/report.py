@@ -80,7 +80,7 @@ lines += [
     "Native PyTorch traces the fixed inputs through PyTorch operations and keeps weights on the GPU. "
     "The Rust executor uploads initializers on each call. The comparison measures those public execution paths, including transfer costs.",
     "",
-    "Run each backend separately with the machine idle. These short samples describe this GPU, model input and program version. "
+    "The harness times one backend at a time on a shared machine. Other workloads can affect these short samples. Each row describes this GPU, model input and program version. "
     "They do not measure throughput under load, model quality, cold start, or how long autoregressive generation takes.",
     "",
     "[Native harness](oracle/benchmark.py) · [Browser harness](oracle/benchmark.html) · [PyTorch graph](oracle/torch_graph.py) · [Report generator](scripts/report.py)",

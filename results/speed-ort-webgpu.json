@@ -7,9 +7,9 @@
       "fallback": false
     },
     "milliseconds": [
-      18.700000002980232,
-      18.700000002980232,
-      19.399999998509884
+      18.899999998509884,
+      19.700000002980232,
+      19.100000001490116
     ],
     "outputs": [
       {
@@ -20,9 +20,17 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 18.700000002980232,
+    "median_ms": 19.100000001490116,
     "model": "resnet50/resnet50-v1-12.onnx",
     "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
     "warmups": 1,
     "repeats": 3,
     "backend": "ort-webgpu",
@@ -37,9 +45,9 @@
       "fallback": false
     },
     "milliseconds": [
-      95.79999999701977,
-      95.5,
-      95.10000000149012
+      96.80000000447035,
+      90.60000000149012,
+      96.79999999701977
     ],
     "outputs": [
       {
@@ -170,9 +178,17 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 95.5,
+    "median_ms": 96.79999999701977,
     "model": "gpt2/model.onnx",
     "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
     "warmups": 1,
     "repeats": 3,
     "backend": "ort-webgpu",
@@ -187,9 +203,9 @@
       "fallback": false
     },
     "milliseconds": [
-      255.60000000149012,
-      220.79999999701977,
-      231.20000000298023
+      205.19999999552965,
+      218.39999999850988,
+      218.5
     ],
     "outputs": [
       {
@@ -220,9 +236,17 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 231.20000000298023,
+    "median_ms": 218.39999999850988,
     "model": "whisper-tiny/encoder_model.onnx",
     "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
     "warmups": 1,
     "repeats": 3,
     "backend": "ort-webgpu",
@@ -237,9 +261,9 @@
       "fallback": false
     },
     "milliseconds": [
-      104.10000000149012,
-      103.09999999403954,
-      108.40000000596046
+      98.29999999701977,
+      105.39999999850988,
+      103.80000000447035
     ],
     "outputs": [
       {
@@ -370,9 +394,17 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 104.10000000149012,
+    "median_ms": 103.80000000447035,
     "model": "whisper-tiny/decoder_model.onnx",
     "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
     "warmups": 1,
     "repeats": 3,
     "backend": "ort-webgpu",
@@ -387,9 +419,9 @@
       "fallback": false
     },
     "milliseconds": [
-      7.799999997019768,
-      8.600000001490116,
-      9.5
+      7.299999997019768,
+      8.100000001490116,
+      7.5
     ],
     "outputs": [
       {
@@ -400,9 +432,17 @@
     ],
     "passed": true,
     "browser": "158.0.4370.45",
-    "median_ms": 8.600000001490116,
+    "median_ms": 7.5,
     "model": "monodiffuse/mnist_conditional_fp32.onnx",
     "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
     "warmups": 1,
     "repeats": 3,
     "backend": "ort-webgpu",

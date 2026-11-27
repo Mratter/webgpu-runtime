@@ -1,39 +1,38 @@
-# CPU and WebGPU work
+# Runtime progress
 
-The CPU runner now executes local and global pooling. Float16 and float64 work through decoding, casts, shape operations and basic arithmetic. The current CPU result is 859/1,450 with one failed comparison. The v1.18.0 AveragePool ceil-mode fixture hard-codes four decimal places. Its first window averages to 0.15105554 and the expected value is 0.1511. The runner retains the original tolerance and returns a failing exit code. See the [case records](results/conformance.json).
+The native CPU, native WebGPU and Edge paths are working. Verification covers the ONNX node suite, all four model families, compiler passes, reverse-mode differentiation, TinyLM training, the browser demos and the two external speed comparisons. The README contains the script-generated totals. Raw reports live in `results/`.
 
-The native WebGPU runner executes the same suite on the RTX 3050. It passes 432 cases and fails the same rounded pooling fixture. The generated graph test compares multi-node GPU results with the CPU interpreter. The GPU keeps float32 activations in storage buffers between nodes and reads back graph outputs.
+The latest node run passed 876 of 1,450 cases on CPU and 618 on WebGPU. The same AveragePool fixture accounts for the only failed comparison on each backend. Of the WebGPU passes, 49 completed without a dispatch. GPU boolean and size operators also run the ONNX mask expansions. The expanded weighted loss now passes after the WebGPU reduction started summing in blocks. All 23 Rust tests passed. [Node ledger](results/conformance.json) · [Rust tests](results/tests.json)
 
-ResNet-50 passes against ONNX Runtime CPU on both backends for the seeded input in `oracle/models.py`. Run `python scripts/fetch_models.py resnet50`, build `cargo build --locked --release --bin infer`, then run the oracle once per backend. The oracle needs NumPy, ONNX and ONNX Runtime. [CPU](results/resnet50-cpu.json) · [GPU](results/resnet50-webgpu.json).
+All ten native model graph/backend comparisons passed. The gradient generator covers 940 graphs. CPU and WebGPU each pass 939 at the fixed PyTorch tolerance. Native and Edge both match the owner's 10,573,440-parameter TinyLM over all three AdamW updates. The raw training record includes the weight digest and the story-token offsets. [Model checks](oracle/models.py) · [Gradient records](results/gradients.json) · [Training reference](results/tinylm-pytorch.json)
 
-The WASM build runs an official MatMul fixture in Edge. Install the wasm32-unknown-unknown Rust target and wasm-bindgen-cli matching Cargo.lock, then run `scripts/build_web.ps1` and `python oracle/browser.py` with Python Playwright and Edge installed. The browser reported BrowserWebGpu without a hardware name. [Browser comparison](results/browser.json).
+Both external timing comparisons now cover all five graph files on the RTX 3050. The fixed-input PyTorch CUDA traces and ONNX Runtime Web returned the expected tensors for every row. The benchmark report records the raw samples and all slowdowns. [Benchmarks](BENCHMARKS.md) · [Native comparator](results/speed-pytorch-cuda.json) · [Browser comparator](results/speed-ort-webgpu.json)
 
-Whisper tiny's encoder and decoder pass on both native backends with deterministic inputs. The decoder check covers every returned key, value, logit and attention tensor. MonoDiffuse's conditional MNIST denoiser passes at a fixed timestep on both backends. These are forward-pass measurements. The JSON files in results/ include input shapes, weight hashes, backend and error for each output.
+## Milestones
 
-The WebGPU backend folds constant expressions and shape arithmetic, fuses a single-use producer with its next unary operation, and releases intermediate buffers after their last use. Run `cargo run --release --locked --bin passes` to compare each pass against the baseline and CPU output. Constants cost time on the measured graph. [Samples](results/compiler.json).
+| Stage | What runs and how to reproduce it |
+|---|---|
+| M0 | `scripts/check.ps1` validates the archive and extracted fixtures, builds the locked Rust project, runs the tests and evaluates every node case. `-All` also runs the external oracles. |
+| M1 | The CPU interpreter supports the pinned GPT-2, Whisper, ResNet-50 and MonoDiffuse exports. CPU float16 and float64 support includes arithmetic, matrix products, pooling, reductions and softmax. The shape pass follows input dimensions and small integer expressions. A value-dependent shape can still require a traced forward call. |
+| M2 | Native WebGPU runs the same node suite. A seeded differential test builds branching and shared-input graphs and compares the GPU with the CPU. The case ledger counts dispatches. A metadata-only pass can have none. |
+| M3 | The executor folds bounded constants, fuses a unary consumer with a single-use producer, and releases buffers at last use. `cargo run --release --locked --bin passes` measures each switch on the same graph and checks exact CPU equivalence. The allocation metric counts distinct graph buffers before expired inputs are released. |
+| M4 | `oracle/models.py` compares all outputs from the pinned ResNet-50, GPT-2, Whisper tiny encoder and decoder, and conditional MNIST denoiser against ONNX Runtime CPU. Shapes, inputs, model digests, tolerances and per-output errors are in the model reports. |
+| M5 | The reverse pass appends ordinary instructions to the IR. Index adjoints sum repeated positions. Normalization and classification losses can lower to differentiable primitives. `oracle/gradients.py` generates forward probes and input gradients with PyTorch. The TinyLM check imports the owner's transformer, exports seeded weights and tied embeddings, then supplies the same story tokens and dropout masks to all three runs. SGD and AdamW share gradient validation before weight updates. |
+| M6 | `scripts/build_web.ps1` builds the WASM module. `oracle/browser.py` runs the pinned matrix-product case in Edge. `oracle/demo.py` drives GPT-2 generation, Whisper transcription and live TinyLM training through the page. The speech check compares the entire normalized recording transcript. |
+| M7 | `oracle/benchmark.py` runs one backend at a time and checks every timed graph's output against ONNX Runtime CPU. `scripts/report.py` renders [the benchmark tables](BENCHMARKS.md) and README totals. [The tour](docs/TOUR.md) follows the source from protobufs to the page and answers review questions. |
 
-GPT-2 also passes the three-token forward comparison on both native backends, including the returned caches. See [CPU](results/gpt2-cpu.json) and [WebGPU](results/gpt2-webgpu.json). All four requested architectures now have native oracle measurements.
+## Evidence and limits
 
-The reverse pass in `src/autodiff.rs` appends instructions to the forward program. The gradient oracle generates 290 graphs with PyTorch. Both backends pass 289 each. The same LayerNormalization input gradient misses the tolerance on both. [Raw comparisons](results/gradients.json). Run `python oracle/gradients.py` and `cargo run --release --locked --bin gradients`.
+- The ONNX v1.18.0 archive contains the serialized node cases. The newer release archive tried during M0 lacked the fixture directory. Keep the pinned bytes and count unsupported cases. [Suite pin](scripts/onnx.json) · [Case ledger](results/conformance.json)
+- The AveragePool ceil-mode case stores its expected answer rounded to four decimal places. The diagnostic computes the first padded window in float64 and runs ONNX Runtime CPU on the original protobuf. Both disagree with the stored expected value at the existing tolerance. The runner continues to report the failure. [Diagnostic](oracle/pool_precision.py) · [Raw values](results/pool-precision.json)
+- The float32 LayerNormalization gradient misses the fixed tolerance on both backends for the same input. PyTorch's float64 calculation from the identical input bytes is closer to the runtime at the first differing element. Preserve the float32 comparison. [PyTorch probes](results/gradients.json) · [Precision comparison](results/layer-precision.json)
+- GPU compute uses float32 storage. Shape metadata, small constant expressions and the optimizer update can run on the host. Initializers upload on each inference. The browser text demo recomputes the prompt at each decoding step. Model equivalence uses seeded inputs. The denoiser comparison covers a single timestep, and the TinyLM evidence covers a short training run.
+- Strings, sequences, control flow, external tensor data, arbitrary opsets and several dtype/operator combinations remain outside the implemented subset. Gradients specialize to concrete shapes. Only the local NVIDIA adapter and Edge installation have hardware measurements.
+- Browser WGSL validation rejected a compile-time bitcast producing a nonfinite value that Vulkan accepted. The generator now constructs those values from runtime bits. Fetching large model files also exposed interrupted transfers. The fetcher verifies resumed downloads and can retry independently checked byte ranges before comparing the complete SHA-256.
+- Keep the CPU PyTorch environment separate from the native CUDA timing environment. The fixed-input PyTorch trace uses the tensors and weights of each pinned ONNX export. Model loading, tracing and oracle comparisons stay outside the timed region. Run each timing backend independently.
 
-Run `python oracle/tinylm.py` with the owner's TinyLM checkout available, then `cargo run --release --locked --bin train`. The generator uses the owner's weights, story token stream, rotary frequencies and architecture with batch size one. It supplies identical dropout masks and token batches to both implementations. The native GPU and Edge matched the three-step PyTorch AdamW curve. [PyTorch](results/tinylm-pytorch.json) · [Native](results/tinylm-native.json) · [Edge](results/browser-tinylm.json).
+## Next work
 
-The static page also transcribed the official Whisper JFK recording in Edge. Run `python scripts/serve_web.py` to serve model and training assets by name, or `python oracle/demo.py whisper-tiny` for the browser check. [Transcript](results/browser-whisper-tiny.json).
-
-Next are the browser GPT-2 generation check, the external speed comparisons and the architecture tour.
-
-
-## What runs
-
-`src/onnx.rs` decodes the protobuf fields the loader uses. `Program::load` in `src/ir.rs` resolves inputs, initializers, attributes and named outputs, then checks graph edges. `Program::run` in `src/cpu.rs` validates input dimensions and interprets those instructions. Kernels infer concrete output shapes from their operands. Static whole-graph shape propagation is still open.
-
-The arithmetic path covers elementwise broadcasting, matrix products, grouped convolution, reductions, normalization and classification losses. The shape path includes signed slices, gathers, split outputs and triangular masks. Expanded causal attention and rotary embedding fixtures run through these primitives. Passing an expanded graph does not establish support for the corresponding direct node.
-
-`src/bin/conformance.rs` reads every case directory, checks every expected output and writes both result files. Integers and booleans compare exactly. Float32 uses an absolute tolerance of 1e-6 and a relative tolerance of 1e-5 against the expected value. NaNs must match NaNs, and infinities must match in sign. A regression test deliberately changes the last output in a second synthetic dataset and checks that the case fails.
-
-## Decisions and limits
-
-- The v1.23.2 ONNX release archive did not contain the serialized node-test directory. The v1.18.0 archive does. `scripts/onnx.json` pins its tag and SHA-256. A fetch into an empty cache reproduced the fixtures.
-- ONNX describes Range arguments as scalars. The pinned RMSNormalization expansions encode the starting axis and step as one-element vectors. Range accepts both forms. Trilu accepts the same forms for the diagonal in expanded causal attention. Other shapes are rejected. [Range specification](https://onnx.ai/onnx/operators/onnx__Range.html)
-- Some reductions and dot products accumulate in float64 and return float32. The CPU reference favors readable arithmetic. It keeps intermediate tensors until the graph finishes.
-- Storage covers float16, float32, float64, int32, int64 and bool. Operator coverage varies by type and opset. Control flow, external tensor data, sparse and sequence values still need work. Cross-runtime speed comparisons are in progress.
+1. Profile re-uploaded weights and the largest kernels on the measured model graphs. Keep the complete output comparisons alongside each timing.
+2. Extend GPU integer storage and mixed-precision arithmetic. Recheck adapter limits and measure on another WebGPU implementation when one is available.
+3. Return to the unsupported operator inventory using the failed and unsupported case names in the node ledger. Keep the original denominators and tolerances.

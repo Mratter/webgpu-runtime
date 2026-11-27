@@ -14,7 +14,11 @@
     "atol": 0.0001,
     "rtol": 0.0001,
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
-    "seconds": 0.63641,
+    "samples_seconds": [
+      0.3984224
+    ],
+    "seconds": 0.3984224,
+    "shapes_inferred": true,
     "outputs": [
       {
         "name": "last_hidden_state",
@@ -92,7 +96,11 @@
     "atol": 0.0001,
     "rtol": 0.0001,
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
-    "seconds": 0.1723926,
+    "samples_seconds": [
+      0.1269273
+    ],
+    "seconds": 0.1269273,
+    "shapes_inferred": false,
     "outputs": [
       {
         "name": "logits",
