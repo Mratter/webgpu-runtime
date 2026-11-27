@@ -1,3 +1,11 @@
-The Rust runtime uses prost and its derive macro to decode protobuf fields. The conformance executable uses serde with derive and serde_json to write its report. Cargo.lock records the exact versions of these crates and their transitive dependencies.
+Cargo.lock pins the Rust dependencies. Run `cargo tree --locked` to see which crate brings each one into the build.
+
+| Crates | Use |
+|---|---|
+| prost, bytes | Decode protobuf fields and read their byte buffers. |
+| prost-derive, anyhow, itertools, either | Generate protobuf message implementations. The macro uses these utilities for diagnostics and iteration. |
+| serde, serde_core, serde_derive | Serialize case outcomes and summary counts. |
+| serde_json, itoa, zmij, memchr | Read the suite pin and write the JSON report. The supporting crates format numbers and scan bytes. |
+| proc-macro2, quote, syn, unicode-ident | Parse Rust syntax and generate tokens for the derive macros. |
 
 The check script uses PowerShell, Python 3.11 or newer (standard library), and the Rust MSVC toolchain installed with rustup. The test inputs come from the official ONNX release named in scripts/onnx.json. scripts/fetch.py checks the archive hash and the extracted files on each run.
