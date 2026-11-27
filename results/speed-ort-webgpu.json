@@ -1,0 +1,412 @@
+[
+  {
+    "version": "1.24.3",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      18.700000002980232,
+      18.700000002980232,
+      19.399999998509884
+    ],
+    "outputs": [
+      {
+        "name": "resnetv17_dense0_fwd",
+        "max_abs": 6.67572021484375e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 18.700000002980232,
+    "model": "resnet50/resnet50-v1-12.onnx",
+    "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "ort-webgpu",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": "1.24.3",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      95.79999999701977,
+      95.5,
+      95.10000000149012
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 0.000316619873046875,
+        "passed": true
+      },
+      {
+        "name": "present.0.key",
+        "max_abs": 4.76837158203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.value",
+        "max_abs": 1.6689300537109375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.key",
+        "max_abs": 4.291534423828125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.value",
+        "max_abs": 3.814697265625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.key",
+        "max_abs": 5.4836273193359375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.value",
+        "max_abs": 3.0994415283203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.key",
+        "max_abs": 1.811981201171875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.3.value",
+        "max_abs": 3.2186508178710938e-06,
+        "passed": true
+      },
+      {
+        "name": "present.4.key",
+        "max_abs": 1.811981201171875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.4.value",
+        "max_abs": 4.5299530029296875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.5.key",
+        "max_abs": 1.1920928955078125e-05,
+        "passed": true
+      },
+      {
+        "name": "present.5.value",
+        "max_abs": 4.76837158203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.6.key",
+        "max_abs": 1.430511474609375e-05,
+        "passed": true
+      },
+      {
+        "name": "present.6.value",
+        "max_abs": 5.4836273193359375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.7.key",
+        "max_abs": 8.106231689453125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.7.value",
+        "max_abs": 7.867813110351562e-06,
+        "passed": true
+      },
+      {
+        "name": "present.8.key",
+        "max_abs": 1.1920928955078125e-05,
+        "passed": true
+      },
+      {
+        "name": "present.8.value",
+        "max_abs": 5.4836273193359375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.9.key",
+        "max_abs": 1.2874603271484375e-05,
+        "passed": true
+      },
+      {
+        "name": "present.9.value",
+        "max_abs": 5.364418029785156e-06,
+        "passed": true
+      },
+      {
+        "name": "present.10.key",
+        "max_abs": 1.0013580322265625e-05,
+        "passed": true
+      },
+      {
+        "name": "present.10.value",
+        "max_abs": 6.079673767089844e-06,
+        "passed": true
+      },
+      {
+        "name": "present.11.key",
+        "max_abs": 1.1444091796875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.11.value",
+        "max_abs": 3.24249267578125e-05,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 95.5,
+    "model": "gpt2/model.onnx",
+    "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "ort-webgpu",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": "1.24.3",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      255.60000000149012,
+      220.79999999701977,
+      231.20000000298023
+    ],
+    "outputs": [
+      {
+        "name": "last_hidden_state",
+        "max_abs": 9.632110595703125e-05,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.0",
+        "max_abs": 1.0371208190917969e-05,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.1",
+        "max_abs": 1.817941665649414e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.2",
+        "max_abs": 4.410743713378906e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.3",
+        "max_abs": 2.771615982055664e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 231.20000000298023,
+    "model": "whisper-tiny/encoder_model.onnx",
+    "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "ort-webgpu",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": "1.24.3",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      104.10000000149012,
+      103.09999999403954,
+      108.40000000596046
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 2.6702880859375e-05,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.key",
+        "max_abs": 1.1920928955078125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.value",
+        "max_abs": 7.152557373046875e-07,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.key",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.value",
+        "max_abs": 1.430511474609375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.key",
+        "max_abs": 5.9604644775390625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.value",
+        "max_abs": 4.284083843231201e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.key",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.value",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.key",
+        "max_abs": 5.245208740234375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.value",
+        "max_abs": 3.874301910400391e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.key",
+        "max_abs": 2.5033950805664062e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.value",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.key",
+        "max_abs": 5.3942203521728516e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.value",
+        "max_abs": 5.982816219329834e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.key",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.value",
+        "max_abs": 3.337860107421875e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.0",
+        "max_abs": 4.172325134277344e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.1",
+        "max_abs": 3.5762786865234375e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.2",
+        "max_abs": 1.4901161193847656e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.3",
+        "max_abs": 1.1026859283447266e-06,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.0",
+        "max_abs": 4.6566128730773926e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.1",
+        "max_abs": 2.086162567138672e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.2",
+        "max_abs": 9.685754776000977e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.3",
+        "max_abs": 3.166496753692627e-08,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 104.10000000149012,
+    "model": "whisper-tiny/decoder_model.onnx",
+    "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "ort-webgpu",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": "1.24.3",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      7.799999997019768,
+      8.600000001490116,
+      9.5
+    ],
+    "outputs": [
+      {
+        "name": "predicted_noise",
+        "max_abs": 2.0265579223632812e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 8.600000001490116,
+    "model": "monodiffuse/mnist_conditional_fp32.onnx",
+    "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "ort-webgpu",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  }
+]

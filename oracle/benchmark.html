@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>Browser benchmark</title>
+<script type="module">
+const bytes=async path=>{
+    const res=await fetch(path);if(!res.ok)throw Error(path+' '+res.status);
+    return new Uint8Array(await res.arrayBuffer());
+};
+window.measure=async({key,backend,meta,repeat})=>{
+    let run,close,version;
+    const graph=await bytes('/models/'+key);
+    if(backend==='runtime'){
+        const m=await import('/pkg/tensor_runtime.js');await m.default();
+        const g=await m.BrowserRuntime.open(),p=new m.BrowserModel(graph,'');
+        const inputs=await Promise.all(meta.inputs.map((_,i)=>bytes('/fixture/input_'+i+'.pb')));
+        run=()=>p.predict_all(g,inputs);close=()=>{p.free();g.free();};version=g.adapter;
+    }else{
+        const ort=await import('/ort/ort.webgpu.min.mjs');
+        ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths='/ort/';
+        const session=await ort.InferenceSession.create(graph,{executionProviders:['webgpu']});
+        const feeds={};
+        for(const [i,t] of meta.inputs.entries()){
+            const b=await bytes('/fixture/input_'+i+'.bin');
+            const data=t.dtype==='float32'?new Float32Array(b.buffer):new BigInt64Array(b.buffer);
+            feeds[t.name]=new ort.Tensor(t.dtype,data,t.shape);
+        }
+        run=async()=>{
+            const outputs=await session.run(feeds);
+            return Promise.all(meta.outputs.map(async o=>[outputs[o.name].dims,await outputs[o.name].getData()]));
+        };
+        close=()=>session.release();version=ort.env.versions.web;
+    }
+    let last;const samples=[];
+    for(let i=0;i<=repeat;i++){
+        last=null;
+        const start=performance.now();last=await run();
+        const ms=performance.now()-start;if(i>0)samples.push(ms);
+    }
+    const comparisons=[];
+    for(const [i,t] of meta.outputs.entries()){
+        const [shape,data]=last[i],ref=new Float32Array((await bytes('/fixture/expected_'+i+'.bin')).buffer);
+        let max=0,passed=JSON.stringify(shape)===JSON.stringify(t.shape)&&data.length===ref.length;
+        for(let j=0;j<ref.length;j++){const d=Math.abs(data[j]-ref[j]);max=Math.max(max,d);if(!(d<=1e-4+1e-4*Math.abs(ref[j])))passed=false;}
+        comparisons.push({name:t.name,max_abs:max,passed});
+    }
+    await close();
+    const a=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});
+    return {version,adapter:{vendor:a.info.vendor,architecture:a.info.architecture,fallback:a.info.isFallbackAdapter},
+        milliseconds:samples,outputs:comparisons,passed:comparisons.every(o=>o.passed)};
+};
+</script>

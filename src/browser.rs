@@ -54,10 +54,12 @@ impl BrowserModel {
     pub fn new(bytes: &[u8], output: &str) -> Result<BrowserModel, JsValue> {
         let m = Model::decode(bytes).map_err(js_error)?;
         let mut p = Program::load(&m).map_err(js_error)?;
-        if !p.outputs.iter().any(|s| s == output) {
+        if !output.is_empty() && !p.outputs.iter().any(|s| s == output) {
             return Err(js_error("unknown graph output"));
         }
-        p.outputs = vec![output.into()];
+        if !output.is_empty() {
+            p.outputs = vec![output.into()];
+        }
         Ok(Self(p))
     }
     #[wasm_bindgen(getter)]
@@ -67,6 +69,35 @@ impl BrowserModel {
             .iter()
             .map(|s| JsValue::from_str(s))
             .collect()
+    }
+
+    /// Host-visible float outputs for comparisons with other browser runtimes.
+    pub async fn predict_all(
+        &self,
+        runtime: &BrowserRuntime,
+        inputs: js_sys::Array,
+    ) -> Result<js_sys::Array, JsValue> {
+        let ys = runtime
+            .0
+            .run(&self.0, decode_inputs(inputs)?)
+            .await
+            .map_err(js_error)?;
+        let result = js_sys::Array::new();
+        for t in ys {
+            let crate::tensor::Data::F32(x) = t.data else {
+                return Err(js_error("float32 outputs required"));
+            };
+            let item = js_sys::Array::new();
+            let shape: js_sys::Array = t
+                .shape
+                .iter()
+                .map(|d| JsValue::from_f64(*d as f64))
+                .collect();
+            item.push(&shape);
+            item.push(&js_sys::Float32Array::from(x.as_slice()));
+            result.push(&item);
+        }
+        Ok(result)
     }
 
     pub async fn predict(

@@ -58,6 +58,8 @@ def compare(key, backend):
     work.mkdir(parents=True, exist_ok=True)
     for i, x in enumerate(feed.values()):
         (work / f"input_{i}.pb").write_bytes(numpy_helper.from_array(x).SerializeToString())
+    for i, ref in enumerate(expected):
+        (work / f"expected_{i}.pb").write_bytes(numpy_helper.from_array(ref).SerializeToString())
     out = work / backend
     cli = ROOT / "target/release/infer.exe"
     run = subprocess.run([cli, backend, model, work, out], capture_output=True, text=True)

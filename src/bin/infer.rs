@@ -9,8 +9,10 @@ use tensor_runtime::{
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args_os().skip(1).collect::<Vec<_>>();
-    if args.len() != 4 {
-        return Err("usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY".into());
+    if !(4..=5).contains(&args.len()) {
+        return Err(
+            "usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY [TIMED_REPEATS]".into(),
+        );
     }
     let program = Program::load(&Model::decode(&fs::read(&args[1])?[..])?)?;
     let inputs = (0..program.input_names().len())
@@ -24,12 +26,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("cpu") => None,
         _ => return Err("unknown backend".into()),
     };
-    let start = Instant::now();
-    let outputs = match &gpu {
-        Some(g) => pollster::block_on(g.run(&program, inputs))?,
-        None => program.run(inputs)?,
-    };
-    let elapsed = start.elapsed().as_secs_f64();
+    let repeats = args
+        .get(4)
+        .map(|s| {
+            s.to_str()
+                .ok_or("invalid repeat count")?
+                .parse::<usize>()
+                .map_err(|_| "invalid repeat count")
+        })
+        .transpose()?;
+    if repeats == Some(0) {
+        return Err("repeat count must be positive".into());
+    }
+    let mut samples = Vec::new();
+    let mut outputs = Vec::new();
+    for i in 0..repeats.map_or(1, |n| n + 1) {
+        let batch = inputs.clone();
+        let start = Instant::now();
+        outputs = match &gpu {
+            Some(g) => pollster::block_on(g.run(&program, batch))?,
+            None => program.run(batch)?,
+        };
+        let seconds = start.elapsed().as_secs_f64();
+        if repeats.is_none() || i > 0 {
+            samples.push(seconds);
+        }
+    }
     fs::create_dir_all(&args[3])?;
     for (i, t) in outputs.iter().enumerate() {
         fs::write(
@@ -39,7 +61,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     println!(
         "{}",
-        serde_json::json!({"seconds":elapsed,"adapter":gpu.map(|g|g.adapter)})
+        serde_json::json!({"seconds":samples[0],"samples_seconds":samples,"adapter":gpu.map(|g|g.adapter)})
     );
     Ok(())
 }

@@ -1,0 +1,27 @@
+{
+  "model": "gpt2",
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "fallback": false
+  },
+  "errors": [
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+    "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127"
+  ],
+  "status": "Completed on (BrowserWebGpu, Other)",
+  "text": "The capital of France is the capital of",
+  "expected_phrase": "The capital of France is the capital of",
+  "browser": "158.0.4370.45",
+  "passed": true,
+  "oracle_token_ids": [
+    464,
+    3139,
+    286,
+    4881,
+    318,
+    262,
+    3139,
+    286
+  ]
+}

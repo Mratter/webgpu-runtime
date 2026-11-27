@@ -11,6 +11,32 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from serve_web import WebHandler
 
+def gpt_reference():
+    import numpy as np
+    import onnxruntime as ort
+    from models import inputs_for
+    root=ROOT/"data/models/gpt2"
+    vocab=json.loads((root/"tokenizer.json").read_text(encoding="utf-8"))["model"]["vocab"]
+    pieces=["The","\u0120capital","\u0120of","\u0120France","\u0120is"]
+    ids=[vocab[p] for p in pieces]
+    opts=ort.SessionOptions();opts.intra_op_num_threads=4;opts.inter_op_num_threads=1
+    session=ort.InferenceSession(str(root/"model.onnx"),opts,providers=["CPUExecutionProvider"])
+    feed=inputs_for("gpt2",session)
+    for _ in range(3):
+        feed["input_ids"]=np.array([ids],np.int64)
+        if "attention_mask" in feed:feed["attention_mask"]=np.ones((1,len(ids)),np.int64)
+        if "position_ids" in feed:feed["position_ids"]=np.arange(len(ids),dtype=np.int64)[None,:]
+        logits=session.run(["logits"],feed)[0]
+        choice=int(np.argmax(logits[0,-1]))
+        if choice==50256:break
+        ids.append(choice)
+    reverse={i:s for s,i in vocab.items()}
+    visible=list(range(33,127))+list(range(161,173))+list(range(174,256))
+    order=visible+[b for b in range(256) if b not in visible]
+    alphabet=dict(zip(map(chr,visible+list(range(256,256+256-len(visible)))),order,strict=True))
+    return bytes(alphabet[c] for i in ids for c in reverse[i]).decode("utf-8"),ids
+
+
 def check(name):
     with ThreadingHTTPServer(("127.0.0.1",0),WebHandler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever,daemon=True).start()
@@ -45,11 +71,12 @@ def check(name):
             losses=list(map(float,cells)); expected=cfg["losses"]
             passed=len(losses)==len(expected) and all(abs(x-y)<=cfg["atol"]+cfg["rtol"]*abs(y) for x,y in zip(losses,expected))
         else:
-            expected="The capital of France is"
-            passed=text.startswith(expected) and len(text)>len(expected)
+            expected,ids=gpt_reference()
+            passed=text==expected
         adapter=page.evaluate("""async()=>{const a=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});return a?{vendor:a.info.vendor,architecture:a.info.architecture,fallback:a.info.isFallbackAdapter}:null}""")
         record=dict(model=name,adapter=adapter,errors=errors,status=message,text=text,expected_phrase=expected,browser=browser.version,
                     passed=bool(passed and message.startswith("Completed")))
+        if name=="gpt2":record["oracle_token_ids"]=ids
         if name=="tinylm":
             record.update(losses=losses,expected=expected,atol=cfg["atol"],rtol=cfg["rtol"])
         (ROOT/"results"/f"browser-{name}.json").write_text(json.dumps(record,indent=2)+"\n")
