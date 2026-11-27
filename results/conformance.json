@@ -815,7 +815,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_attn_mask_expanded",
@@ -855,7 +855,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_causal_expanded",
@@ -906,7 +906,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_attn_mask_expanded",
@@ -946,7 +946,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_causal_expanded",
@@ -977,7 +977,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_expanded",
@@ -1017,7 +1017,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_scaled_expanded",
@@ -1057,7 +1057,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_sizes_softcap_expanded",
@@ -1098,7 +1098,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_diff_heads_with_past_and_present_expanded",
@@ -1128,7 +1128,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_expanded",
@@ -1178,7 +1178,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_attn_mask_expanded",
@@ -1218,7 +1218,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_causal_expanded",
@@ -1249,7 +1249,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_expanded",
@@ -1289,7 +1289,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_scaled_expanded",
@@ -1329,7 +1329,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_softcap_expanded",
@@ -1370,7 +1370,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_gqa_with_past_and_present_expanded",
@@ -1410,7 +1410,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_scaled_expanded",
@@ -1450,7 +1450,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_softcap_expanded",
@@ -1491,7 +1491,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_expanded",
@@ -1541,7 +1541,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_bias_expanded",
@@ -1571,7 +1571,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_expanded",
@@ -1611,7 +1611,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softcap_expanded",
@@ -1652,7 +1652,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softmax_expanded",
@@ -1712,7 +1712,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_attn_mask_bool_expanded",
@@ -1742,7 +1742,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_attn_mask_expanded",
@@ -1782,7 +1782,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_causal_expanded",
@@ -1833,7 +1833,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_attn_mask_expanded",
@@ -1873,7 +1873,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_causal_expanded",
@@ -1904,7 +1904,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_expanded",
@@ -1944,7 +1944,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_scaled_expanded",
@@ -1984,7 +1984,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_sizes_softcap_expanded",
@@ -2025,7 +2025,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_diff_heads_with_past_and_present_expanded",
@@ -2055,7 +2055,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_expanded",
@@ -2105,7 +2105,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_attn_mask_expanded",
@@ -2145,7 +2145,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_causal_expanded",
@@ -2176,7 +2176,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_expanded",
@@ -2216,7 +2216,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_scaled_expanded",
@@ -2256,7 +2256,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_softcap_expanded",
@@ -2297,7 +2297,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_gqa_with_past_and_present_expanded",
@@ -2337,7 +2337,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_scaled_expanded",
@@ -2377,7 +2377,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_softcap_expanded",
@@ -2418,7 +2418,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_expanded",
@@ -2468,7 +2468,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_qk_matmul_bias_expanded",
@@ -2498,7 +2498,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_past_and_present_qk_matmul_expanded",
@@ -2548,7 +2548,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_bias_expanded",
@@ -2578,7 +2578,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_expanded",
@@ -2618,7 +2618,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_softcap_expanded",
@@ -2659,7 +2659,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_attention_4d_with_qk_matmul_softmax_expanded",
@@ -4219,7 +4219,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape",
+        "reason": "Max",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_and_pad_expanded",
@@ -4295,7 +4295,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape",
+        "reason": "Max",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_crop_expanded",
@@ -4352,7 +4352,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape",
+        "reason": "Max",
         "status": "unsupported"
       },
       "name": "test_center_crop_pad_pad_expanded",
@@ -5805,8 +5805,7 @@
     },
     {
       "cpu": {
-        "reason": "Expand",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_expand_dim_changed",
       "operators": [
@@ -5815,8 +5814,7 @@
     },
     {
       "cpu": {
-        "reason": "Expand",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_expand_dim_unchanged",
       "operators": [
@@ -5855,8 +5853,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_axis0",
       "operators": [
@@ -5865,8 +5862,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_axis1",
       "operators": [
@@ -5875,8 +5871,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_axis2",
       "operators": [
@@ -5885,8 +5880,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_axis3",
       "operators": [
@@ -5895,8 +5889,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_default_axis",
       "operators": [
@@ -5905,8 +5898,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_negative_axis1",
       "operators": [
@@ -5915,8 +5907,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_negative_axis2",
       "operators": [
@@ -5925,8 +5916,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_negative_axis3",
       "operators": [
@@ -5935,8 +5925,7 @@
     },
     {
       "cpu": {
-        "reason": "Flatten attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_flatten_negative_axis4",
       "operators": [
@@ -9743,7 +9732,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NC_expanded",
@@ -9768,7 +9757,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1_expanded",
@@ -9794,7 +9783,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1_ii_expanded",
@@ -9826,7 +9815,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1_mean_weight_negative_ii_expanded",
@@ -9859,7 +9848,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1_weight_expanded",
@@ -9888,7 +9877,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1_weight_ii_expanded",
@@ -9921,7 +9910,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_expanded",
@@ -9946,7 +9935,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_no_weight_reduction_mean_ii_expanded",
@@ -9978,7 +9967,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_reduction_mean_expanded",
@@ -10004,7 +9993,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_reduction_sum_expanded",
@@ -10030,7 +10019,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_with_weight_expanded",
@@ -10057,7 +10046,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_mean_expanded",
@@ -10086,7 +10075,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_expanded",
@@ -10114,7 +10103,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_ii_expanded",
@@ -10146,7 +10135,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2d3_none_no_weight_negative_ii_expanded",
@@ -10176,7 +10165,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "Cast attribute to",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2d3_sum_weight_high_ii_expanded",
@@ -10208,7 +10197,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2d3d4d5_mean_weight_expanded",
@@ -10237,7 +10226,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
+        "reason": "GatherElements attribute axis",
         "status": "unsupported"
       },
       "name": "test_nllloss_NCd1d2d3d4d5_none_no_weight_expanded",
@@ -12394,8 +12383,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape attribute allowzero",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_allowzero_reordered",
       "operators": [
@@ -12404,8 +12392,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_extended_dims",
       "operators": [
@@ -12414,8 +12401,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_negative_dim",
       "operators": [
@@ -12424,8 +12410,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_negative_extended_dims",
       "operators": [
@@ -12434,8 +12419,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_one_dim",
       "operators": [
@@ -12444,8 +12428,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_reduced_dims",
       "operators": [
@@ -12454,8 +12437,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_reordered_all_dims",
       "operators": [
@@ -12464,8 +12446,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_reordered_last_dims",
       "operators": [
@@ -12474,8 +12455,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_zero_and_negative_dim",
       "operators": [
@@ -12484,8 +12464,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_reshape_zero_dim",
       "operators": [
@@ -13547,7 +13526,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_expanded",
@@ -13581,7 +13560,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_interleaved_expanded",
@@ -13615,7 +13594,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_no_position_ids_expanded",
@@ -13648,7 +13627,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_no_position_ids_interleaved_expanded",
@@ -13681,7 +13660,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_no_position_ids_rotary_dim_expanded",
@@ -13714,7 +13693,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_with_interleaved_rotary_dim_expanded",
@@ -13747,7 +13726,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
+        "reason": "Concat attribute axis",
         "status": "unsupported"
       },
       "name": "test_rotary_embedding_with_rotary_dim_expanded",
@@ -13939,7 +13918,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii_expanded",
@@ -13964,7 +13943,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii_log_prob_expanded",
@@ -13990,7 +13969,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_expanded",
@@ -14015,7 +13994,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_log_prob_expanded",
@@ -14041,7 +14020,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_expanded",
@@ -14066,7 +14045,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob_expanded",
@@ -14092,7 +14071,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_expanded",
@@ -14117,7 +14096,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_log_prob_expanded",
@@ -14143,7 +14122,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_expanded",
@@ -14168,7 +14147,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_log_prob_expanded",
@@ -14204,7 +14183,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_3d_expanded",
@@ -14229,7 +14208,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_3d_log_prob_expanded",
@@ -14245,7 +14224,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_expanded",
@@ -14270,7 +14249,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_log_prob_expanded",
@@ -14306,7 +14285,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_3d_expanded",
@@ -14331,7 +14310,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_3d_log_prob_expanded",
@@ -14357,7 +14336,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_4d_expanded",
@@ -14382,7 +14361,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_4d_log_prob_expanded",
@@ -14398,7 +14377,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_expanded",
@@ -14423,7 +14402,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_no_weight_ii_log_prob_expanded",
@@ -14449,7 +14428,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_expanded",
@@ -14484,7 +14463,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_3d_expanded",
@@ -14509,7 +14488,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_3d_log_prob_expanded",
@@ -14535,7 +14514,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_4d_expanded",
@@ -14560,7 +14539,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_4d_log_prob_expanded",
@@ -14576,7 +14555,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_expanded",
@@ -14601,7 +14580,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_ii_log_prob_expanded",
@@ -14627,7 +14606,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_mean_weight_log_prob_expanded",
@@ -14653,7 +14632,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_none_expanded",
@@ -14678,7 +14657,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_none_log_prob_expanded",
@@ -14704,7 +14683,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_none_weights_expanded",
@@ -14729,7 +14708,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_none_weights_log_prob_expanded",
@@ -14755,7 +14734,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_sum_expanded",
@@ -14780,7 +14759,7 @@
     },
     {
       "cpu": {
-        "reason": "Reshape",
+        "reason": "NegativeLogLikelihoodLoss attribute reduction",
         "status": "unsupported"
       },
       "name": "test_sce_sum_log_prob_expanded",
@@ -15029,8 +15008,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape",
       "operators": [
@@ -15039,8 +15017,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute end",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_clip_end",
       "operators": [
@@ -15049,8 +15026,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_clip_start",
       "operators": [
@@ -15059,8 +15035,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute end",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_end_1",
       "operators": [
@@ -15069,8 +15044,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute end",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_end_negative_1",
       "operators": [
@@ -15079,8 +15053,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_example",
       "operators": [
@@ -15089,8 +15062,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_start_1",
       "operators": [
@@ -15099,8 +15071,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute end",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_start_1_end_2",
       "operators": [
@@ -15109,8 +15080,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute end",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_start_1_end_negative_1",
       "operators": [
@@ -15119,8 +15089,7 @@
     },
     {
       "cpu": {
-        "reason": "Shape attribute start",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_shape_start_negative_1",
       "operators": [
@@ -15274,8 +15243,7 @@
     },
     {
       "cpu": {
-        "reason": "Size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_size",
       "operators": [
@@ -15284,8 +15252,7 @@
     },
     {
       "cpu": {
-        "reason": "Size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_size_example",
       "operators": [
@@ -15953,8 +15920,7 @@
     },
     {
       "cpu": {
-        "reason": "Squeeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_squeeze",
       "operators": [
@@ -15963,8 +15929,7 @@
     },
     {
       "cpu": {
-        "reason": "Squeeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_squeeze_negative_axes",
       "operators": [
@@ -16552,8 +16517,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_0",
       "operators": [
@@ -16562,8 +16526,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_1",
       "operators": [
@@ -16572,8 +16535,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_2",
       "operators": [
@@ -16582,8 +16544,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_3",
       "operators": [
@@ -16592,8 +16553,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_4",
       "operators": [
@@ -16602,8 +16562,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose attribute perm",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_all_permutations_5",
       "operators": [
@@ -16612,8 +16571,7 @@
     },
     {
       "cpu": {
-        "reason": "Transpose",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_transpose_default",
       "operators": [
@@ -16862,8 +16820,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_axis_0",
       "operators": [
@@ -16872,8 +16829,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_axis_1",
       "operators": [
@@ -16882,8 +16838,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_axis_2",
       "operators": [
@@ -16892,8 +16847,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_negative_axes",
       "operators": [
@@ -16902,8 +16856,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_three_axes",
       "operators": [
@@ -16912,8 +16865,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_two_axes",
       "operators": [
@@ -16922,8 +16874,7 @@
     },
     {
       "cpu": {
-        "reason": "Unsqueeze",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_unsqueeze_unsorted_axes",
       "operators": [
@@ -17045,9 +16996,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 275,
+    "passed": 324,
     "total": 1450,
-    "unsupported": 1175
+    "unsupported": 1126
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -17099,9 +17050,8 @@
     "Equal": 60,
     "Erf": 3,
     "Exp": 17,
-    "Expand": 2,
     "EyeLike": 3,
-    "Flatten": 47,
+    "Flatten": 38,
     "GRU": 4,
     "Gather": 21,
     "GatherElements": 21,
@@ -17167,7 +17117,7 @@
     "ReduceSum": 29,
     "RegexFullMatch": 3,
     "Relu": 2,
-    "Reshape": 143,
+    "Reshape": 133,
     "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -17182,9 +17132,9 @@
     "SequenceInsert": 2,
     "SequenceLength": 6,
     "SequenceMap": 6,
-    "Shape": 164,
+    "Shape": 154,
     "Shrink": 2,
-    "Size": 63,
+    "Size": 61,
     "Slice": 82,
     "Softmax": 47,
     "SoftmaxCrossEntropyLoss": 34,
@@ -17192,7 +17142,7 @@
     "Split": 24,
     "SplitToSequence": 3,
     "Sqrt": 120,
-    "Squeeze": 67,
+    "Squeeze": 65,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
@@ -17202,10 +17152,10 @@
     "TfIdfVectorizer": 7,
     "Tile": 49,
     "TopK": 7,
-    "Transpose": 99,
+    "Transpose": 92,
     "Trilu": 24,
     "Unique": 6,
-    "Unsqueeze": 37,
+    "Unsqueeze": 30,
     "Upsample": 1,
     "Where": 82,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,

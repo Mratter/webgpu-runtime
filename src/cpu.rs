@@ -29,6 +29,48 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         return Ok(t.clone());
     }
     let a = args[0];
+    let with_shape = |shape| Tensor {
+        shape,
+        data: a.data.clone(),
+    };
+    match op {
+        Op::Shape { start, end } => return Ok(crate::shape::slice_shape(&a.shape, *start, *end)),
+        Op::Size => {
+            return Ok(Tensor {
+                shape: vec![],
+                data: Data::I64(vec![volume(&a.shape)? as i64]),
+            });
+        }
+        Op::Reshape { allow_zero } => {
+            return Ok(with_shape(crate::shape::reshape(
+                &a.shape,
+                crate::shape::int_vector(args[1])?,
+                *allow_zero,
+            )?));
+        }
+        Op::Squeeze { axes, insert, .. } => {
+            let axes = if let Some(t) = args.get(1) {
+                Some(crate::shape::int_vector(t)?)
+            } else {
+                axes.as_deref()
+            };
+            return Ok(with_shape(crate::shape::squeeze(&a.shape, axes, *insert)?));
+        }
+        Op::Flatten { axis } => {
+            let split = if *axis == a.shape.len() as i64 {
+                a.shape.len()
+            } else {
+                crate::reduce::axis(*axis, a.shape.len())?
+            };
+            return Ok(with_shape(vec![
+                volume(&a.shape[..split])?,
+                volume(&a.shape[split..])?,
+            ]));
+        }
+        Op::Transpose { perm } => return crate::shape::transpose(a, perm.as_deref()),
+        Op::Expand => return crate::shape::expand(a, args[1]),
+        _ => (),
+    }
     if let Op::Reduce {
         kind,
         axes,

@@ -8,6 +8,17 @@ pub enum Data {
     Bool(Vec<bool>),
 }
 
+impl Data {
+    pub(crate) fn select(&self, indices: impl Iterator<Item = usize>) -> Self {
+        match self {
+            Self::F32(v) => Self::F32(indices.map(|i| v[i]).collect()),
+            Self::I32(v) => Self::I32(indices.map(|i| v[i]).collect()),
+            Self::I64(v) => Self::I64(indices.map(|i| v[i]).collect()),
+            Self::Bool(v) => Self::Bool(indices.map(|i| v[i]).collect()),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Tensor {
     pub shape: Vec<usize>,

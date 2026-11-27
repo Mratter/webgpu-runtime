@@ -2,6 +2,7 @@ pub mod cpu;
 pub mod ir;
 pub mod onnx;
 pub mod reduce;
+pub mod shape;
 pub mod tensor;
 
 #[derive(Debug)]

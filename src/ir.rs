@@ -171,6 +171,26 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Shape {
+        start: i64,
+        end: i64,
+    },
+    Size,
+    Reshape {
+        allow_zero: bool,
+    },
+    Flatten {
+        axis: i64,
+    },
+    Expand,
+    Squeeze {
+        axes: Option<Vec<i64>>,
+        insert: bool,
+        input_axes: bool,
+    },
+    Transpose {
+        perm: Option<Vec<i64>>,
+    },
     Reduce {
         kind: Reduction,
         axes: Vec<i64>,
@@ -220,6 +240,11 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Shape" if version >= 15 => &["start", "end"],
+            "Reshape" if version >= 14 => &["allowzero"],
+            "Squeeze" | "Unsqueeze" if version < 13 => &["axes"],
+            "Transpose" => &["perm"],
+            "Flatten" => &["axis"],
             s if s.starts_with("Reduce") => {
                 if version >= if s == "ReduceSum" { 13 } else { 18 } {
                     &["keepdims", "noop_with_empty_axes"]
@@ -265,6 +290,26 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Shape" => Op::Shape {
+                start: attr(n, "start", 2)?.map_or(0, |a| a.i),
+                end: attr(n, "end", 2)?.map_or(i64::MAX, |a| a.i),
+            },
+            "Size" => Op::Size,
+            "Expand" => Op::Expand,
+            "Reshape" if version >= 5 => Op::Reshape {
+                allow_zero: attr(n, "allowzero", 2)?.is_some_and(|a| a.i != 0),
+            },
+            "Flatten" => Op::Flatten {
+                axis: attr(n, "axis", 2)?.map_or(1, |a| a.i),
+            },
+            "Squeeze" | "Unsqueeze" => Op::Squeeze {
+                axes: attr(n, "axes", 7)?.map(|a| a.ints.clone()),
+                insert: n.op == "Unsqueeze",
+                input_axes: version >= 13,
+            },
+            "Transpose" => Op::Transpose {
+                perm: attr(n, "perm", 7)?.map(|a| a.ints.clone()),
+            },
             "Softmax" | "LogSoftmax" => Op::Softmax {
                 axis: attr(n, "axis", 2)?.map_or(if version < 13 { 1 } else { -1 }, |a| a.i),
                 log: n.op == "LogSoftmax",
@@ -363,6 +408,10 @@ impl Instruction {
             Op::Reduce {
                 input_axes: true,
                 ..
+            } | Op::Squeeze {
+                insert: false,
+                input_axes: true,
+                ..
             }
         ) && inputs.len() == 2
             && inputs[1].is_empty()
@@ -370,6 +419,18 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Reshape { .. }
+            | Op::Expand
+            | Op::Squeeze {
+                input_axes: true,
+                insert: true,
+                ..
+            } => 2..=2,
+            Op::Squeeze {
+                input_axes: true,
+                insert: false,
+                ..
+            } => 1..=2,
             Op::Constant(_) => 0..=0,
             Op::Binary(_) | Op::Compare(_) | Op::Logical(_) => 2..=2,
             Op::Reduce {
