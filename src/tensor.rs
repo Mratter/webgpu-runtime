@@ -109,6 +109,23 @@ fn raw_values<const N: usize, T>(
 }
 
 impl Tensor {
+    pub fn to_proto(&self) -> TensorProto {
+        let raw = match &self.data {
+            Data::F32(v) => v.iter().flat_map(|x| x.to_le_bytes()).collect(),
+            Data::F64(v) => v.iter().flat_map(|x| x.to_le_bytes()).collect(),
+            Data::F16(v) => v.iter().flat_map(|x| x.to_le_bytes()).collect(),
+            Data::I32(v) => v.iter().flat_map(|x| x.to_le_bytes()).collect(),
+            Data::I64(v) => v.iter().flat_map(|x| x.to_le_bytes()).collect(),
+            Data::Bool(v) => v.iter().map(|&x| u8::from(x)).collect(),
+        };
+        TensorProto {
+            dtype: self.data.dtype(),
+            dims: self.shape.iter().map(|&d| d as i64).collect(),
+            raw: Some(raw),
+            ..Default::default()
+        }
+    }
+
     pub fn decode(p: &TensorProto) -> Result<Self> {
         if p.location != 0 {
             return Err(Error::Unsupported("external tensor data".into()));

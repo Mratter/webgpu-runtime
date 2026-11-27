@@ -1,0 +1,18 @@
+{
+  "resnet50/resnet50-v1-12.onnx": {
+    "url": "https://huggingface.co/onnxmodelzoo/resnet50-v1-12/resolve/1f95315d8bd3b3ca2ceabe54d274e0cdf5a83bbe/resnet50-v1-12.onnx",
+    "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526"
+  },
+  "gpt2/model.onnx": {
+    "url": "https://huggingface.co/onnx-community/gpt2-ONNX/resolve/1975fb9b4a2a92bd99f457407337ee25ab6cfde0/onnx/model.onnx",
+    "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d"
+  },
+  "whisper-tiny/encoder_model.onnx": {
+    "url": "https://huggingface.co/Xenova/whisper-tiny/resolve/5332fcc35e32a33b86612b9a57a89be7906102b1/onnx/encoder_model.onnx",
+    "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e"
+  },
+  "whisper-tiny/decoder_model.onnx": {
+    "url": "https://huggingface.co/Xenova/whisper-tiny/resolve/5332fcc35e32a33b86612b9a57a89be7906102b1/onnx/decoder_model.onnx",
+    "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f"
+  }
+}

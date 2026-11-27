@@ -8,6 +8,7 @@ use std::{
     path::{Path, PathBuf},
 };
 use tensor_runtime::{
+    gpu::Gpu,
     ir::Program,
     onnx::{Model, TensorProto},
     tensor::{Data, Tensor},
@@ -28,6 +29,7 @@ struct Case {
     name: String,
     operators: BTreeSet<String>,
     cpu: Outcome,
+    webgpu: Outcome,
 }
 
 fn directories(dir: &Path) -> Result<Vec<PathBuf>> {
@@ -85,7 +87,7 @@ fn fixture(set: &Path, prefix: &str, i: usize) -> Result<Tensor> {
     Ok(Tensor::decode(&TensorProto::decode(&fs::read(path)?[..])?)?)
 }
 
-fn evaluate(model: &Model, dir: &Path) -> Result<Outcome> {
+fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
     let program = Program::load(model)?;
     let sets = directories(dir)?;
     if sets.is_empty() || program.output_names().is_empty() {
@@ -99,7 +101,11 @@ fn evaluate(model: &Model, dir: &Path) -> Result<Outcome> {
         let inputs = (0..program.input_names().len())
             .map(|i| fixture(&set, "input", i))
             .collect::<Result<_>>()?;
-        let outputs = program.run(inputs)?;
+        let outputs = if let Some(g) = gpu {
+            pollster::block_on(g.run(&program, inputs))?
+        } else {
+            program.run(inputs)?
+        };
         if outputs.len() != program.output_names().len() {
             return Err("output count mismatch".into());
         }
@@ -116,22 +122,33 @@ fn evaluate(model: &Model, dir: &Path) -> Result<Outcome> {
     Ok(Outcome::Passed)
 }
 
-fn run_case(dir: &Path) -> Case {
+fn outcome(result: Result<Outcome>) -> Outcome {
+    result.unwrap_or_else(|err| match err.downcast_ref::<tensor_runtime::Error>() {
+        Some(tensor_runtime::Error::Unsupported(reason)) => Outcome::Unsupported(reason.clone()),
+        _ => Outcome::Failed(err.to_string()),
+    })
+}
+
+fn run_case(dir: &Path, gpu: Option<&Gpu>) -> Case {
     let mut operators = BTreeSet::new();
-    let mut run = || -> Result<Outcome> {
+    let model = (|| -> Result<Model> {
         let model = Model::decode(&fs::read(dir.join("model.onnx"))?[..])?;
         let graph = model.graph.as_ref().ok_or("missing graph")?;
         operators.extend(graph.nodes.iter().map(|node| node.operator()));
-        evaluate(&model, dir)
+        Ok(model)
+    })();
+    let run = |backend| match &model {
+        Ok(m) => outcome(evaluate(m, dir, backend)),
+        Err(e) => Outcome::Failed(e.to_string()),
     };
-    let cpu = run().unwrap_or_else(|err| match err.downcast_ref::<tensor_runtime::Error>() {
-        Some(tensor_runtime::Error::Unsupported(reason)) => Outcome::Unsupported(reason.clone()),
-        _ => Outcome::Failed(err.to_string()),
-    });
     Case {
         name: dir.file_name().unwrap().to_string_lossy().into_owned(),
         operators,
-        cpu,
+        cpu: run(None),
+        webgpu: gpu.map_or_else(
+            || Outcome::Unsupported("adapter unavailable".into()),
+            |g| run(Some(g)),
+        ),
     }
 }
 
@@ -143,13 +160,13 @@ struct Counts {
     failed: usize,
 }
 
-fn summarize(cases: &[Case]) -> Counts {
+fn summarize(cases: &[Case], gpu: bool) -> Counts {
     let mut counts = Counts {
         total: cases.len(),
         ..Counts::default()
     };
     for case in cases {
-        match case.cpu {
+        match if gpu { &case.webgpu } else { &case.cpu } {
             Outcome::Passed => counts.passed += 1,
             Outcome::Unsupported(_) => counts.unsupported += 1,
             Outcome::Failed(_) => counts.failed += 1,
@@ -165,14 +182,17 @@ fn main() -> Result<()> {
     }
     let suite = Path::new(&args[0]);
     let results = Path::new(&args[1]);
+    let gpu = pollster::block_on(Gpu::new())?;
+    eprintln!("WebGPU adapter: {}", gpu.adapter);
     let cases: Vec<_> = directories(suite)?
         .iter()
-        .map(|dir| run_case(dir))
+        .map(|dir| run_case(dir, Some(&gpu)))
         .collect();
     if cases.is_empty() {
         return Err("empty node suite".into());
     }
-    let cpu = summarize(&cases);
+    let cpu = summarize(&cases, false);
+    let webgpu = summarize(&cases, true);
     let pin: serde_json::Value = serde_json::from_str(include_str!("../../scripts/onnx.json"))?;
     let mut limited = BTreeMap::<&str, usize>::new();
     for case in &cases {
@@ -184,11 +204,18 @@ fn main() -> Result<()> {
     }
 
     let table = format!(
-        "| Backend | Passed | Total | Unsupported | Failed |\n|---|---:|---:|---:|---:|\n| CPU | {} | {} | {} | {} |\n| WebGPU (unimplemented) | 0 | {} | {} | 0 |\n",
-        cpu.passed, cpu.total, cpu.unsupported, cpu.failed, cpu.total, cpu.total
+        "| Backend | Passed | Total | Unsupported | Failed |\n|---|---:|---:|---:|---:|\n| CPU | {} | {} | {} | {} |\n| WebGPU | {} | {} | {} | {} |\n",
+        cpu.passed,
+        cpu.total,
+        cpu.unsupported,
+        cpu.failed,
+        webgpu.passed,
+        webgpu.total,
+        webgpu.unsupported,
+        webgpu.failed
     );
     let report = serde_json::json!({"suite": pin, "cpu": cpu, "float_comparison":{"atol":ATOL,"rtol":RTOL,"equal_nan":true},
-        "webgpu": {"state": "unimplemented", "passed": 0, "total": cpu.total, "unsupported": cpu.total, "failed": 0},
+        "webgpu": webgpu,"adapter":gpu.adapter,
         "operators_in_unsupported_cpu_cases": limited, "cases": cases});
     fs::create_dir_all(results)?;
     fs::write(
@@ -197,8 +224,8 @@ fn main() -> Result<()> {
     )?;
     fs::write(results.join("summary.md"), &table)?;
     print!("{table}");
-    if cpu.failed > 0 {
-        return Err("some CPU cases failed".into());
+    if cpu.failed + webgpu.failed > 0 {
+        return Err("some conformance cases failed".into());
     }
     Ok(())
 }
@@ -268,9 +295,9 @@ fn a_mismatch_in_the_last_dataset_and_output_fails_the_case() -> Result<()> {
             fs::write(set.join(name), scalar(i))?;
         }
     }
-    let before = run_case(&case);
+    let before = run_case(&case, None);
     fs::write(case.join("test_data_set_1/output_1.pb"), scalar(42))?;
-    let after = run_case(&case);
+    let after = run_case(&case, None);
     fs::remove_dir_all(&case)?;
     assert!(matches!(before.cpu, Outcome::Passed));
     assert!(
@@ -290,7 +317,8 @@ fn unsupported_cases_stay_in_the_denominator() {
         name: String::new(),
         operators: BTreeSet::new(),
         cpu,
+        webgpu: Outcome::Passed,
     });
-    let c = summarize(&cases);
+    let c = summarize(&cases, false);
     assert_eq!((c.total, c.passed, c.unsupported, c.failed), (3, 1, 1, 1));
 }

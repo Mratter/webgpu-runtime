@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONNX on WebGPU</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;max-width:44rem;margin:8vh auto;padding:0 1.5rem;color:#192537;background:#f6f8fa}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05}
+button{font:inherit;background:#124e5a;color:white;border:0;border-radius:.35rem;padding:.55rem 1rem;cursor:pointer}
+button:disabled{opacity:.6}pre{white-space:pre-wrap;overflow-wrap:anywhere}output{display:block;margin:1rem 0}
+</style>
+<main>
+<h1>ONNX on WebGPU</h1>
+<p>Run the official two-dimensional MatMul node test on this browser’s GPU.</p>
+<button id="run">Run matrix product</button>
+<output id="status" role="status">Ready</output><pre id="values"></pre>
+</main>
+<script type="module">
+import init,{BrowserRuntime,preview} from './pkg/tensor_runtime.js';
+const button=document.querySelector('#run'), status=document.querySelector('#status'), values=document.querySelector('#values');
+let runtime;
+async function bytes(name) {
+    const res=await fetch('./fixtures/'+name);
+    if (!res.ok) throw Error(name+' returned '+res.status);
+    return new Uint8Array(await res.arrayBuffer());
+}
+button.onclick=async()=>{
+    button.disabled=true; status.textContent='Running'; values.textContent='';
+    try {
+        await init(); runtime ??= await BrowserRuntime.open();
+        const [model,...inputs]=await Promise.all(['model.onnx','input_0.pb','input_1.pb'].map(bytes));
+        const [output]=await runtime.run(model,inputs);
+        values.textContent=preview(output);
+        status.textContent='Completed on '+runtime.adapter;
+    } catch(e) { status.textContent='Failed: '+e.message; }
+    finally { button.disabled=false; }
+};
+</script>
+</html>
