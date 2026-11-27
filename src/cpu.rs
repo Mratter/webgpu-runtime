@@ -56,8 +56,22 @@ impl Program {
         }
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
-            let value = evaluate(&n.op, &args)?;
-            values.insert(n.output.clone(), value);
+            let outputs = match n.op {
+                Op::LayerNorm { axis, epsilon, rms } => {
+                    crate::normalize::layer(&args, axis, epsilon, rms, n.outputs.len())?
+                }
+                Op::BatchNorm {
+                    epsilon,
+                    momentum,
+                    train,
+                } => crate::normalize::batch(&args, epsilon, momentum, train)?,
+                _ => vec![evaluate(&n.op, &args)?],
+            };
+            for (name, tensor) in n.outputs.iter().zip(outputs) {
+                if !name.is_empty() {
+                    values.insert(name.clone(), tensor);
+                }
+            }
         }
         Ok(self
             .outputs

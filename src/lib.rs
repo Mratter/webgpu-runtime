@@ -2,6 +2,7 @@ mod conv;
 pub mod cpu;
 pub mod ir;
 pub mod matrix;
+mod normalize;
 pub mod onnx;
 pub mod reduce;
 pub mod shape;

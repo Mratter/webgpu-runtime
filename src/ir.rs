@@ -171,6 +171,16 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    LayerNorm {
+        axis: i64,
+        epsilon: f32,
+        rms: bool,
+    },
+    BatchNorm {
+        epsilon: f32,
+        momentum: f32,
+        train: bool,
+    },
     Where,
     Slice {
         has_axes: bool,
@@ -237,7 +247,7 @@ pub enum Op {
 pub struct Instruction {
     pub op: Op,
     pub inputs: Vec<String>,
-    pub output: String,
+    pub outputs: Vec<String>,
 }
 pub struct Program {
     pub(crate) inputs: Vec<String>,
@@ -284,6 +294,9 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "LayerNormalization" | "RMSNormalization" => &["axis", "epsilon", "stash_type"],
+            "BatchNormalization" if version >= 14 => &["epsilon", "momentum", "training_mode"],
+            "BatchNormalization" if version >= 9 => &["epsilon", "momentum"],
             "ConstantOfShape" => &["value"],
             "Cast" => &["to", "saturate"],
             "CastLike" => &["saturate"],
@@ -357,6 +370,28 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "LayerNormalization" | "RMSNormalization" => {
+                if attr(n, "stash_type", 2)?.is_some_and(|a| a.i != 1) {
+                    return Err(Error::Unsupported(format!("{} non-float stash_type", n.op)));
+                }
+                Op::LayerNorm {
+                    axis: attr(n, "axis", 2)?.map_or(-1, |a| a.i),
+                    epsilon: attr(n, "epsilon", 1)?.map_or(1e-5, |a| a.f),
+                    rms: n.op == "RMSNormalization",
+                }
+            }
+            "BatchNormalization" if version >= 9 => {
+                if version < 14 && n.outputs.len() > 1 {
+                    return Err(Error::Unsupported(
+                        "legacy BatchNormalization training outputs".into(),
+                    ));
+                }
+                Op::BatchNorm {
+                    epsilon: attr(n, "epsilon", 1)?.map_or(1e-5, |a| a.f),
+                    momentum: attr(n, "momentum", 1)?.map_or(0.9, |a| a.f),
+                    train: attr(n, "training_mode", 2)?.is_some_and(|a| a.i != 0),
+                }
+            }
             "Where" => Op::Where,
             "Slice" if version >= 10 => {
                 if !(3..=5).contains(&n.inputs.len()) {
@@ -526,7 +561,11 @@ impl Instruction {
             }
             inputs.retain(|s| !s.is_empty());
         }
-        if matches!(op, Op::Gemm { .. } | Op::Conv(_)) && inputs.len() == 3 && inputs[2].is_empty()
+        if matches!(
+            op,
+            Op::Gemm { .. } | Op::Conv(_) | Op::LayerNorm { rms: false, .. }
+        ) && inputs.len() == 3
+            && inputs[2].is_empty()
         {
             inputs.pop();
         }
@@ -546,6 +585,9 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::LayerNorm { rms: true, .. } => 2..=2,
+            Op::LayerNorm { rms: false, .. } => 2..=3,
+            Op::BatchNorm { .. } => 5..=5,
             Op::Where => 3..=3,
             Op::Slice { .. } => 3..=5,
             Op::CastLike | Op::Gather { .. } => 2..=2,
@@ -571,13 +613,21 @@ impl Instruction {
             } => 1..=2,
             _ => 1..=1,
         };
-        if !arity.contains(&inputs.len()) || n.outputs.len() != 1 || n.outputs[0].is_empty() {
+        let output_arity = match op {
+            Op::LayerNorm { rms: false, .. } => 1..=3,
+            Op::BatchNorm { train: true, .. } => 3..=3,
+            _ => 1..=1,
+        };
+        if !arity.contains(&inputs.len())
+            || !output_arity.contains(&n.outputs.len())
+            || n.outputs[0].is_empty()
+        {
             return Err(Error::Invalid(format!("{} arity", n.op)));
         }
         Ok(Self {
             op,
             inputs,
-            output: n.outputs[0].clone(),
+            outputs: n.outputs.clone(),
         })
     }
 }
@@ -633,10 +683,15 @@ impl Program {
             return Err(Error::Invalid("duplicate graph input".into()));
         }
         for n in &instructions {
-            if n.inputs.iter().any(|name| !names.contains(name)) || !names.insert(&n.output) {
+            if n.inputs.iter().any(|name| !names.contains(name))
+                || n.outputs
+                    .iter()
+                    .filter(|s| !s.is_empty())
+                    .any(|s| !names.insert(s))
+            {
                 return Err(Error::Invalid(format!(
                     "invalid graph edges at {}",
-                    n.output
+                    n.outputs[0]
                 )));
             }
         }

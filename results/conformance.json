@@ -2927,8 +2927,7 @@
     },
     {
       "cpu": {
-        "reason": "BatchNormalization attribute epsilon",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_batchnorm_epsilon",
       "operators": [
@@ -2937,8 +2936,7 @@
     },
     {
       "cpu": {
-        "reason": "BatchNormalization attribute epsilon",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_batchnorm_epsilon_training_mode",
       "operators": [
@@ -2947,8 +2945,7 @@
     },
     {
       "cpu": {
-        "reason": "BatchNormalization",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_batchnorm_example",
       "operators": [
@@ -2957,8 +2954,7 @@
     },
     {
       "cpu": {
-        "reason": "BatchNormalization attribute training_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_batchnorm_example_training_mode",
       "operators": [
@@ -7091,8 +7087,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis0",
       "operators": [
@@ -7151,8 +7146,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis1",
       "operators": [
@@ -7211,8 +7205,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_1",
       "operators": [
@@ -7273,8 +7266,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_2d_axis_negative_2",
       "operators": [
@@ -7335,8 +7327,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis0_epsilon",
       "operators": [
@@ -7395,8 +7386,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis1_epsilon",
       "operators": [
@@ -7455,8 +7445,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis2_epsilon",
       "operators": [
@@ -7515,8 +7504,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_1_epsilon",
       "operators": [
@@ -7577,8 +7565,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_2_epsilon",
       "operators": [
@@ -7639,8 +7626,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_3d_axis_negative_3_epsilon",
       "operators": [
@@ -7701,8 +7687,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis0",
       "operators": [
@@ -7761,8 +7746,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis1",
       "operators": [
@@ -7821,8 +7805,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis2",
       "operators": [
@@ -7881,8 +7864,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis3",
       "operators": [
@@ -7941,8 +7923,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_1",
       "operators": [
@@ -8003,8 +7984,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_2",
       "operators": [
@@ -8065,8 +8045,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_3",
       "operators": [
@@ -8127,8 +8106,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_4d_axis_negative_4",
       "operators": [
@@ -8189,8 +8167,7 @@
     },
     {
       "cpu": {
-        "reason": "LayerNormalization",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_layer_normalization_default_axis",
       "operators": [
@@ -12804,8 +12781,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_2d_axis0",
       "operators": [
@@ -12834,8 +12810,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_2d_axis1",
       "operators": [
@@ -12864,8 +12839,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_2d_axis_negative_1",
       "operators": [
@@ -12893,8 +12867,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_2d_axis_negative_2",
       "operators": [
@@ -12922,8 +12895,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis0_epsilon",
       "operators": [
@@ -12952,8 +12924,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis1_epsilon",
       "operators": [
@@ -12982,8 +12953,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis2_epsilon",
       "operators": [
@@ -13012,8 +12982,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis_negative_1_epsilon",
       "operators": [
@@ -13041,8 +13010,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis_negative_2_epsilon",
       "operators": [
@@ -13070,8 +13038,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_3d_axis_negative_3_epsilon",
       "operators": [
@@ -13099,8 +13066,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis0",
       "operators": [
@@ -13129,8 +13095,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis1",
       "operators": [
@@ -13159,8 +13124,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis2",
       "operators": [
@@ -13189,8 +13153,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis3",
       "operators": [
@@ -13219,8 +13182,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis_negative_1",
       "operators": [
@@ -13248,8 +13210,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis_negative_2",
       "operators": [
@@ -13277,8 +13238,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis_negative_3",
       "operators": [
@@ -13306,8 +13266,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_4d_axis_negative_4",
       "operators": [
@@ -13335,8 +13294,7 @@
     },
     {
       "cpu": {
-        "reason": "RMSNormalization",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_rms_normalization_default_axis",
       "operators": [
@@ -16895,9 +16853,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 425,
+    "passed": 467,
     "total": 1450,
-    "unsupported": 1025
+    "unsupported": 983
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -16912,7 +16870,6 @@
     "ArgMin": 16,
     "Attention": 47,
     "AveragePool": 20,
-    "BatchNormalization": 4,
     "Bernoulli": 3,
     "BitShift": 8,
     "BitwiseAnd": 4,
@@ -16970,7 +16927,6 @@
     "IsNaN": 1,
     "LRN": 2,
     "LSTM": 4,
-    "LayerNormalization": 19,
     "Less": 2,
     "Log": 9,
     "LogSoftmax": 34,
@@ -17001,7 +16957,6 @@
     "QLinearConv": 1,
     "QLinearMatMul": 8,
     "QuantizeLinear": 14,
-    "RMSNormalization": 19,
     "RNN": 4,
     "RandomUniformLike": 3,
     "Range": 31,
