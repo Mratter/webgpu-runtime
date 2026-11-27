@@ -24,6 +24,40 @@ impl Program {
     }
 }
 
+fn select_where(condition: &Tensor, yes: &Tensor, no: &Tensor) -> Result<Tensor> {
+    let Data::Bool(flags) = &condition.data else {
+        return Err(Error::Invalid("Where requires a boolean condition".into()));
+    };
+    let shape = broadcast(&broadcast(&condition.shape, &yes.shape)?, &no.shape)?;
+    let sc = broadcast_strides(&condition.shape, &shape)?;
+    let sy = broadcast_strides(&yes.shape, &shape)?;
+    let sn = broadcast_strides(&no.shape, &shape)?;
+    let choices = (0..volume(&shape)?).map(|i| {
+        let take_yes = flags[offset(i, &shape, &sc)];
+        (
+            take_yes,
+            offset(i, &shape, if take_yes { &sy } else { &sn }),
+        )
+    });
+    fn choose<T: Copy>(
+        choices: impl Iterator<Item = (bool, usize)>,
+        yes: &[T],
+        no: &[T],
+    ) -> Vec<T> {
+        choices
+            .map(|(take_yes, i)| if take_yes { yes[i] } else { no[i] })
+            .collect()
+    }
+    let data = match (&yes.data, &no.data) {
+        (Data::F32(a), Data::F32(b)) => Data::F32(choose(choices, a, b)),
+        (Data::I32(a), Data::I32(b)) => Data::I32(choose(choices, a, b)),
+        (Data::I64(a), Data::I64(b)) => Data::I64(choose(choices, a, b)),
+        (Data::Bool(a), Data::Bool(b)) => Data::Bool(choose(choices, a, b)),
+        _ => return Err(Error::Invalid("Where branch types differ".into())),
+    };
+    Ok(Tensor { shape, data })
+}
+
 fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
     if let Op::Constant(t) = op {
         return Ok(t.clone());
@@ -34,6 +68,21 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Where => return select_where(a, args[1], args[2]),
+        Op::Slice {
+            has_axes,
+            has_steps,
+        } => return crate::slice::slice(args, *has_axes, *has_steps),
+        Op::ConstantOfShape(fill) => {
+            let shape = crate::shape::int_vector(a)?
+                .iter()
+                .map(|&d| {
+                    usize::try_from(d).map_err(|_| Error::Invalid("invalid fill shape".into()))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let data = fill.data.select(std::iter::repeat_n(0, volume(&shape)?));
+            return Ok(Tensor { shape, data });
+        }
         Op::Cast(to) => {
             return Ok(Tensor {
                 shape: a.shape.clone(),

@@ -171,6 +171,12 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Where,
+    Slice {
+        has_axes: bool,
+        has_steps: bool,
+    },
+    ConstantOfShape(Tensor),
     Cast(i64),
     CastLike,
     Concat(i64),
@@ -277,6 +283,7 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "ConstantOfShape" => &["value"],
             "Cast" => &["to", "saturate"],
             "CastLike" => &["saturate"],
             "Concat" | "Gather" | "GatherElements" => &["axis"],
@@ -349,6 +356,37 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Where" => Op::Where,
+            "Slice" if version >= 10 => {
+                if !(3..=5).contains(&n.inputs.len()) {
+                    return Err(Error::Invalid("Slice input count".into()));
+                }
+                Op::Slice {
+                    has_axes: n.inputs.get(3).is_some_and(|s| !s.is_empty()),
+                    has_steps: n.inputs.get(4).is_some_and(|s| !s.is_empty()),
+                }
+            }
+            "ConstantOfShape" => {
+                let fill = if let Some(a) = attr(n, "value", 4)? {
+                    let t = Tensor::decode(
+                        a.tensor
+                            .as_ref()
+                            .ok_or_else(|| Error::Invalid("missing fill tensor".into()))?,
+                    )?;
+                    if t.shape != [1] {
+                        return Err(Error::Invalid(
+                            "ConstantOfShape value requires shape [1]".into(),
+                        ));
+                    }
+                    t
+                } else {
+                    Tensor {
+                        shape: vec![1],
+                        data: crate::tensor::Data::F32(vec![0.0]),
+                    }
+                };
+                Op::ConstantOfShape(fill)
+            }
             "Cast" => Op::Cast(
                 attr(n, "to", 2)?
                     .ok_or_else(|| Error::Invalid("missing Cast target".into()))?
@@ -481,6 +519,12 @@ impl Instruction {
             )));
         }
         let mut inputs = n.inputs.clone();
+        if matches!(op, Op::Slice { .. }) {
+            if inputs[..3].iter().any(String::is_empty) {
+                return Err(Error::Invalid("missing Slice input".into()));
+            }
+            inputs.retain(|s| !s.is_empty());
+        }
         if matches!(op, Op::Gemm { .. } | Op::Conv(_)) && inputs.len() == 3 && inputs[2].is_empty()
         {
             inputs.pop();
@@ -501,6 +545,8 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Where => 3..=3,
+            Op::Slice { .. } => 3..=5,
             Op::CastLike | Op::Gather { .. } => 2..=2,
             Op::Concat(_) => 1..=usize::MAX,
             Op::MatMul => 2..=2,

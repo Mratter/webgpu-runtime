@@ -5,6 +5,7 @@ pub mod matrix;
 pub mod onnx;
 pub mod reduce;
 pub mod shape;
+mod slice;
 pub mod tensor;
 
 #[derive(Debug)]
