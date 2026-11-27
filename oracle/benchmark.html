@@ -4,7 +4,7 @@ const bytes=async path=>{
     const res=await fetch(path);if(!res.ok)throw Error(path+' '+res.status);
     return new Uint8Array(await res.arrayBuffer());
 };
-window.measure=async({key,backend,meta,repeat})=>{
+window.measure=async({key,backend,meta,repeat,warmups})=>{
     let run,close,version;
     const graph=await bytes('/models/'+key);
     if(backend==='runtime'){
@@ -29,10 +29,10 @@ window.measure=async({key,backend,meta,repeat})=>{
         close=()=>session.release();version=ort.env.versions.web;
     }
     let last;const samples=[];
-    for(let i=0;i<=repeat;i++){
+    for(let i=0;i<repeat+warmups;i++){
         last=null;
         const start=performance.now();last=await run();
-        const ms=performance.now()-start;if(i>0)samples.push(ms);
+        const ms=performance.now()-start;if(i>=warmups)samples.push(ms);
     }
     const comparisons=[];
     for(const [i,t] of meta.outputs.entries()){

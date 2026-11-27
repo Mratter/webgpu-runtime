@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from benchmark import ROOT, PINS, ATOL, RTOL, REPEAT, native, prepare
+from benchmark import ROOT, PINS, ATOL, RTOL, REPEAT, WARMUPS, native, prepare
 
 records = []
 variants = ["all", "no-fusion", "hold-buffers"]
@@ -19,7 +19,7 @@ for index, key in enumerate(PINS):
         except Exception as exc:
             result = dict(passed=False, reason=str(exc))
         result.update(model=key, sha256=PINS[key]["sha256"], variant=variant,
-                      warmups=1, repeats=REPEAT, atol=ATOL, rtol=RTOL)
+                      warmups=WARMUPS, repeats=REPEAT, atol=ATOL, rtol=RTOL)
         records.append(result)
         print(key, variant, result["passed"], result.get("median_ms"), flush=True)
 (ROOT / "results/model-passes.json").write_text(json.dumps(records, indent=2) + "\n")

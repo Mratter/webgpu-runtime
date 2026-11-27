@@ -22,7 +22,8 @@ from models import ROOT, PINS, ATOL, RTOL, inputs_for
 sys.path.insert(0, str(ROOT / "scripts"))
 from serve_web import WebHandler
 
-REPEAT = 3
+WARMUPS = 3
+REPEAT = 9
 
 
 def prepare(key, folder):
@@ -96,7 +97,7 @@ def browser(key, folder, meta, backend):
             page.wait_for_function("typeof window.measure==='function'")
             result = page.evaluate(
                 "args=>window.measure(args)",
-                dict(key=key, backend=backend, meta=meta, repeat=REPEAT),
+                dict(key=key, backend=backend, meta=meta, repeat=REPEAT, warmups=WARMUPS),
             )
             result["browser"] = edge.version
             return result
@@ -130,7 +131,8 @@ def native(key, folder, meta, backend, variant=None):
                     model,
                     folder,
                     out,
-                    str(REPEAT),
+                    # infer already discards its first warmup internally.
+                    str(REPEAT + WARMUPS - 1),
                     *([variant] if variant else []),
                 ],
                 text=True,
@@ -141,7 +143,7 @@ def native(key, folder, meta, backend, variant=None):
             for i in range(len(meta["outputs"]))
         ]
         result = dict(
-            milliseconds=[1000 * t for t in report["samples_seconds"]],
+            milliseconds=[1000 * t for t in report["samples_seconds"][WARMUPS - 1:]],
             adapter=report["adapter"],
         )
         if variant:
@@ -164,13 +166,13 @@ def native(key, folder, meta, backend, variant=None):
                 module, tuple(x.cuda() for x in host), check_trace=False, strict=False
             )
             samples = []
-            for i in range(REPEAT + 1):
+            for i in range(REPEAT + WARMUPS):
                 torch.cuda.synchronize()
                 start = time.perf_counter()
                 outputs = traced(*(x.cuda() for x in host))
                 actual = [v.cpu().numpy() for v in outputs]
                 torch.cuda.synchronize()
-                if i:
+                if i >= WARMUPS:
                     samples.append((time.perf_counter() - start) * 1000)
         result = dict(
             milliseconds=samples,
@@ -225,6 +227,8 @@ def main():
             meta = prepare(key, folder)
             run = browser if args.backend in ("runtime", "ort-webgpu") else native
             result = run(key, folder, meta, args.backend)
+            if len(result["milliseconds"]) != REPEAT:
+                raise ValueError("incorrect number of timed samples")
             result["median_ms"] = statistics.median(result["milliseconds"])
         except Exception as e:
             result = dict(passed=False, reason=str(e))
@@ -232,7 +236,7 @@ def main():
             model=key,
             sha256=PINS[key]["sha256"],
             machine=machine,
-            warmups=1,
+            warmups=WARMUPS,
             repeats=REPEAT,
             backend=args.backend,
             atol=ATOL,

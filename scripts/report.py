@@ -48,7 +48,8 @@ for title, local, other, judge in platforms:
     ]
     lines += ["", " · ".join(sources), ""]
 lines += ["## Optimization measurements", "",
-          "Each column adds one change to the preceding build. Cells are median milliseconds from the same host-input, host-output protocol. Timings on this shared machine can vary between runs.", ""]
+          "Each column adds one change to the preceding build. Each stage used one warmup and three timed calls with host inputs and outputs. Cells are median milliseconds. Timings on this shared machine can vary between runs.", ""]
+lines += ["Reproduce the columns with `oracle/benchmark.py runtime-native` and `oracle/benchmark.py runtime` after building the corresponding Rust and WASM revisions (`83d8854`, `ba453b9`, `dc24bef` and `666ac6e` in table order).", ""]
 stages = [("baseline","Original"),("weights","Resident weights"),("planned","Buffer reuse + command batching"),("blocked-matmul","4 × 4 matrix kernel")]
 for platform in ("native", "edge"):
     samples = []
@@ -81,6 +82,7 @@ if model_passes.exists():
         peaks = " / ".join(f"{r['peak_graph_bytes']/2**20:.1f}" if r["passed"] else "—" for r in (enabled,held))
         lines.append("| " + " | ".join([key,*times,calls,peaks]) + " |")
     lines += ["", "[Samples and output errors](results/model-passes.json) · [Pass experiment](oracle/pass_effects.py)", ""]
+protocol = json.loads((RESULTS / "speed-runtime-native.json").read_text())[0]
 compiler = json.loads((RESULTS / "compiler.json").read_text())
 lines += [
     "## Compiler passes",
@@ -106,7 +108,7 @@ lines += [
     "",
     "The model benchmark loads the pinned ONNX files and uses the seeded inputs from the model oracle. "
     "Whisper has separate encoder and decoder rows. The diffusion row is one conditional denoiser call. "
-    "Each backend warms up once, then times three calls with host inputs and all outputs returned to host memory. "
+    f"The latest comparison uses {protocol['warmups']} warmups and {protocol['repeats']} timed calls with host inputs and all outputs returned to host memory. "
     "Model download, parsing, reference execution and numerical comparison sit outside the timer.",
     "",
     "Edge uses the same installed browser for both engines. The runtime takes protobuf-encoded inputs through its WASM API. "
@@ -118,6 +120,8 @@ lines += [
     "They do not measure throughput under load, model quality, cold start, or how long autoregressive generation takes.",
     "",
     "Queue submission, buffer lifetime and compute pipelines follow the [WebGPU specification](https://www.w3.org/TR/2026/CRD-webgpu-20261116/).",
+    "",
+    "The [earlier three-sample comparison](results/short-run/) retains the original readings, including the long first timed calls in PyTorch CUDA.",
     "",
     "[Native harness](oracle/benchmark.py) · [Browser harness](oracle/benchmark.html) · [PyTorch graph](oracle/torch_graph.py) · [Report generator](scripts/report.py)",
 ]
