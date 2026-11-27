@@ -64,15 +64,34 @@ fn check(dir: &Path, gpu: Option<&Gpu>) -> Result<(usize, f64), Box<dyn Error>> 
 }
 fn main() -> Result<(), Box<dyn Error>> {
     let gpu = pollster::block_on(Gpu::new())?;
-    let mut dirs = fs::read_dir("data/gradients")?.collect::<Result<Vec<_>, _>>()?;
-    dirs.sort_by_key(|e| e.file_name());
+    #[derive(serde::Deserialize, serde::Serialize)]
+    struct Fixtures {
+        torch: String,
+        numpy: String,
+        seeds: Vec<u32>,
+        kinds: Vec<String>,
+    }
+    let manifest: Fixtures = serde_json::from_slice(&fs::read("data/gradients/manifest.json")?)?;
+    let mut cases = Vec::new();
+    for kind in &manifest.kinds {
+        if kind.is_empty() || !kind.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') {
+            return Err("invalid fixture name".into());
+        }
+        for seed in &manifest.seeds {
+            cases.push(format!("{kind}-{seed:02}"));
+        }
+    }
+    cases.sort();
+    if cases.windows(2).any(|w| w[0] == w[1]) {
+        return Err("duplicate gradient case".into());
+    }
     let mut results = Vec::new();
     let mut failed = 0;
-    for dir in dirs.into_iter().filter(|d| d.path().is_dir()) {
+    for case in cases {
+        let dir = Path::new("data/gradients").join(&case);
         for (name, g) in [("cpu", None), ("webgpu", Some(&gpu))] {
-            let mut record =
-                serde_json::json!({"case":dir.file_name().to_string_lossy(),"backend":name});
-            match check(&dir.path(), g) {
+            let mut record = serde_json::json!({"case":case,"backend":name});
+            match check(&dir, g) {
                 Ok((count, d)) => {
                     record["checked"] = count.into();
                     record["max_abs"] = d.into();
@@ -90,7 +109,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if results.is_empty() {
         return Err("no gradient fixtures".into());
     }
-    let report = serde_json::json!({"adapter":gpu.adapter,"atol":3e-5,"rtol":1e-4,"passed":results.len()-failed,"failed":failed,"cases":results});
+    let report = serde_json::json!({"adapter":gpu.adapter,"fixtures":manifest,"atol":3e-5,"rtol":1e-4,"passed":results.len()-failed,"failed":failed,"cases":results});
     fs::write(
         "results/gradients.json",
         serde_json::to_string_pretty(&report)? + "\n",

@@ -214,3 +214,28 @@ pub(crate) fn backward(
         data: Data::F32(dx),
     })
 }
+
+#[test]
+fn pooling_preserves_double_precision_and_half_indices() {
+    let spec = Conv {
+        kernel: Some(vec![2]),
+        ..Default::default()
+    };
+    let x = Tensor {
+        shape: vec![1, 1, 2],
+        data: Data::F64(vec![1., 1. + 1e-10]),
+    };
+    let outputs = pool(&x, &spec, false, false, false, false, false, false).unwrap();
+    let Data::F64(v) = &outputs[0].data else {
+        panic!("pool dtype")
+    };
+    assert!((v[0] - 1. - 5e-11).abs() < 1e-15);
+    let values = vec![half::f16::from_f32(-2.), half::f16::ONE];
+    let x = Tensor {
+        shape: vec![1, 1, 2],
+        data: Data::F16(values),
+    };
+    let outputs = pool(&x, &spec, true, false, false, false, false, true).unwrap();
+    assert_eq!(outputs[0].data, Data::F16(vec![half::f16::ONE]));
+    assert_eq!(outputs[1].data, Data::I64(vec![1]));
+}

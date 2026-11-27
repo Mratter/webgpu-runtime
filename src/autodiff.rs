@@ -208,8 +208,19 @@ impl Program {
         {
             return Err(Error::Invalid("incomplete forward shape map".into()));
         }
-        lower::lower(self, &mut shapes, &prefix)?;
-        for n in &self.instructions {
+        let mut replacements = lower::replacements(self, &mut shapes, &prefix)?;
+        let forward: Vec<_> = self
+            .instructions
+            .iter()
+            .enumerate()
+            .flat_map(|(i, n)| {
+                replacements
+                    .get(&i)
+                    .map(Vec::as_slice)
+                    .unwrap_or_else(|| std::slice::from_ref(n))
+            })
+            .collect();
+        for n in &forward {
             if n.inputs
                 .iter()
                 .enumerate()
@@ -233,7 +244,7 @@ impl Program {
             data: Data::F32(vec![1.; volume(shape(output)?)?]),
         });
         let mut grads = HashMap::from([(output.to_string(), seed)]);
-        for n in self.instructions.iter().rev() {
+        for n in forward.iter().rev() {
             if !n.outputs.iter().any(|o| grads.contains_key(o)) {
                 continue;
             }
@@ -876,9 +887,74 @@ impl Program {
             };
             outputs.push(grad);
         }
+        // Commit only after all gradient rules and shapes have been checked.
+        if !replacements.is_empty() {
+            for (i, n) in std::mem::take(&mut self.instructions)
+                .into_iter()
+                .enumerate()
+            {
+                if let Some(part) = replacements.remove(&i) {
+                    self.instructions.extend(part)
+                } else {
+                    self.instructions.push(n)
+                }
+            }
+        }
         self.outputs = outputs;
         self.instructions.extend(e.instructions);
         self.gradient_shapes = shapes;
         Ok(())
     }
+}
+
+#[test]
+fn failed_specialization_preserves_the_forward_graph() {
+    let tensor = |v: f32| Tensor {
+        shape: vec![1],
+        data: Data::F32(vec![v]),
+    };
+    let input = vec![
+        Tensor {
+            shape: vec![1, 1, 2],
+            data: Data::F32(vec![1., 2.]),
+        },
+        Tensor {
+            shape: vec![2],
+            data: Data::F32(vec![3., 4.]),
+        },
+    ];
+    let mut p = Program {
+        inputs: vec!["x".into(), "vector".into()],
+        outputs: vec!["y".into()],
+        declarations: vec![],
+        gradient_shapes: Shapes::new(),
+        initializers: HashMap::from([("w".into(), tensor(1.)), ("b".into(), tensor(0.))]),
+        instructions: vec![
+            Instruction {
+                op: Op::InstanceNorm(1e-5),
+                inputs: vec!["x".into(), "w".into(), "b".into()],
+                outputs: vec!["norm".into()],
+            },
+            Instruction {
+                op: Op::MatMul,
+                inputs: vec!["norm".into(), "vector".into()],
+                outputs: vec!["y".into()],
+            },
+        ],
+    };
+    let expected = p.run(input.clone()).unwrap();
+    let mut shapes = p.trace_shapes(input.clone()).unwrap();
+    shapes.insert("vector".into(), vec![]);
+    assert!(p.differentiate(shapes, "y", &["x".into()]).is_err());
+    assert!(matches!(
+        &p.instructions[..],
+        [
+            Instruction {
+                op: Op::InstanceNorm(_),
+                ..
+            },
+            _
+        ]
+    ));
+    assert_eq!(p.run(input).unwrap(), expected);
 }

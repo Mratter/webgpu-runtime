@@ -1,5 +1,6 @@
 """Generate deterministic vector-Jacobian products with PyTorch autograd."""
 
+import json
 from pathlib import Path
 import numpy as np
 import torch
@@ -508,4 +509,13 @@ if __name__ == "__main__":
     for kind in kinds:
         for seed in range(10):
             fixture(kind, seed)
+    manifest = {
+        "torch": torch.__version__,
+        "numpy": np.__version__,
+        "seeds": list(range(10)),
+        "kinds": kinds,
+    }
+    (ROOT / "data/gradients/manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n"
+    )
     print(f"Wrote {len(kinds) * 10} PyTorch gradient cases")

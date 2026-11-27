@@ -2,7 +2,11 @@ use super::*;
 use crate::loss::Aggregation;
 
 /// Expand composite training operators into differentiable primitives, including auxiliary outputs.
-pub(super) fn lower(program: &mut Program, shapes: &mut Shapes, prefix: &str) -> Result<()> {
+pub(super) fn replacements(
+    program: &Program,
+    shapes: &mut Shapes,
+    prefix: &str,
+) -> Result<HashMap<usize, Vec<Instruction>>> {
     let mut replacements = HashMap::new();
     let mut constants = HashMap::new();
     for (index, n) in program.instructions.iter().enumerate() {
@@ -237,15 +241,5 @@ pub(super) fn lower(program: &mut Program, shapes: &mut Shapes, prefix: &str) ->
         }
         replacements.insert(index, e.instructions);
     }
-    if !replacements.is_empty() {
-        let old = std::mem::take(&mut program.instructions);
-        for (i, n) in old.into_iter().enumerate() {
-            if let Some(part) = replacements.remove(&i) {
-                program.instructions.extend(part)
-            } else {
-                program.instructions.push(n)
-            }
-        }
-    }
-    Ok(())
+    Ok(replacements)
 }
