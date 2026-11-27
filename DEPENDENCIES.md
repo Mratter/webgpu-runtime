@@ -1,3 +1,5 @@
+Matplotlib renders the saved TinyLM loss and error curves in the Python oracle environment.
+
 Cargo.lock pins the Rust dependencies. Run `cargo tree --locked` to see which crate brings each one into the build.
 
 | Crates | Use |

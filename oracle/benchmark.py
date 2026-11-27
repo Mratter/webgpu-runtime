@@ -118,7 +118,7 @@ def validate(actual, expected, meta):
     return result
 
 
-def native(key, folder, meta, backend):
+def native(key, folder, meta, backend, variant=None):
     model = ROOT / "data/models" / key
     if backend == "runtime-native":
         out = folder / "run"
@@ -131,6 +131,7 @@ def native(key, folder, meta, backend):
                     folder,
                     out,
                     str(REPEAT),
+                    *([variant] if variant else []),
                 ],
                 text=True,
             )
@@ -143,6 +144,8 @@ def native(key, folder, meta, backend):
             milliseconds=[1000 * t for t in report["samples_seconds"]],
             adapter=report["adapter"],
         )
+        if variant:
+            result.update(report["graph_profile"])
     else:
         import torch
         from torch_graph import TorchGraph

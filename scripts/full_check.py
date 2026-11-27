@@ -50,6 +50,8 @@ if web:
     for name in ("gpt2", "whisper-tiny", "tinylm"):
         if name != "tinylm" or training:
             run(python, "oracle/demo.py", name)
+if web and training:
+    run(python, "oracle/plot_training.py")
 for backend in ("runtime-native", "pytorch-cuda", "runtime", "ort-webgpu"):
     if web or backend in ("runtime-native", "pytorch-cuda"):
         run(
@@ -57,6 +59,7 @@ for backend in ("runtime-native", "pytorch-cuda", "runtime", "ort-webgpu"):
             "oracle/benchmark.py",
             backend,
         )
+run(python, "oracle/pass_effects.py")
 run(sys.executable, "scripts/report.py")
 if failed:
     raise SystemExit("Failed checks\n" + "\n".join(failed))

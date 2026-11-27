@@ -47,6 +47,40 @@ for title, local, other, judge in platforms:
         if (RESULTS / f"speed-{b}.json").exists()
     ]
     lines += ["", " · ".join(sources), ""]
+lines += ["## Optimization measurements", "",
+          "Each column adds one change to the preceding build. Cells are median milliseconds from the same host-input, host-output protocol. Timings on this shared machine can vary between runs.", ""]
+stages = [("baseline","Original"),("weights","Resident weights"),("planned","Buffer reuse + command batching"),("blocked-matmul","4 × 4 matrix kernel")]
+for platform in ("native", "edge"):
+    samples = []
+    sources = []
+    for stem, title in stages:
+        file = f"{stem}-{platform}.json"
+        records = json.loads((RESULTS / file).read_text())
+        samples.append({r["model"]: r for r in records})
+        sources.append(f"[{title}](results/{file})")
+    lines += [f"### {platform.title()}", "", "| Graph | " + " | ".join(title for _,title in stages) + " |",
+              "|---|" + "---:|" * len(stages)]
+    for key, pin in pins.items():
+        rows = [stage[key] for stage in samples]
+        if any(r["sha256"] != pin["sha256"] for r in rows):
+            raise ValueError(f"model changed across stages: {key}")
+        cells = [f"{r['median_ms']:.2f}" if r["passed"] else "failed" for r in rows]
+        lines.append(f"| {key} | " + " | ".join(cells) + " |")
+    lines += ["", " · ".join(sources), ""]
+model_passes = RESULTS / "model-passes.json"
+if model_passes.exists():
+    lines += ["## Compiler passes on the model graphs", "",
+              "Native medians with resident weights. Each variant starts a fresh session. The separate memory probe counts distinct live graph buffers at each instruction. It excludes free pooled buffers and driver memory.", "",
+              "| Graph | All ms | Fusion off ms | Hold buffers ms | Dispatches, all / fusion off | Peak MiB, all / hold |",
+              "|---|---:|---:|---:|---:|---:|"]
+    variants = {(r["model"], r["variant"]): r for r in json.loads(model_passes.read_text())}
+    for key in pins:
+        enabled, unfused, held = (variants[key,v] for v in ("all","no-fusion","hold-buffers"))
+        times = [f"{r['median_ms']:.2f}" if r["passed"] else "failed" for r in (enabled,unfused,held)]
+        calls = " / ".join(str(r.get("dispatches","—")) for r in (enabled,unfused))
+        peaks = " / ".join(f"{r['peak_graph_bytes']/2**20:.1f}" if r["passed"] else "—" for r in (enabled,held))
+        lines.append("| " + " | ".join([key,*times,calls,peaks]) + " |")
+    lines += ["", "[Samples and output errors](results/model-passes.json) · [Pass experiment](oracle/pass_effects.py)", ""]
 compiler = json.loads((RESULTS / "compiler.json").read_text())
 lines += [
     "## Compiler passes",
@@ -78,10 +112,12 @@ lines += [
     "Edge uses the same installed browser for both engines. The runtime takes protobuf-encoded inputs through its WASM API. "
     "ONNX Runtime Web receives typed tensors with its WebGPU execution provider selected. Provider-level timing can include host operators. "
     "Native PyTorch traces the fixed inputs through PyTorch operations and keeps weights on the GPU. "
-    "The Rust executor uploads initializers on each call. The comparison measures those public execution paths, including transfer costs.",
+    "Both runtimes retain inference weights after warmup. Rust also recycles intermediate storage after its last graph use. The comparison measures those public execution paths, including transfer costs.",
     "",
     "The harness times one backend at a time on a shared machine. Other workloads can affect these short samples. Each row describes this GPU, model input and program version. "
     "They do not measure throughput under load, model quality, cold start, or how long autoregressive generation takes.",
+    "",
+    "Queue submission, buffer lifetime and compute pipelines follow the [WebGPU specification](https://www.w3.org/TR/2026/CRD-webgpu-20261116/).",
     "",
     "[Native harness](oracle/benchmark.py) · [Browser harness](oracle/benchmark.html) · [PyTorch graph](oracle/torch_graph.py) · [Report generator](scripts/report.py)",
 ]
@@ -149,13 +185,16 @@ headline.extend(
         "|---:|---:|---:|---:|",
     ]
 )
-for i, loss in enumerate(train["losses"]):
+for i in sorted({0, len(train["losses"]) // 2, len(train["losses"]) - 1}):
+    loss = train["losses"][i]
     cells = [
         f"{v[i]:.7f}" if i < len(v) else "missing"
         for v in (steps.get("losses", []), browser.get("losses", []))
     ]
     headline.append(f"| {i + 1} | {loss:.7f} | {cells[0]} | {cells[1]} |")
-headline += ["", "<!-- measured:end -->"]
+headline += ["", f"Each loss is checked with absolute tolerance {train['atol']:g} and relative tolerance {train['rtol']:g}.",
+             "", "![TinyLM losses and absolute differences per training step](results/tinylm-curves.png)",
+             "", "<!-- measured:end -->"]
 readme = ROOT / "README.md"
 body = readme.read_text(encoding="utf-8")
 start = "<!-- measured:start -->"

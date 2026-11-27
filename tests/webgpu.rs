@@ -130,3 +130,52 @@ fn resident_int32_outputs_survive_later_runs_and_bind_as_inputs() {
         assert_eq!(first.read(&gpu, "z").await.unwrap(), scalar(16_777_217));
     });
 }
+
+#[test]
+fn promoted_half_arithmetic_rounds_before_the_next_operator() {
+    let decl = |name: &str, dtype| Value {
+        name: name.into(),
+        ty: Some(ValueType {
+            tensor: Some(TensorType { dtype, shape: None }),
+        }),
+    };
+    let node = |op: &str, inputs: &[&str], output: &str| Node {
+        op: op.into(),
+        inputs: inputs.iter().map(|s| s.to_string()).collect(),
+        outputs: vec![output.into()],
+        ..Default::default()
+    };
+    let mut cast = node("Cast", &["difference"], "out");
+    cast.attrs.push(tensor_runtime::onnx::Attribute {
+        name: "to".into(),
+        kind: 2,
+        i: 1,
+        ..Default::default()
+    });
+    let model = Model {
+        graph: Some(Graph {
+            inputs: vec![decl("x", 10), decl("y", 10)],
+            outputs: vec![decl("out", 1)],
+            nodes: vec![
+                node("Add", &["x", "y"], "sum"),
+                node("Sub", &["sum", "x"], "difference"),
+                cast,
+            ],
+            ..Default::default()
+        }),
+        opsets: vec![Opset {
+            domain: String::new(),
+            version: 18,
+        }],
+    };
+    let p = Program::load(&model).unwrap();
+    let half = |v| Tensor {
+        shape: vec![],
+        data: Data::F16(vec![half::f16::from_f32(v)]),
+    };
+    let inputs = vec![half(2048.), half(1.)];
+    let expected = p.run(inputs.clone()).unwrap();
+    assert_eq!(expected[0].data, Data::F32(vec![0.]));
+    let gpu = pollster::block_on(Gpu::new()).unwrap();
+    assert_eq!(pollster::block_on(gpu.run(&p, inputs)).unwrap(), expected);
+}

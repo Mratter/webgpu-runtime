@@ -35,13 +35,19 @@ pub struct Gpu {
 
 /// An immutable inference graph and its device-local weights. Training uses a mutable Program.
 pub struct InferenceSession {
+    passes: Passes,
     program: Program,
     weights: Option<(wgpu::Device, HashMap<String, Value>)>,
 }
 
 impl InferenceSession {
     pub fn new(program: Program) -> Self {
+        Self::with_passes(program, Passes::default())
+    }
+
+    pub fn with_passes(program: Program, passes: Passes) -> Self {
         Self {
+            passes,
             program,
             weights: None,
         }
@@ -94,7 +100,7 @@ impl InferenceSession {
             gpu.submit(
                 &self.program,
                 inputs,
-                Passes::default(),
+                self.passes,
                 None,
                 None,
                 self.weights.as_ref().map(|(_, w)| w),

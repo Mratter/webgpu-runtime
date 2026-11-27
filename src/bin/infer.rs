@@ -1,7 +1,7 @@
 use prost::Message;
 use std::{env, fs, path::Path, time::Instant};
 use tensor_runtime::{
-    gpu::{Gpu, InferenceSession},
+    gpu::{Gpu, InferenceSession, Passes},
     ir::Program,
     onnx::{Model, TensorProto},
     tensor::Tensor,
@@ -9,9 +9,9 @@ use tensor_runtime::{
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = env::args_os().skip(1).collect::<Vec<_>>();
-    if !(4..=5).contains(&args.len()) {
+    if !(4..=6).contains(&args.len()) {
         return Err(
-            "usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY [TIMED_REPEATS]".into(),
+            "usage: infer cpu|webgpu MODEL INPUT_DIRECTORY OUTPUT_DIRECTORY [TIMED_REPEATS [all|no-fusion|hold-buffers]]".into(),
         );
     }
     let program = Program::load(&Model::decode(&fs::read(&args[1])?[..])?)?;
@@ -39,7 +39,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if repeats == Some(0) {
         return Err("repeat count must be positive".into());
     }
-    let mut session = InferenceSession::new(program);
+    let mut passes = Passes::default();
+    if let Some(variant) = args.get(5) {
+        if gpu.is_none() {
+            return Err("pass variants require WebGPU".into());
+        }
+        match variant.to_str() {
+            Some("all") => (),
+            Some("no-fusion") => passes.fuse = false,
+            Some("hold-buffers") => passes.lifetimes = false,
+            _ => return Err("unknown pass variant".into()),
+        }
+    }
+    let mut session = InferenceSession::with_passes(program, passes);
     let mut samples = Vec::new();
     let mut outputs = Vec::new();
     for i in 0..repeats.map_or(1, |n| n + 1) {
@@ -68,9 +80,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             t.to_proto().encode_to_vec(),
         )?;
     }
+    // Gather the logical peak separately so sampling does not affect timed calls.
+    let profile = if args.get(5).is_some() {
+        let g = gpu.as_ref().unwrap();
+        let dispatches = g.dispatch_count() / repeats.map_or(1, |n| n as u64 + 1);
+        let peak = pollster::block_on(g.peak_graph_bytes(session.program(), inputs, passes))?;
+        Some(serde_json::json!({"dispatches":dispatches,"peak_graph_bytes":peak}))
+    } else {
+        None
+    };
     println!(
         "{}",
-        serde_json::json!({"shapes_inferred":inferred.is_some(),"seconds":samples[0],"samples_seconds":samples,"adapter":gpu.map(|g|g.adapter)})
+        serde_json::json!({"shapes_inferred":inferred.is_some(),"seconds":samples[0],"samples_seconds":samples,"graph_profile":profile,"adapter":gpu.map(|g|g.adapter)})
     );
     Ok(())
 }
