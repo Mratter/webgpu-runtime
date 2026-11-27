@@ -55,9 +55,7 @@ pub(crate) fn execute(
             (10, 1) => Some("a0[i]"),
             (6, 9) => Some("select(0.,1.,a0[i]!=0)"),
             (10, 9) => Some("select(0.,1.,a0[i]!=0.)"),
-            (1 | 6 | 7 | 9, 10) => {
-                Some("unpack2x16float(pack2x16float(vec2<f32>(f32(a0[i]),0.))).x")
-            }
+            (1 | 6 | 7 | 9, 10) => Some("quantizeToF16(f32(a0[i]))"),
             _ => None,
         };
         if let Some(expr) = expr {
