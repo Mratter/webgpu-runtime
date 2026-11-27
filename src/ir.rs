@@ -171,6 +171,11 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Loss {
+        aggregate: crate::loss::Aggregation,
+        ignore: Option<i64>,
+        from_logits: bool,
+    },
     LayerNorm {
         axis: i64,
         epsilon: f32,
@@ -294,6 +299,9 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
+                &["reduction", "ignore_index"]
+            }
             "LayerNormalization" | "RMSNormalization" => &["axis", "epsilon", "stash_type"],
             "BatchNormalization" if version >= 14 => &["epsilon", "momentum", "training_mode"],
             "BatchNormalization" if version >= 9 => &["epsilon", "momentum"],
@@ -370,6 +378,23 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "NegativeLogLikelihoodLoss" | "SoftmaxCrossEntropyLoss" => {
+                use crate::loss::Aggregation;
+                let aggregate = match attr(n, "reduction", 3)?
+                    .map(|a| a.s.as_slice())
+                    .unwrap_or(b"mean")
+                {
+                    b"mean" => Aggregation::Mean,
+                    b"sum" => Aggregation::Sum,
+                    b"none" => Aggregation::None,
+                    _ => return Err(Error::Invalid("unknown loss reduction".into())),
+                };
+                Op::Loss {
+                    aggregate,
+                    ignore: attr(n, "ignore_index", 2)?.map(|a| a.i),
+                    from_logits: n.op == "SoftmaxCrossEntropyLoss",
+                }
+            }
             "LayerNormalization" | "RMSNormalization" => {
                 if attr(n, "stash_type", 2)?.is_some_and(|a| a.i != 1) {
                     return Err(Error::Unsupported(format!("{} non-float stash_type", n.op)));
@@ -563,7 +588,7 @@ impl Instruction {
         }
         if matches!(
             op,
-            Op::Gemm { .. } | Op::Conv(_) | Op::LayerNorm { rms: false, .. }
+            Op::Gemm { .. } | Op::Conv(_) | Op::LayerNorm { rms: false, .. } | Op::Loss { .. }
         ) && inputs.len() == 3
             && inputs[2].is_empty()
         {
@@ -585,6 +610,7 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::Loss { .. } => 2..=3,
             Op::LayerNorm { rms: true, .. } => 2..=2,
             Op::LayerNorm { rms: false, .. } => 2..=3,
             Op::BatchNorm { .. } => 5..=5,
@@ -614,6 +640,9 @@ impl Instruction {
             _ => 1..=1,
         };
         let output_arity = match op {
+            Op::Loss {
+                from_logits: true, ..
+            } => 1..=2,
             Op::LayerNorm { rms: false, .. } => 1..=3,
             Op::BatchNorm { train: true, .. } => 3..=3,
             _ => 1..=1,

@@ -9642,8 +9642,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NC",
       "operators": [
@@ -9666,8 +9665,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1",
       "operators": [
@@ -9691,8 +9689,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_ii",
       "operators": [
@@ -9723,8 +9720,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_mean_weight_negative_ii",
       "operators": [
@@ -9756,8 +9752,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_weight",
       "operators": [
@@ -9784,8 +9779,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1_weight_ii",
       "operators": [
@@ -9817,8 +9811,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2",
       "operators": [
@@ -9841,8 +9834,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_no_weight_reduction_mean_ii",
       "operators": [
@@ -9873,8 +9865,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_reduction_mean",
       "operators": [
@@ -9898,8 +9889,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_reduction_sum",
       "operators": [
@@ -9923,8 +9913,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_with_weight",
       "operators": [
@@ -9949,8 +9938,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_mean",
       "operators": [
@@ -9977,8 +9965,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum",
       "operators": [
@@ -10004,8 +9991,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_ii",
       "operators": [
@@ -10036,8 +10022,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3_none_no_weight_negative_ii",
       "operators": [
@@ -10066,8 +10051,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3_sum_weight_high_ii",
       "operators": [
@@ -10098,8 +10082,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3d4d5_mean_weight",
       "operators": [
@@ -10126,8 +10109,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_nllloss_NCd1d2d3d4d5_none_no_weight",
       "operators": [
@@ -13787,8 +13769,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii",
       "operators": [
@@ -13797,8 +13778,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii_expanded",
       "operators": [
@@ -13812,8 +13792,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii_log_prob",
       "operators": [
@@ -13822,8 +13801,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1_mean_weight_negative_ii_log_prob_expanded",
       "operators": [
@@ -13838,8 +13816,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii",
       "operators": [
@@ -13848,8 +13825,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_expanded",
       "operators": [
@@ -13863,8 +13839,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_log_prob",
       "operators": [
@@ -13873,8 +13848,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_log_prob_expanded",
       "operators": [
@@ -13889,8 +13863,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii",
       "operators": [
@@ -13899,8 +13872,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_expanded",
       "operators": [
@@ -13914,8 +13886,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob",
       "operators": [
@@ -13924,8 +13895,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob_expanded",
       "operators": [
@@ -13940,8 +13910,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight",
       "operators": [
@@ -13950,8 +13919,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_expanded",
       "operators": [
@@ -13965,8 +13933,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_log_prob",
       "operators": [
@@ -13975,8 +13942,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_log_prob_expanded",
       "operators": [
@@ -13991,8 +13957,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight",
       "operators": [
@@ -14001,8 +13966,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_expanded",
       "operators": [
@@ -14016,8 +13980,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_log_prob",
       "operators": [
@@ -14026,8 +13989,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_log_prob_expanded",
       "operators": [
@@ -14042,8 +14004,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean",
       "operators": [
@@ -14052,8 +14013,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_3d",
       "operators": [
@@ -14062,8 +14022,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_3d_expanded",
       "operators": [
@@ -14077,8 +14036,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_3d_log_prob",
       "operators": [
@@ -14087,8 +14045,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_3d_log_prob_expanded",
       "operators": [
@@ -14103,8 +14060,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_expanded",
       "operators": [
@@ -14118,8 +14074,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_log_prob",
       "operators": [
@@ -14128,8 +14083,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_log_prob_expanded",
       "operators": [
@@ -14144,8 +14098,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii",
       "operators": [
@@ -14154,8 +14107,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_3d",
       "operators": [
@@ -14164,8 +14116,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_3d_expanded",
       "operators": [
@@ -14179,8 +14130,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_3d_log_prob",
       "operators": [
@@ -14189,8 +14139,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_3d_log_prob_expanded",
       "operators": [
@@ -14205,8 +14154,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_4d",
       "operators": [
@@ -14215,8 +14163,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_4d_expanded",
       "operators": [
@@ -14230,8 +14177,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_4d_log_prob",
       "operators": [
@@ -14240,8 +14186,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_4d_log_prob_expanded",
       "operators": [
@@ -14256,8 +14201,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_expanded",
       "operators": [
@@ -14271,8 +14215,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_log_prob",
       "operators": [
@@ -14281,8 +14224,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_no_weight_ii_log_prob_expanded",
       "operators": [
@@ -14297,8 +14239,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight",
       "operators": [
@@ -14307,8 +14248,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_expanded",
       "operators": [
@@ -14322,8 +14262,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii",
       "operators": [
@@ -14332,8 +14271,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_3d",
       "operators": [
@@ -14342,8 +14280,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_3d_expanded",
       "operators": [
@@ -14357,8 +14294,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_3d_log_prob",
       "operators": [
@@ -14367,8 +14303,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_3d_log_prob_expanded",
       "operators": [
@@ -14383,8 +14318,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_4d",
       "operators": [
@@ -14393,8 +14327,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_4d_expanded",
       "operators": [
@@ -14408,8 +14341,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_4d_log_prob",
       "operators": [
@@ -14418,8 +14350,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_4d_log_prob_expanded",
       "operators": [
@@ -14434,8 +14365,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_expanded",
       "operators": [
@@ -14449,8 +14379,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute ignore_index",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_log_prob",
       "operators": [
@@ -14459,8 +14388,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_ii_log_prob_expanded",
       "operators": [
@@ -14475,8 +14403,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_log_prob",
       "operators": [
@@ -14485,8 +14412,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_mean_weight_log_prob_expanded",
       "operators": [
@@ -14501,8 +14427,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none",
       "operators": [
@@ -14511,8 +14436,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_expanded",
       "operators": [
@@ -14526,8 +14450,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_log_prob",
       "operators": [
@@ -14536,8 +14459,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_log_prob_expanded",
       "operators": [
@@ -14552,8 +14474,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_weights",
       "operators": [
@@ -14562,8 +14483,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_weights_expanded",
       "operators": [
@@ -14577,8 +14497,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_weights_log_prob",
       "operators": [
@@ -14587,8 +14506,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_none_weights_log_prob_expanded",
       "operators": [
@@ -14603,8 +14521,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_sum",
       "operators": [
@@ -14613,8 +14530,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_sum_expanded",
       "operators": [
@@ -14628,8 +14544,7 @@
     },
     {
       "cpu": {
-        "reason": "SoftmaxCrossEntropyLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_sum_log_prob",
       "operators": [
@@ -14638,8 +14553,7 @@
     },
     {
       "cpu": {
-        "reason": "NegativeLogLikelihoodLoss attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "name": "test_sce_sum_log_prob_expanded",
       "operators": [
@@ -16853,9 +16767,9 @@
   ],
   "cpu": {
     "failed": 0,
-    "passed": 467,
+    "passed": 553,
     "total": 1450,
-    "unsupported": 983
+    "unsupported": 897
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -16886,7 +16800,7 @@
     "Col2Im": 5,
     "Compress": 4,
     "Concat": 105,
-    "Constant": 188,
+    "Constant": 154,
     "ConstantOfShape": 89,
     "ConvInteger": 2,
     "ConvTranspose": 11,
@@ -16919,7 +16833,7 @@
     "HammingWindow": 2,
     "HannWindow": 2,
     "Hardmax": 7,
-    "Identity": 85,
+    "Identity": 68,
     "If": 7,
     "ImageDecoder": 9,
     "InstanceNormalization": 2,
@@ -16929,7 +16843,6 @@
     "LSTM": 4,
     "Less": 2,
     "Log": 9,
-    "LogSoftmax": 34,
     "Loop": 11,
     "LpPool": 8,
     "MatMul": 51,
@@ -16945,7 +16858,6 @@
     "Mod": 60,
     "Mul": 139,
     "Neg": 27,
-    "NegativeLogLikelihoodLoss": 52,
     "NonMaxSuppression": 9,
     "NonZero": 1,
     "Not": 47,
@@ -16968,7 +16880,7 @@
     "ReduceSum": 15,
     "RegexFullMatch": 3,
     "Relu": 2,
-    "Reshape": 133,
+    "Reshape": 99,
     "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -16983,12 +16895,11 @@
     "SequenceInsert": 2,
     "SequenceLength": 6,
     "SequenceMap": 6,
-    "Shape": 154,
+    "Shape": 120,
     "Shrink": 2,
     "Size": 61,
     "Slice": 63,
     "Softmax": 47,
-    "SoftmaxCrossEntropyLoss": 34,
     "SpaceToDepth": 2,
     "Split": 24,
     "SplitToSequence": 3,
@@ -17003,7 +16914,7 @@
     "TfIdfVectorizer": 7,
     "Tile": 49,
     "TopK": 7,
-    "Transpose": 92,
+    "Transpose": 58,
     "Trilu": 24,
     "Unique": 6,
     "Unsqueeze": 19,

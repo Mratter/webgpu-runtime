@@ -1,6 +1,7 @@
 mod conv;
 pub mod cpu;
 pub mod ir;
+mod loss;
 pub mod matrix;
 mod normalize;
 pub mod onnx;

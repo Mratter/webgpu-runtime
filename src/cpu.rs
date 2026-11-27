@@ -57,6 +57,17 @@ impl Program {
         for n in &self.instructions {
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let outputs = match n.op {
+                Op::Loss {
+                    ref aggregate,
+                    ignore,
+                    from_logits,
+                } => crate::loss::classification_loss(
+                    &args,
+                    aggregate,
+                    ignore,
+                    from_logits,
+                    n.outputs.len(),
+                )?,
                 Op::LayerNorm { axis, epsilon, rms } => {
                     crate::normalize::layer(&args, axis, epsilon, rms, n.outputs.len())?
                 }
