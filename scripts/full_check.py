@@ -1,13 +1,18 @@
 """Run the remaining milestone checks on Windows after the base build and node suite."""
 
 from pathlib import Path
+import os
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 cargo = sys.argv[1]
-python = ROOT / "data/oracle-env/Scripts/python.exe"
-cuda = ROOT / "data/cuda-env/Scripts/python.exe"
+python = Path(
+    os.environ.get("TENSOR_ORACLE_PYTHON", ROOT / "data/oracle-env/Scripts/python.exe")
+)
+cuda = Path(
+    os.environ.get("TENSOR_CUDA_PYTHON", ROOT / "data/cuda-env/Scripts/python.exe")
+)
 failed = []
 
 
@@ -20,7 +25,9 @@ def run(*args):
 
 
 if not python.exists() or not cuda.exists():
-    raise SystemExit("Install the two oracle environments described in README.md")
+    raise SystemExit(
+        "Point TENSOR_ORACLE_PYTHON and TENSOR_CUDA_PYTHON at the existing oracle interpreters described in README.md"
+    )
 if not run(sys.executable, "scripts/fetch_models.py") or not run(
     cargo, "build", "--release", "--locked", "-j", "6"
 ):

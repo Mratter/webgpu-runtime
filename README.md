@@ -49,24 +49,16 @@ Install rustup, Python and the MSVC build tools. From the repository root:
 ./scripts/check.ps1
 ```
 
-The extended checks use two Python environments to keep the PyTorch CPU reference separate from the CUDA timing installation. The commands below use the package versions recorded on the measurement machine. Use a CUDA-compatible NVIDIA driver, Edge and Python 3.13 for this setup.
+Both oracle environments, the pinned models, Edge, the browser comparator and the WASM toolchain are already present on the measurement machine. The following command reuses them. On another checkout, point `TENSOR_ORACLE_PYTHON` and `TENSOR_CUDA_PYTHON` at existing Python interpreters with the oracle packages. The measured package versions are recorded in the model, gradient and speed reports.
 
 ```powershell
-python -m venv data/oracle-env
-$oracle = 'data/oracle-env/Scripts/python.exe'
-& $oracle -m pip install numpy==2.2.5 onnx==1.20.1 onnxruntime==1.24.2 playwright==1.65.2
-& $oracle -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-python -m venv data/cuda-env
-$cuda = 'data/cuda-env/Scripts/python.exe'
-& $cuda -m pip install numpy==2.2.5 onnx==1.20.1 onnxruntime==1.24.2
-& $cuda -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
-npm install --prefix data/browser-oracle --cache data/npm-cache --ignore-scripts onnxruntime-web@1.24.3
-rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.130 --locked -j 6
+$env:UV_CACHE_DIR = 'E:\Flagships\_cache\uv'
 ./scripts/check.ps1 -All
 ```
 
-The full check fetches model and tokenizer files by digest. TinyLM fixture generation reads the owner's model and story token file from `E:\TinyLM`. To run just the page after preparing the assets:
+The model fetcher verifies project files, then checks the shared Hugging Face cache under `E:\Flagships\_cache\hf`. Its default network allowance is zero. For a missing asset, the error gives the number of uncached bytes. An intentional fetch takes the remaining byte allowance via `--download-budget`. Apply the metered-download rules in AGENTS.md before using that option. The shared package cache and existing environments are the first places to look for missing tools.
+
+TinyLM fixture generation reads the owner's model and story token file from `E:\TinyLM`. To run just the page after preparing the assets:
 
 ```powershell
 python scripts/fetch_models.py

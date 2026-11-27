@@ -28,8 +28,24 @@ Both external timing comparisons now cover all five graph files on the RTX 3050.
 - The float32 LayerNormalization gradient misses the fixed tolerance on both backends for the same input. PyTorch's float64 calculation from the identical input bytes is closer to the runtime at the first differing element. Preserve the float32 comparison. [PyTorch probes](results/gradients.json) · [Precision comparison](results/layer-precision.json)
 - GPU compute uses float32 storage. Shape metadata, small constant expressions and the optimizer update can run on the host. Initializers upload on each inference. The browser text demo recomputes the prompt at each decoding step. Model equivalence uses seeded inputs. The denoiser comparison covers a single timestep, and the TinyLM evidence covers a short training run.
 - Strings, sequences, control flow, external tensor data, arbitrary opsets and several dtype/operator combinations remain outside the implemented subset. Gradients specialize to concrete shapes. Only the local NVIDIA adapter and Edge installation have hardware measurements.
-- Browser WGSL validation rejected a compile-time bitcast producing a nonfinite value that Vulkan accepted. The generator now constructs those values from runtime bits. Fetching large model files also exposed interrupted transfers. The fetcher verifies resumed downloads and can retry independently checked byte ranges before comparing the complete SHA-256.
+- Browser WGSL validation rejected a compile-time bitcast producing a nonfinite value that Vulkan accepted. The generator now constructs those values from runtime bits. Fetching large model files also exposed interrupted transfers. Verified byte ranges recovered the large models during initial setup. With metering in effect, the fetcher now checks the shared cache first, preserves interrupted partial files, and applies an explicit remaining transfer budget.
 - Keep the CPU PyTorch environment separate from the native CUDA timing environment. The fixed-input PyTorch trace uses the tensors and weights of each pinned ONNX export. Model loading, tracing and oracle comparisons stay outside the timed region. Run each timing backend independently.
+
+## Downloads and the metered connection
+
+The following large artifacts were acquired before the bandwidth section was added to AGENTS.md. Sizes are the complete package or file lengths. The GPT-2 and CUDA transfers required retries, so these lengths are lower bounds on the traffic. The setup did not log total wire bytes.
+
+| Artifact | Bytes | Use |
+|---|---:|---|
+| GPT-2 model.onnx | 498,126,358 | GPT-2 output, browser generation and speed checks |
+| ResNet-50 ONNX | 102,576,593 | Image-model correctness and speed |
+| Whisper tiny encoder ONNX | 32,909,539 | Audio features and encoder timing |
+| Whisper tiny decoder ONNX | 118,406,656 | Decoder outputs, transcription and timing |
+| onnxruntime-web 1.24.3 npm archive | 30,848,838 | Same-browser WebGPU comparator |
+| Rust 1.100.0 wasm32-unknown-unknown standard library archive | 23,018,664 | Compile the runtime for Edge with the pinned Rust toolchain |
+| torch 2.9.1+cu128 Windows wheel | 2,862,036,321 | Native PyTorch CUDA comparator on the RTX 3050 |
+
+The Rust standard library size comes from the official distribution server's HTTP headers. The official CUDA wheel and both Python environments remain in the project. The final full verification used installed tools and cached data. All inputs needed for these checks are available locally. The current limits are 100 MB per download and 300 MB total across the project's new downloads without owner approval.
 
 ## Next work
 
