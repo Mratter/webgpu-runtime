@@ -60,8 +60,7 @@ wire('generate','text-status',async status=>{
     }
 });
 wire('transcribe','audio-status',async status=>{
-    const file=byId('clip').files[0];
-    if(!file)throw Error('Choose an audio file.');
+    const file=byId('clip').files[0] ?? new Blob([await request('models/whisper-tiny/jfk.flac')]);
     const cfg=await request('models/whisper-tiny/preprocessor_config.json','json');
     const features=logMel(await audioSamples(file,cfg),cfg);
     status.textContent='Encoding audio';
@@ -88,16 +87,18 @@ wire('train','train-status',async status=>{
     const losses=[],table=byId('loss-table'),canvas=byId('loss-chart'),ctx=canvas.getContext('2d');
     table.tBodies[0].replaceChildren();table.hidden=false;canvas.hidden=false;
     try {
-        for(let step=0;step<cfg.steps;step++){
-            status.textContent='Training step '+(step+1);
+        const steps=byId('duration').value==='all'?cfg.steps:Math.min(3,cfg.steps);
+        const reference=cfg.losses.slice(0,steps);
+        for(let step=0;step<steps;step++){
+            status.textContent='Training step '+(step+1)+' of '+steps;
             const loss=await trainer.step(runtime,step===0?first:await batch(step));losses.push(loss);
             const row=table.tBodies[0].insertRow();
             for(const val of [step+1,loss,cfg.losses[step]])row.insertCell().textContent=String(val);
-            const lo=Math.min(...losses,...cfg.losses)-.01,hi=Math.max(...losses,...cfg.losses)+.01;
+            const lo=Math.min(...losses,...reference)-.01,hi=Math.max(...losses,...reference)+.01;
             ctx.clearRect(0,0,canvas.width,canvas.height);
-            for(const [curve,color] of [[cfg.losses,'#929caa'],[losses,'#126877']]){
+            for(const [curve,color] of [[reference,'#929caa'],[losses,'#126877']]){
                 ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;
-                curve.forEach((v,i)=>{const x=8+i*624/Math.max(1,cfg.steps-1),y=8+(hi-v)*164/(hi-lo);
+                curve.forEach((v,i)=>{const x=8+i*624/Math.max(1,steps-1),y=8+(hi-v)*164/(hi-lo);
                     if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
                 ctx.stroke();
             }

@@ -1,28 +1,39 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>ONNX on WebGPU</title>
+<link rel="icon" href="data:,"><title>Text, speech and training on WebGPU</title>
 <style>
-body{font:1rem/1.55 system-ui,sans-serif;max-width:44rem;margin:8vh auto;padding:0 1.5rem;color:#192537;background:#f6f8fa}
-h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05}
-button{font:inherit;background:#124e5a;color:white;border:0;border-radius:.35rem;padding:.55rem 1rem;cursor:pointer}
-button:disabled{opacity:.6}pre{white-space:pre-wrap;overflow-wrap:anywhere}output{display:block;margin:1rem 0}
-section{padding:1rem 0;border-top:1px solid #c9d3d6}textarea,input[type=file]{display:block;margin:.4rem 0 1rem;width:100%;font:inherit}textarea{box-sizing:border-box;padding:.6rem}input[type=number]{width:4rem;margin-right:.8rem}h2{font-size:1.3rem}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f5f0;color:#182c26;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header{margin:1rem 0 2rem}
+h1{font-size:clamp(2.3rem,6vw,4rem);letter-spacing:-.055em;line-height:1.03;margin:.5rem 0}
+nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#205749;text-underline-offset:.2em}
+section{background:white;border:1px solid #cdd8cb;border-radius:.8rem;margin:1rem 0;padding:clamp(1rem,3vw,2rem);scroll-margin-top:1rem}
+h2{margin:0;font-size:1.6rem;letter-spacing:-.035em}p{margin:.5rem 0 1rem}button,select,input,textarea{font:inherit}
+button{background:#195244;color:white;border:0;border-radius:.4rem;padding:.6rem 1rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}textarea{display:block;width:100%;padding:.65rem;margin:.35rem 0 .7rem}
+input[type=file]{display:block;margin:.5rem 0 1rem;width:100%}input[type=number]{width:4rem}
+input,select{padding:.35rem;margin-right:.5rem}output{display:block;color:#345a50;margin-top:.6rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}pre:empty{display:none}canvas{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}.scroll{max-height:16rem;overflow:auto}table{width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.25rem .5rem}thead{position:sticky;top:0;background:white}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <main>
-<h1>ONNX on WebGPU</h1>
-<section><h2>Generate with GPT-2</h2>
+<header><h1>Run a neural network in your browser</h1>
+<p>Use your GPU to finish a sentence, turn speech into text, or watch a language model learn.</p>
+<nav aria-label="Demos"><a href="#text">Generate text</a><a href="#speech">Transcribe audio</a><a href="#training">Watch training</a></nav></header>
+<section id="text"><h2>Generate text</h2><p>Give GPT-2 a few words. It continues from your prompt.</p>
 <label for="prompt">Prompt</label><textarea id="prompt" rows="2">Once upon a time</textarea>
 <label for="count">New tokens</label> <input id="count" type="number" min="1" max="16" value="8">
 <button id="generate">Generate text</button><output role="status" id="text-status"></output><pre id="generated"></pre></section>
-<section><h2>Transcribe with Whisper tiny</h2>
-<label for="clip">English audio, first 30 seconds</label><input id="clip" type="file" accept="audio/*">
+<section id="speech"><h2>Transcribe audio</h2><p>Try the Kennedy speech excerpt, or choose an English recording for Whisper tiny.</p>
+<label for="clip">Optional audio file · first 30 seconds</label><input id="clip" type="file" accept="audio/*">
 <button id="transcribe">Transcribe audio</button><output role="status" id="audio-status"></output><pre id="transcript"></pre></section>
-<section><h2>Train TinyLM</h2>
-<p>Start from the shared initial weights and train on the same batches as the PyTorch run.</p>
-<button id="train">Train TinyLM</button><output role="status" id="train-status"></output>
+<section id="training"><h2>Watch TinyLM train</h2>
+<p>Watch the browser loss (green) against PyTorch (gray) as both models learn to predict the next story token.</p>
+<label for="duration">Run length</label> <select id="duration"><option value="3">First three steps</option><option value="all">Full reference run</option></select> <button id="train">Train TinyLM</button><output role="status" id="train-status"></output>
 <canvas id="loss-chart" width="640" height="180" aria-label="Training loss by step" style="width:100%;height:auto" hidden></canvas>
-<table id="loss-table" hidden><thead><tr><th>Step</th><th>Browser loss</th><th>PyTorch loss</th></tr></thead><tbody></tbody></table></section>
+<div class="scroll"><table id="loss-table" hidden><thead><tr><th>Step</th><th>Browser loss</th><th>PyTorch loss</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Check a matrix product</h2>
 <p>Run the official two-dimensional MatMul node test on this browser’s GPU.</p>
 <button id="run">Run matrix product</button>

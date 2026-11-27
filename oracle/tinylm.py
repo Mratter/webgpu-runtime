@@ -18,7 +18,7 @@ from tinylm.model import Transformer
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "data/tinylm"
-STEPS = 3
+STEPS = 240
 LR = 0.0001
 torch.set_num_threads(4)
 torch.set_num_interop_threads(1)
@@ -231,4 +231,4 @@ record = dict(
 )
 (DEST / "train.json").write_text(json.dumps(record, indent=2) + "\n")
 (ROOT / "results/tinylm-pytorch.json").write_text(json.dumps(record, indent=2) + "\n")
-print(record["parameter_count"], losses)
+print(f"{STEPS} AdamW steps, {record['parameter_count']:,} parameters")

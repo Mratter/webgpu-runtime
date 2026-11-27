@@ -71,17 +71,24 @@ def check(name):
         page.on("console", capture)
         page.goto(f"http://127.0.0.1:{server.server_port}")
         if name == "whisper-tiny":
-            page.locator("#clip").set_input_files(
-                ROOT / "data/models/whisper-tiny/jfk.flac"
-            )
             button, status, output = "transcribe", "audio-status", "transcript"
         elif name == "tinylm":
+            page.locator("#duration").select_option("all")
             button, status, output = "train", "train-status", "loss-table"
         else:
             page.locator("#prompt").fill("The capital of France is")
             page.locator("#count").fill("3")
             button, status, output = "generate", "text-status", "generated"
         page.locator("#" + button).click()
+        if name == "tinylm":
+            cfg = json.loads((ROOT / "data/tinylm/train.json").read_text())
+            for step in range(cfg["steps"]):
+                page.wait_for_function(
+                    "(i)=>document.querySelectorAll('#loss-table tbody tr').length>i || document.querySelector('#train-status').textContent.startsWith('Failed')",
+                    arg=step, timeout=180000,
+                )
+                if page.locator("#train-status").inner_text().startswith("Failed"):
+                    break
         page.wait_for_function(
             "(id)=>/^(Completed|Failed)/.test(document.getElementById(id).textContent)",
             arg=status,
