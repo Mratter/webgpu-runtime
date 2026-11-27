@@ -1,5 +1,5 @@
 {
-    "passed":  25,
+    "passed":  26,
     "failed":  0,
     "ignored":  0,
     "cases":  [
@@ -93,6 +93,10 @@
                   },
                   {
                       "name":  "tensor::raw_tensor_lengths_are_exact",
+                      "outcome":  "ok"
+                  },
+                  {
+                      "name":  "train::resident_adamw_rejects_an_infinite_gradient_and_migrates_both_moments",
                       "outcome":  "ok"
                   },
                   {

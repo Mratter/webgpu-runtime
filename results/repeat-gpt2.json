@@ -1,0 +1,584 @@
+{
+  "model": "gpt2/model.onnx",
+  "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
+  "trials": [
+    {
+      "backend": "runtime-native",
+      "median_ms": 20.628899999999998,
+      "milliseconds": [
+        28.134800000000002,
+        20.7368,
+        20.5109,
+        20.464199999999998,
+        20.628899999999998,
+        20.728099999999998,
+        20.6988,
+        20.480700000000002,
+        20.3792
+      ],
+      "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+      "outputs": [
+        {
+          "name": "logits",
+          "max_abs": 0.00028228759765625,
+          "passed": true
+        },
+        {
+          "name": "present.0.key",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.0.value",
+          "max_abs": 9.5367431640625e-07,
+          "passed": true
+        },
+        {
+          "name": "present.1.key",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.key",
+          "max_abs": 4.291534423828125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.3.key",
+          "max_abs": 1.33514404296875e-05,
+          "passed": true
+        },
+        {
+          "name": "present.3.value",
+          "max_abs": 1.9073486328125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.key",
+          "max_abs": 9.775161743164062e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.value",
+          "max_abs": 2.1457672119140625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.key",
+          "max_abs": 8.106231689453125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.value",
+          "max_abs": 3.2782554626464844e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.value",
+          "max_abs": 2.8014183044433594e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.key",
+          "max_abs": 9.5367431640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.value",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.value",
+          "max_abs": 3.3229589462280273e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.value",
+          "max_abs": 3.2261013984680176e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.value",
+          "max_abs": 3.993511199951172e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.key",
+          "max_abs": 3.5762786865234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.value",
+          "max_abs": 1.1444091796875e-05,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "backend": "pytorch-cuda",
+      "median_ms": 5.451500001072418,
+      "milliseconds": [
+        5.318099996657111,
+        5.575300005148165,
+        5.501100000401493,
+        5.451500001072418,
+        5.381100003432948,
+        5.473900004290044,
+        5.451800003356766,
+        5.326500002411194,
+        5.350100000214297
+      ],
+      "adapter": "NVIDIA GeForce RTX 3050",
+      "version": "2.9.1+cu128",
+      "outputs": [
+        {
+          "name": "logits",
+          "max_abs": 0.0001373291015625,
+          "passed": true
+        },
+        {
+          "name": "present.0.key",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.0.value",
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.key",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.key",
+          "max_abs": 2.5257468223571777e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.value",
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.3.key",
+          "max_abs": 1.239776611328125e-05,
+          "passed": true
+        },
+        {
+          "name": "present.3.value",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.key",
+          "max_abs": 8.58306884765625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.value",
+          "max_abs": 2.5033950805664062e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.value",
+          "max_abs": 3.5762786865234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.value",
+          "max_abs": 2.86102294921875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.key",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.value",
+          "max_abs": 3.874301910400391e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.key",
+          "max_abs": 6.198883056640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.value",
+          "max_abs": 2.891756594181061e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.key",
+          "max_abs": 6.198883056640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.value",
+          "max_abs": 2.7418136596679688e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.key",
+          "max_abs": 5.245208740234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.value",
+          "max_abs": 2.682209014892578e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.value",
+          "max_abs": 1.71661376953125e-05,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "backend": "pytorch-cuda",
+      "median_ms": 5.518799996934831,
+      "milliseconds": [
+        5.3553999969153665,
+        5.638800001179334,
+        5.518799996934831,
+        5.522400002519134,
+        5.597900002612732,
+        5.474699995829724,
+        5.656499997712672,
+        5.511700001079589,
+        5.5008999988785945
+      ],
+      "adapter": "NVIDIA GeForce RTX 3050",
+      "version": "2.9.1+cu128",
+      "outputs": [
+        {
+          "name": "logits",
+          "max_abs": 0.0001373291015625,
+          "passed": true
+        },
+        {
+          "name": "present.0.key",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.0.value",
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.key",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.key",
+          "max_abs": 2.5257468223571777e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.value",
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.3.key",
+          "max_abs": 1.239776611328125e-05,
+          "passed": true
+        },
+        {
+          "name": "present.3.value",
+          "max_abs": 2.384185791015625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.key",
+          "max_abs": 8.58306884765625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.value",
+          "max_abs": 2.5033950805664062e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.value",
+          "max_abs": 3.5762786865234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.value",
+          "max_abs": 2.86102294921875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.key",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.value",
+          "max_abs": 3.874301910400391e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.key",
+          "max_abs": 6.198883056640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.value",
+          "max_abs": 2.891756594181061e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.key",
+          "max_abs": 6.198883056640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.value",
+          "max_abs": 2.7418136596679688e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.key",
+          "max_abs": 5.245208740234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.value",
+          "max_abs": 2.682209014892578e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.value",
+          "max_abs": 1.71661376953125e-05,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "backend": "runtime-native",
+      "median_ms": 20.7446,
+      "milliseconds": [
+        28.7042,
+        20.7973,
+        20.8292,
+        20.645,
+        20.7446,
+        20.8137,
+        20.4303,
+        20.5794,
+        20.708399999999997
+      ],
+      "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+      "outputs": [
+        {
+          "name": "logits",
+          "max_abs": 0.00028228759765625,
+          "passed": true
+        },
+        {
+          "name": "present.0.key",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.0.value",
+          "max_abs": 9.5367431640625e-07,
+          "passed": true
+        },
+        {
+          "name": "present.1.key",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.1.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.key",
+          "max_abs": 4.291534423828125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.2.value",
+          "max_abs": 2.6226043701171875e-06,
+          "passed": true
+        },
+        {
+          "name": "present.3.key",
+          "max_abs": 1.33514404296875e-05,
+          "passed": true
+        },
+        {
+          "name": "present.3.value",
+          "max_abs": 1.9073486328125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.key",
+          "max_abs": 9.775161743164062e-06,
+          "passed": true
+        },
+        {
+          "name": "present.4.value",
+          "max_abs": 2.1457672119140625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.key",
+          "max_abs": 8.106231689453125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.5.value",
+          "max_abs": 3.2782554626464844e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.6.value",
+          "max_abs": 2.8014183044433594e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.key",
+          "max_abs": 9.5367431640625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.7.value",
+          "max_abs": 3.814697265625e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.key",
+          "max_abs": 6.67572021484375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.8.value",
+          "max_abs": 3.3229589462280273e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.9.value",
+          "max_abs": 3.2261013984680176e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.key",
+          "max_abs": 4.76837158203125e-06,
+          "passed": true
+        },
+        {
+          "name": "present.10.value",
+          "max_abs": 3.993511199951172e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.key",
+          "max_abs": 3.5762786865234375e-06,
+          "passed": true
+        },
+        {
+          "name": "present.11.value",
+          "max_abs": 1.1444091796875e-05,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -2384,6 +2384,146 @@
     },
     {
       "backend": "cpu",
+      "case": "CumSum-00",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-00",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-01",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-01",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-02",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-02",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-03",
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-04",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-04",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-05",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-05",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-06",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-07",
+      "checked": 1,
+      "max_abs": 1.1920928955078125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-08",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-08",
+      "checked": 1,
+      "max_abs": 4.76837158203125e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
+      "case": "CumSum-09",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "webgpu",
+      "case": "CumSum-09",
+      "checked": 1,
+      "max_abs": 2.384185791015625e-7,
+      "passed": true
+    },
+    {
+      "backend": "cpu",
       "case": "Div-00",
       "checked": 2,
       "max_abs": 1.9073486328125e-6,
@@ -13257,7 +13397,8 @@
       "ReduceL1",
       "ReduceL2",
       "ReduceLogSum",
-      "ReduceLogSumExp"
+      "ReduceLogSumExp",
+      "CumSum"
     ],
     "numpy": "2.2.5",
     "seeds": [
@@ -13274,6 +13415,6 @@
     ],
     "torch": "2.14.1+cpu"
   },
-  "passed": 1878,
+  "passed": 1898,
   "rtol": 0.0001
 }

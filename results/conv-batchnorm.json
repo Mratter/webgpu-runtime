@@ -1,0 +1,55 @@
+{
+  "model": "resnet50/resnet50-v1-12.onnx",
+  "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
+  "milliseconds": [
+    28.8639,
+    26.636699999999998,
+    25.7902,
+    25.854100000000003,
+    25.7288,
+    25.769299999999998,
+    25.7488,
+    31.2777,
+    25.768800000000002
+  ],
+  "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+  "dispatches": 72,
+  "serialized": {
+    "allocated_scratch_bytes": 0,
+    "dispatch_output_bytes": 65240992,
+    "operators": {
+      "Binary": [
+        16,
+        1.3886999999999998
+      ],
+      "Conv": [
+        53,
+        27.2692
+      ],
+      "Flatten": [
+        1,
+        0.0006
+      ],
+      "Gemm": [
+        1,
+        0.3151
+      ],
+      "Pool": [
+        2,
+        0.19169999999999998
+      ]
+    },
+    "readback_ms": 1.1287,
+    "staging_bytes": 4000,
+    "staging_maps": 1,
+    "upload_bytes": 602112
+  },
+  "outputs": [
+    {
+      "name": "resnetv17_dense0_fwd",
+      "max_abs": 1.049041748046875e-05,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

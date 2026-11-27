@@ -571,448 +571,416 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_default_axis_example",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_default_axis_example_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_default_axis_random",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_default_axis_random_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_keepdims_example",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_keepdims_example_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_keepdims_random",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_keepdims_random_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_negative_axis_keepdims_example",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_negative_axis_keepdims_example_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_negative_axis_keepdims_random",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_negative_axis_keepdims_random_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_no_keepdims_example",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_no_keepdims_example_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_no_keepdims_random",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: false, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmax_no_keepdims_random_select_last_index",
       "operators": [
         "ArgMax"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: true, max: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_default_axis_example",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_default_axis_example_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_default_axis_random",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_default_axis_random_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 0, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_keepdims_example",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_keepdims_example_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_keepdims_random",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_keepdims_random_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_negative_axis_keepdims_example",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_negative_axis_keepdims_example_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_negative_axis_keepdims_random",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_negative_axis_keepdims_random_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: -1, keep: true, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_no_keepdims_example",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_no_keepdims_example_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_no_keepdims_random",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: false, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_argmin_no_keepdims_random_select_last_index",
       "operators": [
         "ArgMin"
       ],
       "webgpu": {
-        "reason": "GPU ArgExtreme { axis: 1, keep: false, last: true, max: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1443,7 +1411,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 13,
+      "dispatches": 12,
       "name": "test_attention_3d_diff_heads_sizes_softcap_expanded",
       "operators": [
         "Add",
@@ -1766,7 +1734,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 13,
+      "dispatches": 12,
       "name": "test_attention_3d_gqa_softcap_expanded",
       "operators": [
         "Add",
@@ -1911,7 +1879,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 13,
+      "dispatches": 12,
       "name": "test_attention_3d_softcap_expanded",
       "operators": [
         "Add",
@@ -2104,7 +2072,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 16,
+      "dispatches": 15,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softcap_expanded",
       "operators": [
         "Add",
@@ -2554,7 +2522,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 12,
+      "dispatches": 11,
       "name": "test_attention_4d_diff_heads_sizes_softcap_expanded",
       "operators": [
         "Add",
@@ -2877,7 +2845,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 12,
+      "dispatches": 11,
       "name": "test_attention_4d_gqa_softcap_expanded",
       "operators": [
         "Add",
@@ -3022,7 +2990,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 12,
+      "dispatches": 11,
       "name": "test_attention_4d_softcap_expanded",
       "operators": [
         "Add",
@@ -3311,7 +3279,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 13,
+      "dispatches": 12,
       "name": "test_attention_4d_with_qk_matmul_softcap_expanded",
       "operators": [
         "Add",
@@ -3979,7 +3947,7 @@
     },
     {
       "cpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -3988,28 +3956,26 @@
         "BitwiseAnd"
       ],
       "webgpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseAnd",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_and_i32_2d",
       "operators": [
         "BitwiseAnd"
       ],
       "webgpu": {
-        "reason": "BitwiseAnd",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4018,13 +3984,13 @@
         "BitwiseAnd"
       ],
       "webgpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4033,28 +3999,26 @@
         "BitwiseAnd"
       ],
       "webgpu": {
-        "reason": "BitwiseAnd",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseNot",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_not_2d",
       "operators": [
         "BitwiseNot"
       ],
       "webgpu": {
-        "reason": "BitwiseNot",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseNot",
+        "reason": "tensor data type 4",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4063,13 +4027,13 @@
         "BitwiseNot"
       ],
       "webgpu": {
-        "reason": "BitwiseNot",
+        "reason": "tensor data type 4",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseNot",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4078,13 +4042,13 @@
         "BitwiseNot"
       ],
       "webgpu": {
-        "reason": "BitwiseNot",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 3",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4093,28 +4057,26 @@
         "BitwiseOr"
       ],
       "webgpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 3",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseOr",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_or_i32_2d",
       "operators": [
         "BitwiseOr"
       ],
       "webgpu": {
-        "reason": "BitwiseOr",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4123,13 +4085,13 @@
         "BitwiseOr"
       ],
       "webgpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4138,13 +4100,13 @@
         "BitwiseOr"
       ],
       "webgpu": {
-        "reason": "BitwiseOr",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4153,28 +4115,26 @@
         "BitwiseXor"
       ],
       "webgpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 5",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseXor",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_xor_i32_2d",
       "operators": [
         "BitwiseXor"
       ],
       "webgpu": {
-        "reason": "BitwiseXor",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4183,13 +4143,13 @@
         "BitwiseXor"
       ],
       "webgpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 13",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -4198,7 +4158,7 @@
         "BitwiseXor"
       ],
       "webgpu": {
-        "reason": "BitwiseXor",
+        "reason": "tensor data type 2",
         "status": "unsupported"
       }
     },
@@ -4221,7 +4181,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_blackmanwindow_expanded",
       "operators": [
         "Add",
@@ -4257,7 +4217,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_blackmanwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -5555,7 +5515,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 2,
+      "dispatches": 1,
       "name": "test_celu_expanded",
       "operators": [
         "Constant",
@@ -6485,14 +6445,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_constantofshape_float_ones",
       "operators": [
         "ConstantOfShape"
       ],
       "webgpu": {
-        "reason": "GPU ConstantOfShape(Tensor { shape: [1], data: F32([1.0]) })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6505,22 +6464,20 @@
         "ConstantOfShape"
       ],
       "webgpu": {
-        "reason": "GPU ConstantOfShape(Tensor { shape: [1], data: I32([0]) })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_constantofshape_int_zeros",
       "operators": [
         "ConstantOfShape"
       ],
       "webgpu": {
-        "reason": "GPU ConstantOfShape(Tensor { shape: [1], data: I32([0]) })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -6824,8 +6781,7 @@
     },
     {
       "cpu": {
-        "reason": "CumSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_1d",
@@ -6833,14 +6789,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum attribute exclusive",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_1d_exclusive",
@@ -6848,14 +6803,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum attribute exclusive",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum attribute reverse",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_1d_reverse",
@@ -6863,14 +6817,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum attribute reverse",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum attribute exclusive",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_1d_reverse_exclusive",
@@ -6878,14 +6831,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum attribute exclusive",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_2d_axis_0",
@@ -6893,14 +6845,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_2d_axis_1",
@@ -6908,14 +6859,13 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CumSum",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_cumsum_2d_negative_axis",
@@ -6923,7 +6873,7 @@
         "CumSum"
       ],
       "webgpu": {
-        "reason": "CumSum",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
@@ -7674,7 +7624,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 3,
       "name": "test_elu_default_expanded_ver18",
       "operators": [
         "CastLike",
@@ -7706,7 +7656,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 3,
       "name": "test_elu_example_expanded_ver18",
       "operators": [
         "CastLike",
@@ -7725,7 +7675,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 3,
       "name": "test_elu_expanded_ver18",
       "operators": [
         "CastLike",
@@ -8204,7 +8154,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 4,
       "name": "test_gelu_default_1_expanded",
       "operators": [
         "CastLike",
@@ -8238,7 +8188,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 4,
       "name": "test_gelu_default_2_expanded",
       "operators": [
         "CastLike",
@@ -8272,7 +8222,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 7,
+      "dispatches": 5,
       "name": "test_gelu_tanh_1_expanded",
       "operators": [
         "CastLike",
@@ -8306,7 +8256,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 7,
+      "dispatches": 5,
       "name": "test_gelu_tanh_2_expanded",
       "operators": [
         "CastLike",
@@ -8887,7 +8837,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 10,
+      "dispatches": 6,
       "name": "test_group_normalization_epsilon_expanded",
       "operators": [
         "Add",
@@ -8925,7 +8875,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 10,
+      "dispatches": 6,
       "name": "test_group_normalization_example_expanded",
       "operators": [
         "Add",
@@ -9023,7 +8973,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_hammingwindow_expanded",
       "operators": [
         "Add",
@@ -9059,7 +9009,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_hammingwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -9095,7 +9045,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_hannwindow_expanded",
       "operators": [
         "Add",
@@ -9131,7 +9081,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 4,
       "name": "test_hannwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -9283,7 +9233,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 3,
       "name": "test_hardsigmoid_default_expanded_ver18",
       "operators": [
         "Add",
@@ -9314,7 +9264,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 3,
       "name": "test_hardsigmoid_example_expanded_ver18",
       "operators": [
         "Add",
@@ -9332,7 +9282,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 3,
       "name": "test_hardsigmoid_expanded_ver18",
       "operators": [
         "Add",
@@ -9363,7 +9313,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 2,
+      "dispatches": 1,
       "name": "test_hardswish_expanded",
       "operators": [
         "HardSigmoid",
@@ -9727,7 +9677,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis0_expanded",
       "operators": [
         "Add",
@@ -9755,7 +9705,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis0_expanded_ver18",
       "operators": [
         "Add",
@@ -9797,7 +9747,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis1_expanded",
       "operators": [
         "Add",
@@ -9825,7 +9775,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis1_expanded_ver18",
       "operators": [
         "Add",
@@ -9867,7 +9817,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis_negative_1_expanded",
       "operators": [
         "Add",
@@ -9896,7 +9846,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis_negative_1_expanded_ver18",
       "operators": [
         "Add",
@@ -9939,7 +9889,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis_negative_2_expanded",
       "operators": [
         "Add",
@@ -9968,7 +9918,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_2d_axis_negative_2_expanded_ver18",
       "operators": [
         "Add",
@@ -10011,7 +9961,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis0_epsilon_expanded",
       "operators": [
         "Add",
@@ -10039,7 +9989,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis0_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10081,7 +10031,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis1_epsilon_expanded",
       "operators": [
         "Add",
@@ -10109,7 +10059,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis1_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10151,7 +10101,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis2_epsilon_expanded",
       "operators": [
         "Add",
@@ -10179,7 +10129,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis2_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10221,7 +10171,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_1_epsilon_expanded",
       "operators": [
         "Add",
@@ -10250,7 +10200,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_1_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10293,7 +10243,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_2_epsilon_expanded",
       "operators": [
         "Add",
@@ -10322,7 +10272,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_2_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10365,7 +10315,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_3_epsilon_expanded",
       "operators": [
         "Add",
@@ -10394,7 +10344,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_3d_axis_negative_3_epsilon_expanded_ver18",
       "operators": [
         "Add",
@@ -10437,7 +10387,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis0_expanded",
       "operators": [
         "Add",
@@ -10465,7 +10415,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis0_expanded_ver18",
       "operators": [
         "Add",
@@ -10507,7 +10457,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis1_expanded",
       "operators": [
         "Add",
@@ -10535,7 +10485,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis1_expanded_ver18",
       "operators": [
         "Add",
@@ -10577,7 +10527,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis2_expanded",
       "operators": [
         "Add",
@@ -10605,7 +10555,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis2_expanded_ver18",
       "operators": [
         "Add",
@@ -10647,7 +10597,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis3_expanded",
       "operators": [
         "Add",
@@ -10675,7 +10625,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis3_expanded_ver18",
       "operators": [
         "Add",
@@ -10717,7 +10667,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_1_expanded",
       "operators": [
         "Add",
@@ -10746,7 +10696,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_1_expanded_ver18",
       "operators": [
         "Add",
@@ -10789,7 +10739,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_2_expanded",
       "operators": [
         "Add",
@@ -10818,7 +10768,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_2_expanded_ver18",
       "operators": [
         "Add",
@@ -10861,7 +10811,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_3_expanded",
       "operators": [
         "Add",
@@ -10890,7 +10840,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_3_expanded_ver18",
       "operators": [
         "Add",
@@ -10933,7 +10883,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_4_expanded",
       "operators": [
         "Add",
@@ -10962,7 +10912,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_4d_axis_negative_4_expanded_ver18",
       "operators": [
         "Add",
@@ -11005,7 +10955,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_default_axis_expanded",
       "operators": [
         "Add",
@@ -11034,7 +10984,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 11,
+      "dispatches": 8,
       "name": "test_layer_normalization_default_axis_expanded_ver18",
       "operators": [
         "Add",
@@ -11926,14 +11876,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_max_float16",
       "operators": [
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11982,28 +11931,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_max_int32",
       "operators": [
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_max_int64",
       "operators": [
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12459,14 +12406,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_min_float16",
       "operators": [
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12515,28 +12461,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_min_int32",
       "operators": [
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_min_int64",
       "operators": [
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU variadic type",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12659,7 +12603,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 2,
+      "dispatches": 1,
       "name": "test_mish_expanded",
       "operators": [
         "Mul",
@@ -15747,17 +15691,15 @@
     },
     {
       "cpu": {
-        "reason": "floating-point operand required, got 9",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_reduce_max_bool_inputs",
       "operators": [
         "ReduceMax"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -15983,17 +15925,15 @@
     },
     {
       "cpu": {
-        "reason": "floating-point operand required, got 9",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_reduce_min_bool_inputs",
       "operators": [
         "ReduceMin"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -18230,7 +18170,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 15,
+      "dispatches": 13,
       "name": "test_rotary_embedding_3d_input_expanded",
       "operators": [
         "Add",
@@ -18256,7 +18196,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 17,
+      "dispatches": 15,
       "name": "test_rotary_embedding_expanded",
       "operators": [
         "Add",
@@ -18298,7 +18238,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 17,
+      "dispatches": 15,
       "name": "test_rotary_embedding_interleaved_expanded",
       "operators": [
         "Add",
@@ -18340,7 +18280,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 15,
+      "dispatches": 13,
       "name": "test_rotary_embedding_no_position_ids_expanded",
       "operators": [
         "Add",
@@ -18381,7 +18321,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 15,
+      "dispatches": 13,
       "name": "test_rotary_embedding_no_position_ids_interleaved_expanded",
       "operators": [
         "Add",
@@ -18422,7 +18362,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 16,
+      "dispatches": 14,
       "name": "test_rotary_embedding_no_position_ids_rotary_dim_expanded",
       "operators": [
         "Add",
@@ -18463,7 +18403,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 18,
+      "dispatches": 16,
       "name": "test_rotary_embedding_with_interleaved_rotary_dim_expanded",
       "operators": [
         "Add",
@@ -18504,7 +18444,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 18,
+      "dispatches": 16,
       "name": "test_rotary_embedding_with_rotary_dim_expanded",
       "operators": [
         "Add",
@@ -19865,7 +19805,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 7,
+      "dispatches": 4,
       "name": "test_selu_default_expanded_ver18",
       "operators": [
         "CastLike",
@@ -19897,7 +19837,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 7,
+      "dispatches": 4,
       "name": "test_selu_example_expanded_ver18",
       "operators": [
         "CastLike",
@@ -19916,7 +19856,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 7,
+      "dispatches": 4,
       "name": "test_selu_expanded_ver18",
       "operators": [
         "CastLike",
@@ -21056,7 +20996,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 1,
       "name": "test_softsign_example_expanded_ver18",
       "operators": [
         "Abs",
@@ -21073,7 +21013,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 1,
       "name": "test_softsign_expanded_ver18",
       "operators": [
         "Abs",
@@ -22933,9 +22873,9 @@
   ],
   "cpu": {
     "failed": 1,
-    "passed": 876,
+    "passed": 889,
     "total": 1450,
-    "unsupported": 573
+    "unsupported": 560
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22948,10 +22888,10 @@
     "Attention": 47,
     "Bernoulli": 3,
     "BitShift": 8,
-    "BitwiseAnd": 4,
-    "BitwiseNot": 3,
-    "BitwiseOr": 4,
-    "BitwiseXor": 4,
+    "BitwiseAnd": 3,
+    "BitwiseNot": 2,
+    "BitwiseOr": 3,
+    "BitwiseXor": 3,
     "BlackmanWindow": 2,
     "Cast": 62,
     "CastLike": 16,
@@ -22966,7 +22906,6 @@
     "ConstantOfShape": 4,
     "ConvInteger": 2,
     "ConvTranspose": 11,
-    "CumSum": 7,
     "DFT": 6,
     "DeformConv": 4,
     "DepthToSpace": 2,
@@ -23021,8 +22960,8 @@
     "RNN": 4,
     "RandomUniformLike": 3,
     "Range": 4,
-    "ReduceMax": 4,
-    "ReduceMin": 4,
+    "ReduceMax": 3,
+    "ReduceMin": 3,
     "RegexFullMatch": 3,
     "Relu": 2,
     "Reshape": 4,
@@ -23068,16 +23007,14 @@
   "operators_in_unsupported_webgpu_cases": {
     "Add": 17,
     "AffineGrid": 4,
-    "ArgMax": 16,
-    "ArgMin": 16,
     "Attention": 47,
     "BatchNormalization": 2,
     "Bernoulli": 3,
     "BitShift": 8,
-    "BitwiseAnd": 4,
-    "BitwiseNot": 3,
-    "BitwiseOr": 4,
-    "BitwiseXor": 4,
+    "BitwiseAnd": 3,
+    "BitwiseNot": 2,
+    "BitwiseOr": 3,
+    "BitwiseXor": 3,
     "BlackmanWindow": 2,
     "Cast": 92,
     "CastLike": 29,
@@ -23089,7 +23026,7 @@
     "Compress": 4,
     "Concat": 10,
     "Constant": 32,
-    "ConstantOfShape": 7,
+    "ConstantOfShape": 4,
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "Cos": 6,
@@ -23131,12 +23068,12 @@
     "LpPool": 8,
     "MatMul": 4,
     "MatMulInteger": 1,
-    "Max": 19,
+    "Max": 16,
     "MaxPool": 3,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Min": 13,
+    "Min": 10,
     "Mish": 1,
     "Mod": 9,
     "Mul": 18,
@@ -23155,8 +23092,8 @@
     "RandomUniformLike": 3,
     "Range": 12,
     "ReduceLogSumExp": 8,
-    "ReduceMax": 4,
-    "ReduceMin": 4,
+    "ReduceMax": 3,
+    "ReduceMin": 3,
     "ReduceSum": 15,
     "RegexFullMatch": 3,
     "Relu": 2,
@@ -23207,9 +23144,9 @@
   },
   "webgpu": {
     "failed": 1,
-    "passed": 762,
+    "passed": 809,
     "total": 1450,
-    "unsupported": 687
+    "unsupported": 640
   },
-  "webgpu_passes_without_dispatch": 49
+  "webgpu_passes_without_dispatch": 50
 }
