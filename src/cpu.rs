@@ -227,19 +227,33 @@ fn select_where(condition: &Tensor, yes: &Tensor, no: &Tensor) -> Result<Tensor>
             offset(i, &shape, if take_yes { &sy } else { &sn }),
         )
     });
-    fn choose<T: Copy>(
+    fn choose<T: Clone>(
         choices: impl Iterator<Item = (bool, usize)>,
         yes: &[T],
         no: &[T],
     ) -> Vec<T> {
         choices
-            .map(|(take_yes, i)| if take_yes { yes[i] } else { no[i] })
+            .map(|(take_yes, i)| {
+                if take_yes {
+                    yes[i].clone()
+                } else {
+                    no[i].clone()
+                }
+            })
             .collect()
     }
     let data = match (&yes.data, &no.data) {
         (Data::F32(a), Data::F32(b)) => Data::F32(choose(choices, a, b)),
         (Data::F64(a), Data::F64(b)) => Data::F64(choose(choices, a, b)),
         (Data::F16(a), Data::F16(b)) => Data::F16(choose(choices, a, b)),
+        (Data::U8(a), Data::U8(b)) => Data::U8(choose(choices, a, b)),
+        (Data::I8(a), Data::I8(b)) => Data::I8(choose(choices, a, b)),
+        (Data::U16(a), Data::U16(b)) => Data::U16(choose(choices, a, b)),
+        (Data::I16(a), Data::I16(b)) => Data::I16(choose(choices, a, b)),
+        (Data::U32(a), Data::U32(b)) => Data::U32(choose(choices, a, b)),
+        (Data::U64(a), Data::U64(b)) => Data::U64(choose(choices, a, b)),
+        (Data::Small(k, a), Data::Small(l, b)) if k == l => Data::Small(*k, choose(choices, a, b)),
+        (Data::Strings(a), Data::Strings(b)) => Data::Strings(choose(choices, a, b)),
         (Data::I32(a), Data::I32(b)) => Data::I32(choose(choices, a, b)),
         (Data::I64(a), Data::I64(b)) => Data::I64(choose(choices, a, b)),
         (Data::Bool(a), Data::Bool(b)) => Data::Bool(choose(choices, a, b)),
@@ -362,6 +376,14 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             let data = fill.data.select(std::iter::repeat_n(0, volume(&shape)?));
             return Ok(Tensor { shape, data });
         }
+        Op::CastUnclamped(to) => {
+            return Ok(Tensor {
+                shape: a.shape.clone(),
+                data: a
+                    .data
+                    .cast_policy(to.unwrap_or_else(|| i64::from(args[1].data.dtype())), false)?,
+            });
+        }
         Op::Cast(to) => {
             return Ok(Tensor {
                 shape: a.shape.clone(),
@@ -473,6 +495,12 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
             (Op::IsNaN, Data::F16(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::IsNaN, Data::F32(v)) => Data::Bool(v.iter().map(|x| x.is_nan()).collect()),
             (Op::Not, Data::Bool(v)) => Data::Bool(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::U8(v)) => Data::U8(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::I8(v)) => Data::I8(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::U16(v)) => Data::U16(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::I16(v)) => Data::I16(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::U32(v)) => Data::U32(v.iter().map(|x| !x).collect()),
+            (Op::BitwiseNot, Data::U64(v)) => Data::U64(v.iter().map(|x| !x).collect()),
             (Op::BitwiseNot, Data::I32(v)) => Data::I32(v.iter().map(|x| !x).collect()),
             (Op::BitwiseNot, Data::I64(v)) => Data::I64(v.iter().map(|x| !x).collect()),
             (Op::Unary(Unary::Neg, ..), Data::I32(v)) => {
@@ -512,6 +540,147 @@ fn elementwise(op: &Op, a: &Tensor, b: &Tensor) -> Result<Tensor> {
     let sb = broadcast_strides(&b.shape, &shape)?;
     let pairs = (0..volume(&shape)?).map(|i| (offset(i, &shape, &sa), offset(i, &shape, &sb)));
     let data = match (op, &a.data, &b.data) {
+        (_, Data::U8(a), Data::U8(b)) => match op {
+            Op::Binary(f) => Data::U8(
+                pairs
+                    .map(|(i, j)| f.unsigned(a[i] as u64, b[j] as u64).map(|x| x as u8))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::U8(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::U8(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= u8::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (_, Data::I8(a), Data::I8(b)) => match op {
+            Op::Binary(f) => Data::I8(
+                pairs
+                    .map(|(i, j)| f.integer(a[i] as i64, b[j] as i64).map(|x| x as i8))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::I8(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::I8(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= i8::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (_, Data::U16(a), Data::U16(b)) => match op {
+            Op::Binary(f) => Data::U16(
+                pairs
+                    .map(|(i, j)| f.unsigned(a[i] as u64, b[j] as u64).map(|x| x as u16))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::U16(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::U16(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= u16::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (_, Data::I16(a), Data::I16(b)) => match op {
+            Op::Binary(f) => Data::I16(
+                pairs
+                    .map(|(i, j)| f.integer(a[i] as i64, b[j] as i64).map(|x| x as i16))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::I16(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::I16(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= i16::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (_, Data::U32(a), Data::U32(b)) => match op {
+            Op::Binary(f) => Data::U32(
+                pairs
+                    .map(|(i, j)| f.unsigned(a[i] as u64, b[j] as u64).map(|x| x as u32))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::U32(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::U32(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= u32::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (_, Data::U64(a), Data::U64(b)) => match op {
+            Op::Binary(f) => Data::U64(
+                pairs
+                    .map(|(i, j)| f.unsigned(a[i] as u64, b[j] as u64).map(|x| x as u64))
+                    .collect::<Result<_>>()?,
+            ),
+            Op::Bitwise(f) => Data::U64(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect()),
+            Op::BitShift(left) => Data::U64(
+                pairs
+                    .map(|(i, j)| {
+                        if b[j] as u64 >= u64::BITS as u64 {
+                            0
+                        } else if *left {
+                            a[i] << b[j]
+                        } else {
+                            a[i] >> b[j]
+                        }
+                    })
+                    .collect(),
+            ),
+            Op::Compare(f) => Data::Bool(pairs.map(|(i, j)| f.apply(a[i], b[j])).collect()),
+            _ => return Err(Error::Unsupported(format!("integer {op:?}"))),
+        },
+        (Op::Compare(f), Data::Strings(a), Data::Strings(b)) => {
+            Data::Bool(pairs.map(|(i, j)| f.apply(&a[i], &b[j])).collect())
+        }
         (Op::Bitwise(f), Data::I32(a), Data::I32(b)) => {
             Data::I32(pairs.map(|(i, j)| f.bits(a[i], b[j])).collect())
         }

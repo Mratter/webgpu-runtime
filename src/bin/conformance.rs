@@ -10,7 +10,7 @@ use std::{
 use tensor_runtime::{
     gpu::Gpu,
     ir::Program,
-    onnx::{Model, TensorProto},
+    onnx::{Model, TensorProto, Value},
     tensor::{Data, Tensor},
 };
 
@@ -77,19 +77,47 @@ fn compare(actual: &Tensor, expected: &Tensor) -> Result<()> {
                 return Err(format!("element {i}: {}, expected {}", a[i], b[i]).into());
             }
         }
+        (Data::Small(k, _), Data::Small(l, _)) if k == l => {
+            let a = actual.small_values().unwrap();
+            let b = expected.small_values().unwrap();
+            if a.len() != b.len()
+                || a.iter()
+                    .zip(b)
+                    .any(|(a, b)| *a != b && !(a.is_nan() && b.is_nan()))
+            {
+                return Err("low precision value mismatch".into());
+            }
+        }
         (a, b) if a == b => (),
         _ => return Err("data type, length or exact value mismatch".into()),
     }
     Ok(())
 }
 
-fn fixture(set: &Path, prefix: &str, i: usize) -> Result<Tensor> {
+/// The ONNX v1.18.0 generator wrote bfloat16 fixtures as uint16 tensors holding the
+/// bfloat16 bit patterns, because NumPy has no bfloat16. When the graph declares bfloat16
+/// for that value, read the same 16 bits as bfloat16. No value changes.
+fn fixture(set: &Path, prefix: &str, i: usize, declared: Option<i32>) -> Result<Tensor> {
     let path = set.join(format!("{prefix}_{i}.pb"));
-    Ok(Tensor::decode(&TensorProto::decode(&fs::read(path)?[..])?)?)
+    let mut tensor = Tensor::decode(&TensorProto::decode(&fs::read(path)?[..])?)?;
+    if declared == Some(BFLOAT16) {
+        if let Data::U16(bits) = tensor.data {
+            tensor.data = Data::Small(BFLOAT16, bits);
+        }
+    }
+    Ok(tensor)
+}
+
+const BFLOAT16: i32 = 16;
+
+fn declared_type(values: &[Value], name: &str) -> Option<i32> {
+    let value = values.iter().find(|v| v.name == name)?;
+    Some(value.ty.as_ref()?.tensor.as_ref()?.dtype)
 }
 
 fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
     let program = Program::load(model)?;
+    let graph = model.graph.as_ref().ok_or("missing graph")?;
     let sets = directories(dir)?;
     if sets.is_empty() || program.output_names().is_empty() {
         return Err("missing dataset or graph output".into());
@@ -100,7 +128,10 @@ fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
             return Err(format!("fixture count in {}", set.display()).into());
         }
         let inputs = (0..program.input_names().len())
-            .map(|i| fixture(&set, "input", i))
+            .map(|i| {
+                let name = &program.input_names()[i];
+                fixture(&set, "input", i, declared_type(&graph.inputs, name))
+            })
             .collect::<Result<_>>()?;
         let outputs = if let Some(g) = gpu {
             pollster::block_on(g.run(&program, inputs))?
@@ -111,7 +142,8 @@ fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
             return Err("output count mismatch".into());
         }
         for (i, actual) in outputs.iter().enumerate() {
-            let expected = fixture(&set, "output", i)?;
+            let name = &program.output_names()[i];
+            let expected = fixture(&set, "output", i, declared_type(&graph.outputs, name))?;
             compare(actual, &expected).map_err(|err| {
                 format!(
                     "{} output {i}: {err}",
@@ -252,7 +284,7 @@ fn floating_point_special_values() {
 
 #[test]
 fn a_mismatch_in_the_last_dataset_and_output_fails_the_case() -> Result<()> {
-    use tensor_runtime::onnx::{Graph, Node, Opset, TensorType, Value, ValueType};
+    use tensor_runtime::onnx::{Graph, Node, Opset, TensorType, ValueType};
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("target");
     let case = root.join(format!(
         "conformance-test-{}-{}",

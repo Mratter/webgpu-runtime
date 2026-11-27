@@ -34,11 +34,11 @@ pub fn trilu(t: &Tensor, k: Option<&Tensor>, upper: bool) -> Result<Tensor> {
             diag <= i128::from(k)
         }
     };
-    fn masked<T: Copy + Default>(values: &[T], mask: impl Fn(usize) -> bool) -> Vec<T> {
+    fn masked<T: Clone + Default>(values: &[T], mask: impl Fn(usize) -> bool) -> Vec<T> {
         values
             .iter()
             .enumerate()
-            .map(|(i, &x)| if mask(i) { x } else { T::default() })
+            .map(|(i, x)| if mask(i) { x.clone() } else { T::default() })
             .collect()
     }
     let data = match &t.data {
@@ -47,6 +47,14 @@ pub fn trilu(t: &Tensor, k: Option<&Tensor>, upper: bool) -> Result<Tensor> {
         Data::F64(v) => Data::F64(masked(v, mask)),
         Data::I64(v) => Data::I64(masked(v, mask)),
         Data::I32(v) => Data::I32(masked(v, mask)),
+        Data::U8(v) => Data::U8(masked(v, mask)),
+        Data::I8(v) => Data::I8(masked(v, mask)),
+        Data::U16(v) => Data::U16(masked(v, mask)),
+        Data::I16(v) => Data::I16(masked(v, mask)),
+        Data::U32(v) => Data::U32(masked(v, mask)),
+        Data::U64(v) => Data::U64(masked(v, mask)),
+        Data::Strings(v) => Data::Strings(masked(v, mask)),
+        Data::Small(k, v) => Data::Small(*k, masked(v, mask)),
         Data::Bool(v) => Data::Bool(masked(v, mask)),
     };
     Ok(Tensor {
@@ -196,6 +204,23 @@ pub fn arg_extreme(t: &Tensor, index: i64, keep: bool, last: bool, max: bool) ->
                 Data::F64(v) => best(v, base, width, step, last, max),
                 Data::I64(v) => best(v, base, width, step, last, max),
                 Data::I32(v) => best(v, base, width, step, last, max),
+                Data::U8(v) => best(v, base, width, step, last, max),
+                Data::I8(v) => best(v, base, width, step, last, max),
+                Data::U16(v) => best(v, base, width, step, last, max),
+                Data::I16(v) => best(v, base, width, step, last, max),
+                Data::U32(v) => best(v, base, width, step, last, max),
+                Data::U64(v) => best(v, base, width, step, last, max),
+                Data::Strings(v) => best(v, base, width, step, last, max),
+                Data::Small(k, v) => best(
+                    &v.iter()
+                        .map(|&x| crate::small::decode(*k, x))
+                        .collect::<Vec<_>>(),
+                    base,
+                    width,
+                    step,
+                    last,
+                    max,
+                ),
                 Data::Bool(v) => best(v, base, width, step, last, max),
             }
         })

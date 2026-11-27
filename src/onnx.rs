@@ -104,6 +104,8 @@ pub struct Attribute {
     pub floats: Vec<f32>,
     #[prost(int64, repeated, tag = "8")]
     pub ints: Vec<i64>,
+    #[prost(bytes = "vec", repeated, tag = "9")]
+    pub strings: Vec<Vec<u8>>,
     #[prost(int32, tag = "20")]
     pub kind: i32,
 }
@@ -120,6 +122,10 @@ pub struct TensorProto {
     pub ints: Vec<i32>,
     #[prost(int64, repeated, tag = "7")]
     pub longs: Vec<i64>,
+    #[prost(uint64, repeated, tag = "11")]
+    pub unsigned: Vec<u64>,
+    #[prost(bytes = "vec", repeated, tag = "6")]
+    pub strings: Vec<Vec<u8>>,
     #[prost(double, repeated, tag = "10")]
     pub doubles: Vec<f64>,
     #[prost(string, tag = "8")]

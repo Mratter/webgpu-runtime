@@ -185,6 +185,21 @@ impl Binary {
         })
     }
 
+    pub fn unsigned(self, a: u64, b: u64) -> Result<u64> {
+        Ok(match self {
+            Self::Add => a.wrapping_add(b),
+            Self::Sub => a.wrapping_sub(b),
+            Self::Mul => a.wrapping_mul(b),
+            Self::Max => a.max(b),
+            Self::Min => a.min(b),
+            Self::Div if b != 0 => a / b,
+            Self::Mod { .. } if b != 0 => a % b,
+            Self::Div | Self::Mod { .. } => {
+                return Err(Error::Invalid("integer divisor is zero".into()));
+            }
+            _ => return Err(Error::Unsupported(format!("unsigned {self:?}"))),
+        })
+    }
     binary_float!(apply, f32);
     binary_float!(apply64, f64);
 }
@@ -230,6 +245,7 @@ impl Logical {
 #[derive(Debug, Clone)]
 pub enum Op {
     Bitwise(Logical),
+    BitShift(bool),
     BitwiseNot,
     Clip {
         min_attr: f32,
@@ -282,6 +298,7 @@ pub enum Op {
     },
     ConstantOfShape(Tensor),
     Cast(i64),
+    CastUnclamped(Option<i64>),
     CastLike,
     Concat(i64),
     Gather {
@@ -414,6 +431,7 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "BitShift" => &["direction"],
             "Clip" if version < 11 => &["min", "max"],
             "Trilu" => &["upper"],
             "CumSum" if version >= 11 => &["exclusive", "reverse"],
@@ -526,6 +544,11 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "BitShift" => Op::BitShift(match attr(n, "direction", 3)?.map(|a| a.s.as_slice()) {
+                Some(b"LEFT") => true,
+                Some(b"RIGHT") => false,
+                _ => return Err(Error::Invalid("BitShift direction".into())),
+            }),
             "BitwiseAnd" if version >= 18 => Op::Bitwise(Logical::And),
             "BitwiseOr" if version >= 18 => Op::Bitwise(Logical::Or),
             "BitwiseXor" if version >= 18 => Op::Bitwise(Logical::Xor),
@@ -647,6 +670,17 @@ impl Instruction {
                     }
                 };
                 Op::ConstantOfShape(fill)
+            }
+            "Cast" | "CastLike" if attr(n, "saturate", 2)?.is_some_and(|a| a.i == 0) => {
+                Op::CastUnclamped(if n.op == "Cast" {
+                    Some(
+                        attr(n, "to", 2)?
+                            .ok_or_else(|| Error::Invalid("Cast target".into()))?
+                            .i,
+                    )
+                } else {
+                    None
+                })
             }
             "Cast" => Op::Cast(
                 attr(n, "to", 2)?
@@ -871,7 +905,7 @@ impl Instruction {
             Op::BatchNorm { .. } => 5..=5,
             Op::Where => 3..=3,
             Op::Slice { .. } => 3..=5,
-            Op::CastLike | Op::Gather { .. } => 2..=2,
+            Op::CastLike | Op::CastUnclamped(None) | Op::Gather { .. } => 2..=2,
             Op::Concat(_) => 1..=usize::MAX,
             Op::MatMul => 2..=2,
             Op::Gemm { .. } | Op::Conv(_) => 2..=3,
@@ -888,7 +922,9 @@ impl Instruction {
                 ..
             } => 1..=2,
             Op::Constant(_) => 0..=0,
-            Op::Binary(_) | Op::Compare(_) | Op::Logical(_) | Op::Bitwise(_) => 2..=2,
+            Op::Binary(_) | Op::Compare(_) | Op::Logical(_) | Op::Bitwise(_) | Op::BitShift(_) => {
+                2..=2
+            }
             Op::Reduce {
                 input_axes: true, ..
             } => 1..=2,

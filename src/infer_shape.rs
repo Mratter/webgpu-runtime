@@ -40,6 +40,7 @@ pub(crate) fn output_shapes(
         | Op::IsNaN
         | Op::Identity
         | Op::Cast(_)
+        | Op::CastUnclamped(_)
         | Op::CastLike
         | Op::Clip { .. }
         | Op::Trilu { .. }
@@ -48,6 +49,7 @@ pub(crate) fn output_shapes(
         Op::Binary(_)
         | Op::Compare(_)
         | Op::Logical(_)
+        | Op::BitShift(_)
         | Op::Bitwise(_)
         | Op::Variadic { .. }
         | Op::Where => {

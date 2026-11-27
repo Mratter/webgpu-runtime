@@ -13,6 +13,7 @@ mod pool;
 pub mod reduce;
 pub mod shape;
 mod slice;
+mod small;
 pub mod tensor;
 pub mod train;
 
