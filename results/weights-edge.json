@@ -1,0 +1,452 @@
+[
+  {
+    "version": " (BrowserWebGpu, Other)",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      38.899999998509884,
+      32.20000000298023,
+      33.20000000298023
+    ],
+    "outputs": [
+      {
+        "name": "resnetv17_dense0_fwd",
+        "max_abs": 9.5367431640625e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 33.20000000298023,
+    "model": "resnet50/resnet50-v1-12.onnx",
+    "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "runtime",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": " (BrowserWebGpu, Other)",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      108.5,
+      111.30000000447035,
+      128.5
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 0.00048065185546875,
+        "passed": true
+      },
+      {
+        "name": "present.0.key",
+        "max_abs": 5.245208740234375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.value",
+        "max_abs": 1.6689300537109375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.key",
+        "max_abs": 2.7418136596679688e-05,
+        "passed": true
+      },
+      {
+        "name": "present.1.value",
+        "max_abs": 1.5139579772949219e-05,
+        "passed": true
+      },
+      {
+        "name": "present.2.key",
+        "max_abs": 2.682209014892578e-05,
+        "passed": true
+      },
+      {
+        "name": "present.2.value",
+        "max_abs": 1.8894672393798828e-05,
+        "passed": true
+      },
+      {
+        "name": "present.3.key",
+        "max_abs": 4.76837158203125e-05,
+        "passed": true
+      },
+      {
+        "name": "present.3.value",
+        "max_abs": 2.1852552890777588e-05,
+        "passed": true
+      },
+      {
+        "name": "present.4.key",
+        "max_abs": 3.8623809814453125e-05,
+        "passed": true
+      },
+      {
+        "name": "present.4.value",
+        "max_abs": 2.467632293701172e-05,
+        "passed": true
+      },
+      {
+        "name": "present.5.key",
+        "max_abs": 4.076957702636719e-05,
+        "passed": true
+      },
+      {
+        "name": "present.5.value",
+        "max_abs": 3.90857458114624e-05,
+        "passed": true
+      },
+      {
+        "name": "present.6.key",
+        "max_abs": 4.57763671875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.6.value",
+        "max_abs": 3.516674041748047e-05,
+        "passed": true
+      },
+      {
+        "name": "present.7.key",
+        "max_abs": 3.1828880310058594e-05,
+        "passed": true
+      },
+      {
+        "name": "present.7.value",
+        "max_abs": 4.214048385620117e-05,
+        "passed": true
+      },
+      {
+        "name": "present.8.key",
+        "max_abs": 4.7087669372558594e-05,
+        "passed": true
+      },
+      {
+        "name": "present.8.value",
+        "max_abs": 4.482269287109375e-05,
+        "passed": true
+      },
+      {
+        "name": "present.9.key",
+        "max_abs": 2.8640031814575195e-05,
+        "passed": true
+      },
+      {
+        "name": "present.9.value",
+        "max_abs": 3.719329833984375e-05,
+        "passed": true
+      },
+      {
+        "name": "present.10.key",
+        "max_abs": 3.170967102050781e-05,
+        "passed": true
+      },
+      {
+        "name": "present.10.value",
+        "max_abs": 4.673004150390625e-05,
+        "passed": true
+      },
+      {
+        "name": "present.11.key",
+        "max_abs": 2.6464462280273438e-05,
+        "passed": true
+      },
+      {
+        "name": "present.11.value",
+        "max_abs": 4.0650367736816406e-05,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 111.30000000447035,
+    "model": "gpt2/model.onnx",
+    "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "runtime",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": " (BrowserWebGpu, Other)",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      361.6000000014901,
+      450.29999999701977,
+      408.1000000014901
+    ],
+    "outputs": [
+      {
+        "name": "last_hidden_state",
+        "max_abs": 0.0001239776611328125,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.0",
+        "max_abs": 1.4424324035644531e-05,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.1",
+        "max_abs": 2.130866050720215e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.2",
+        "max_abs": 7.778406143188477e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.3",
+        "max_abs": 7.018446922302246e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 408.1000000014901,
+    "model": "whisper-tiny/encoder_model.onnx",
+    "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "runtime",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": " (BrowserWebGpu, Other)",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      118.69999999552965,
+      144,
+      119.79999999701977
+    ],
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 3.4332275390625e-05,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.key",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.value",
+        "max_abs": 9.5367431640625e-07,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.key",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.value",
+        "max_abs": 1.430511474609375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.key",
+        "max_abs": 5.7220458984375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.value",
+        "max_abs": 4.127621650695801e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.key",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.value",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.key",
+        "max_abs": 5.0961971282958984e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.value",
+        "max_abs": 3.516674041748047e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.key",
+        "max_abs": 2.5033950805664062e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.value",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.key",
+        "max_abs": 5.8710575103759766e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.value",
+        "max_abs": 5.856156349182129e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.key",
+        "max_abs": 1.7881393432617188e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.value",
+        "max_abs": 3.337860107421875e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.0",
+        "max_abs": 5.960464477539062e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.1",
+        "max_abs": 5.960464477539062e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.2",
+        "max_abs": 1.0728836059570312e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.3",
+        "max_abs": 9.834766387939453e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.0",
+        "max_abs": 7.82310962677002e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.1",
+        "max_abs": 3.0919909477233887e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.2",
+        "max_abs": 1.043081283569336e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.3",
+        "max_abs": 3.073364496231079e-08,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 119.79999999701977,
+    "model": "whisper-tiny/decoder_model.onnx",
+    "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "runtime",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  },
+  {
+    "version": " (BrowserWebGpu, Other)",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "ampere",
+      "fallback": false
+    },
+    "milliseconds": [
+      18.30000000447035,
+      14.600000001490116,
+      13.599999994039536
+    ],
+    "outputs": [
+      {
+        "name": "predicted_noise",
+        "max_abs": 3.874301910400391e-06,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "browser": "158.0.4370.45",
+    "median_ms": 14.600000001490116,
+    "model": "monodiffuse/mnist_conditional_fp32.onnx",
+    "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
+    "machine": {
+      "os": "Windows",
+      "os_version": "10.0.26200",
+      "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+      "nvidia_devices": [
+        "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
+      ]
+    },
+    "warmups": 1,
+    "repeats": 3,
+    "backend": "runtime",
+    "atol": 0.0001,
+    "rtol": 0.0001
+  }
+]

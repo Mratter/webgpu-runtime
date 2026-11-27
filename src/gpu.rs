@@ -3,7 +3,7 @@ use crate::{
     ir::{Op, Program},
     tensor::{Data, Tensor, volume},
 };
-use std::{cell::RefCell, collections::HashMap};
+use std::{cell::RefCell, collections::HashMap, rc::Rc};
 use wgpu::util::DeviceExt;
 
 #[derive(Clone, Copy)]
@@ -27,6 +27,8 @@ pub struct Gpu {
     device: wgpu::Device,
     queue: wgpu::Queue,
     pipelines: RefCell<HashMap<String, wgpu::ComputePipeline>>,
+    scratch: Rc<RefCell<ScratchPool>>,
+    encoder: RefCell<Option<wgpu::CommandEncoder>>,
     pub adapter: String,
     dispatched: std::cell::Cell<u64>,
 }
@@ -82,11 +84,35 @@ impl InferenceSession {
     }
 }
 
+#[derive(Default)]
+struct ScratchPool {
+    free: HashMap<u64, Vec<wgpu::Buffer>>,
+    bytes: u64,
+}
+
+struct Storage {
+    raw: wgpu::Buffer,
+    pool: Option<Rc<RefCell<ScratchPool>>>,
+}
+
+impl Drop for Storage {
+    fn drop(&mut self) {
+        if let Some(pool) = &self.pool {
+            let mut pool = pool.borrow_mut();
+            let size = self.raw.size();
+            if pool.bytes + size <= 128 * 1024 * 1024 {
+                pool.free.entry(size).or_default().push(self.raw.clone());
+                pool.bytes += size;
+            }
+        }
+    }
+}
+
 #[derive(Clone)]
 pub(crate) struct Value {
     pub dtype: i32,
     pub shape: Vec<usize>,
-    buffer: Option<wgpu::Buffer>,
+    buffer: Option<Rc<Storage>>,
     pub(crate) integers: Option<Vec<i64>>,
     known: Option<std::rc::Rc<Tensor>>,
 }
@@ -153,6 +179,8 @@ impl Gpu {
             queue,
             pipelines: Default::default(),
             dispatched: Default::default(),
+            scratch: Default::default(),
+            encoder: Default::default(),
             adapter: format!("{} ({:?}, {:?})", info.name, info.backend, info.device_type),
         })
     }
@@ -262,14 +290,16 @@ impl Gpu {
         } else {
             bytemuck::cast_slice(floats)
         };
-        value.buffer = Some(
-            self.device
+        value.buffer = Some(Rc::new(Storage {
+            pool: None,
+            raw: self
+                .device
                 .create_buffer_init(&wgpu::util::BufferInitDescriptor {
                     label: None,
                     contents: bytes,
                     usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
                 }),
-        );
+        }));
         Ok(value)
     }
 
@@ -297,12 +327,24 @@ impl Gpu {
         if gy > limit {
             return Err(Error::Unsupported("GPU dispatch dimensions".into()));
         }
-        let buf = self.device.create_buffer(&wgpu::BufferDescriptor {
-            label: None,
-            size: size.max(4),
-            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
-            mapped_at_creation: false,
-        });
+        let size = size.max(4);
+        let recycled = self
+            .scratch
+            .borrow_mut()
+            .free
+            .get_mut(&size)
+            .and_then(Vec::pop);
+        let buf = if let Some(buffer) = recycled {
+            self.scratch.borrow_mut().bytes -= size;
+            buffer
+        } else {
+            self.device.create_buffer(&wgpu::BufferDescriptor {
+                label: None,
+                size,
+                usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_SRC,
+                mapped_at_creation: false,
+            })
+        };
         if n > 0 {
             let mut src =
                 String::from("fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }\n");
@@ -340,7 +382,7 @@ impl Gpu {
             });
             let entries = args
                 .iter()
-                .map(|x| x.buffer.as_ref().unwrap())
+                .map(|x| &x.buffer.as_ref().unwrap().raw)
                 .chain(std::iter::once(&buf))
                 .enumerate()
                 .map(|(j, b)| wgpu::BindGroupEntry {
@@ -353,17 +395,21 @@ impl Gpu {
                 layout: &pipeline.get_bind_group_layout(0),
                 entries: &entries,
             });
-            let mut encoder = self.device.create_command_encoder(&Default::default());
+            let mut batch = self.encoder.borrow_mut();
+            let encoder = batch
+                .get_or_insert_with(|| self.device.create_command_encoder(&Default::default()));
             {
                 let mut pass = encoder.begin_compute_pass(&Default::default());
                 pass.set_pipeline(pipeline);
                 pass.set_bind_group(0, &bind, &[]);
                 pass.dispatch_workgroups(gx as u32, gy as u32, 1);
             }
-            self.queue.submit([encoder.finish()]);
             self.dispatched.set(self.dispatched.get() + 1);
         }
-        out.buffer = Some(buf);
+        out.buffer = Some(Rc::new(Storage {
+            raw: buf,
+            pool: Some(self.scratch.clone()),
+        }));
         Ok(out)
     }
 
@@ -385,7 +431,7 @@ impl Gpu {
                 mapped_at_creation: false,
             });
             let mut encoder = self.device.create_command_encoder(&Default::default());
-            encoder.copy_buffer_to_buffer(v.buffer.as_ref().unwrap(), 0, &staging, 0, size);
+            encoder.copy_buffer_to_buffer(&v.buffer.as_ref().unwrap().raw, 0, &staging, 0, size);
             self.queue.submit([encoder.finish()]);
             let (tx, rx) = futures_channel::oneshot::channel();
             staging.slice(..).map_async(wgpu::MapMode::Read, move |r| {
@@ -487,10 +533,33 @@ impl Gpu {
         program: &Program,
         inputs: Vec<Tensor>,
         passes: Passes,
+        trace: Option<&mut crate::ir::Shapes>,
+        peak: Option<&mut u64>,
+        weights: Option<&HashMap<String, Value>>,
+    ) -> Result<Vec<Tensor>> {
+        // Encoding is synchronous. Submit or discard its commands before any readback yields.
+        let encoded = self.encode(program, inputs, passes, trace, peak, weights);
+        let encoder = self.encoder.take();
+        let outputs = encoded?;
+        if let Some(encoder) = encoder {
+            self.queue.submit([encoder.finish()]);
+        }
+        let mut tensors = Vec::with_capacity(outputs.len());
+        for output in &outputs {
+            tensors.push(self.download(output).await?);
+        }
+        Ok(tensors)
+    }
+
+    fn encode(
+        &self,
+        program: &Program,
+        inputs: Vec<Tensor>,
+        passes: Passes,
         mut trace: Option<&mut crate::ir::Shapes>,
         mut peak: Option<&mut u64>,
         weights: Option<&HashMap<String, Value>>,
-    ) -> Result<Vec<Tensor>> {
+    ) -> Result<Vec<Value>> {
         program.validate_inputs(&inputs)?;
         let mut values = HashMap::new();
         if let Some(weights) = weights {
@@ -511,7 +580,7 @@ impl Gpu {
                 let distinct: std::collections::HashSet<_> = values
                     .values()
                     .chain(extra)
-                    .filter_map(|v| v.buffer.as_ref())
+                    .filter_map(|v| v.buffer.as_ref().map(|b| &b.raw))
                     .collect();
                 *p = (*p).max(distinct.into_iter().map(wgpu::Buffer::size).sum::<u64>());
             }
@@ -702,10 +771,10 @@ impl Gpu {
                 values.insert(output_name, out);
             }
         }
-        let mut outputs = Vec::new();
-        for name in &program.outputs {
-            outputs.push(self.download(&values[name]).await?);
-        }
-        Ok(outputs)
+        Ok(program
+            .outputs
+            .iter()
+            .map(|name| values[name].clone())
+            .collect())
     }
 }
