@@ -7,6 +7,8 @@ from local_server import serving
 import json
 from pathlib import Path
 import re
+import platform
+import shutil
 import statistics
 import subprocess
 import sys
@@ -189,6 +191,24 @@ def main():
     unknown = set(args.names) - {k.split("/")[0] for k in PINS}
     if unknown:
         parser.error("unknown model: " + ", ".join(sorted(unknown)))
+    machine = {
+        "os": platform.system(),
+        "os_version": platform.version(),
+        "cpu": platform.processor(),
+    }
+    smi = shutil.which("nvidia-smi")
+    if smi:
+        driver = subprocess.run(
+            [
+                smi,
+                "--query-gpu=name,driver_version,memory.total",
+                "--format=csv,noheader",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if driver.returncode == 0:
+            machine["nvidia_devices"] = driver.stdout.strip().splitlines()
     records = []
     dest = ROOT / "results" / f"speed-{args.backend}.json"
     if dest.exists():
@@ -208,6 +228,7 @@ def main():
         result.update(
             model=key,
             sha256=PINS[key]["sha256"],
+            machine=machine,
             warmups=1,
             repeats=REPEAT,
             backend=args.backend,

@@ -19,10 +19,10 @@ try {
         $counts.failed += [int]$suite.Matches[0].Groups[2].Value
         $counts.ignored += [int]$suite.Matches[0].Groups[3].Value
     }
-    $counts['cases'] = @($testLines | Select-String '^test (.+) \.\.\. (ok|FAILED|ignored.*)$' | ForEach-Object {
+    $counts['cases'] = @($testLines | Sort-Object | Select-String '^test (.+) \.\.\. (ok|FAILED|ignored.*)$' | ForEach-Object {
         [ordered]@{ name = $_.Matches[0].Groups[1].Value; outcome = $_.Matches[0].Groups[2].Value }
     })
-    $counts | ConvertTo-Json | Set-Content results/tests.json -Encoding ascii
+    $counts | ConvertTo-Json -Depth 4 | Set-Content results/tests.json -Encoding ascii
     if ($testExit) { throw 'Tests failed' }
     $pin = Get-Content -Raw scripts/onnx.json | ConvertFrom-Json
     & $cargo run --quiet --locked --bin conformance -- "vendor/node-$($pin.tag)" results

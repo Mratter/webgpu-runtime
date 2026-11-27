@@ -550,6 +550,14 @@ impl Gpu {
                         crate::loss::validate_labels(ids, *classes, *ignore)?;
                         args[0].clone()
                     }
+                    Op::Size => {
+                        let size = i64::try_from(volume(&args[0].shape)?)
+                            .map_err(|_| Error::Invalid("Size exceeds int64".into()))?;
+                        self.constant(&Tensor {
+                            shape: vec![],
+                            data: Data::I64(vec![size]),
+                        })?
+                    }
                     Op::Shape { start, end } => {
                         self.constant(&crate::shape::slice_shape(&args[0].shape, *start, *end))?
                     }

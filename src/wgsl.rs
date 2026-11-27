@@ -406,6 +406,41 @@ pub(crate) fn execute(
                 )?
                 .with_dtype(9));
         }
+        Op::Not if a.dtype == 9 => {
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words()],
+                    a.shape.clone(),
+                    "dst[i]=select(0.,1.,a0[i]==0.);",
+                )?
+                .with_dtype(9));
+        }
+        Op::IsNaN if a.dtype == 1 => {
+            return Ok(gpu
+                .dispatch(
+                    &[a],
+                    a.shape.clone(),
+                    "dst[i]=select(0.,1.,(bitcast<u32>(a0[i])&0x7fffffffu)>0x7f800000u);",
+                )?
+                .with_dtype(9));
+        }
+        Op::Logical(f) if a.dtype == 9 && args[1].dtype == 9 => {
+            let shape = broadcast(&a.shape, &args[1].shape)?;
+            let left = index(&a.shape, &shape, "i")?;
+            let right = index(&args[1].shape, &shape, "i")?;
+            let op = match f {
+                crate::ir::Logical::And => "&&",
+                crate::ir::Logical::Or => "||",
+                crate::ir::Logical::Xor => "!=",
+            };
+            return Ok(gpu
+                .dispatch(
+                    &[&a.words(), &args[1].words()],
+                    shape,
+                    &format!("dst[i]=select(0.,1.,(a0[{left}]!=0.){op}(a1[{right}]!=0.));"),
+                )?
+                .with_dtype(9));
+        }
         Op::Where if a.dtype == 9 && args[1].dtype == args[2].dtype => {
             let shape = broadcast(&a.shape, &broadcast(&args[1].shape, &args[2].shape)?)?;
             let c = index(&a.shape, &shape, "i")?;

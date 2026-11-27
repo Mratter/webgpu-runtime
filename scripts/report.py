@@ -142,6 +142,19 @@ for name, record in (("Native", steps), ("Edge", browser)):
     headline.append(
         f"| {name} TinyLM, {train['parameter_count']:,} parameters | {len(train['losses'])} AdamW steps {status}, largest loss difference {error:.3g} |"
     )
+headline.extend(
+    [
+        "",
+        "| AdamW step | PyTorch CPU loss | Native WebGPU loss | Edge WebGPU loss |",
+        "|---:|---:|---:|---:|",
+    ]
+)
+for i, loss in enumerate(train["losses"]):
+    cells = [
+        f"{v[i]:.7f}" if i < len(v) else "missing"
+        for v in (steps.get("losses", []), browser.get("losses", []))
+    ]
+    headline.append(f"| {i + 1} | {loss:.7f} | {cells[0]} | {cells[1]} |")
 headline += ["", "<!-- measured:end -->"]
 readme = ROOT / "README.md"
 body = readme.read_text(encoding="utf-8")
