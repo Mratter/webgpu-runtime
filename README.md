@@ -10,19 +10,23 @@ NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu). Suite tag v1.18.0.
 | Check | Result |
 |---|---|
 | CPU ONNX node cases | 876/1,450 passed, 573 unsupported, 1 failed |
-| WebGPU ONNX node cases | 618/1,450 passed, 831 unsupported, 1 failed |
+| WebGPU ONNX node cases | 762/1,450 passed, 687 unsupported, 1 failed |
 | WebGPU passes without a compute dispatch | 49 |
 | Full model graphs against ONNX Runtime CPU | 10/10 graph/backend runs passed |
 | CPU gradients against PyTorch | 939/940 graphs passed |
 | WebGPU gradients against PyTorch | 939/940 graphs passed |
-| Native TinyLM, 10,573,440 parameters | 3 AdamW steps passed, largest loss difference 2.38e-06 |
-| Edge TinyLM, 10,573,440 parameters | 3 AdamW steps passed, largest loss difference 2.38e-06 |
+| Native TinyLM, 10,573,440 parameters | 240 AdamW steps passed, largest loss difference 7.15e-06 |
+| Edge TinyLM, 10,573,440 parameters | 240 AdamW steps passed, largest loss difference 1.57e-05 |
 
 | AdamW step | PyTorch CPU loss | Native WebGPU loss | Edge WebGPU loss |
 |---:|---:|---:|---:|
 | 1 | 7.6573439 | 7.6573415 | 7.6573415 |
-| 2 | 7.4986234 | 7.4986258 | 7.4986258 |
-| 3 | 7.5759907 | 7.5759912 | 7.5759912 |
+| 121 | 5.8531680 | 5.8531718 | 5.8531713 |
+| 240 | 5.3432064 | 5.3432059 | 5.3432059 |
+
+Each loss is checked with absolute tolerance 0.0005 and relative tolerance 0.0001.
+
+![TinyLM losses and absolute differences per training step](results/tinylm-curves.png)
 
 <!-- measured:end -->
 
@@ -39,7 +43,7 @@ NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu). Suite tag v1.18.0.
 
 The node suite counts every directory in the pinned release. A pass requires every output in every dataset to match shape, type and value. Unsupported cases keep their place in the denominator. A numerical mismatch makes the check command exit nonzero after writing the report. The pinned AveragePool fixture rounds its expected values more coarsely than the comparison tolerance. The diagnostic records both ONNX Runtime and the double-precision arithmetic for its first window. [Pooling discrepancy](results/pool-precision.json)
 
-The model checks use seeded inputs and inspect all outputs, including decoder caches. The diffusion check covers a single denoising call. The TinyLM comparison covers a short AdamW run with identical story tokens and dropout masks. The gradient ledger retains a float32 LayerNormalization discrepancy on both backends. Operator and dtype coverage varies by backend. GPU arithmetic uses float32. Control flow, sequences, external tensor files and some ONNX operator variants remain unsupported.
+The model checks use seeded inputs and inspect all outputs, including decoder caches. The diffusion check covers a single denoising call. The TinyLM comparison covers the full recorded AdamW run with identical story tokens and dropout masks. The gradient ledger retains a float32 LayerNormalization discrepancy on both backends. Operator and dtype coverage varies by backend. GPU storage supports float32, signed int32 and promoted binary16. Supported binary16 arithmetic rounds the result at each operator boundary. Control flow, sequences, external tensor files and some ONNX operator variants remain unsupported.
 
 ## Run locally on Windows
 

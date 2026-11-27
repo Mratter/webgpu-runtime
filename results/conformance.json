@@ -1153,7 +1153,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 12,
       "name": "test_attention_3d_attn_mask_expanded",
       "operators": [
         "Add",
@@ -1179,8 +1179,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1202,7 +1201,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 13,
       "name": "test_attention_3d_causal_expanded",
       "operators": [
         "Add",
@@ -1229,8 +1228,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1267,7 +1265,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 12,
       "name": "test_attention_3d_diff_heads_sizes_attn_mask_expanded",
       "operators": [
         "Add",
@@ -1293,8 +1291,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1316,7 +1313,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 13,
       "name": "test_attention_3d_diff_heads_sizes_causal_expanded",
       "operators": [
         "Add",
@@ -1343,15 +1340,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_diff_heads_sizes_expanded",
       "operators": [
         "Add",
@@ -1377,8 +1373,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1400,7 +1395,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_diff_heads_sizes_scaled_expanded",
       "operators": [
         "Add",
@@ -1426,8 +1421,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1449,7 +1443,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 13,
       "name": "test_attention_3d_diff_heads_sizes_softcap_expanded",
       "operators": [
         "Add",
@@ -1476,8 +1470,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1499,7 +1492,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_diff_heads_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -1525,15 +1518,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_expanded",
       "operators": [
         "Add",
@@ -1559,8 +1551,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1597,7 +1588,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 12,
       "name": "test_attention_3d_gqa_attn_mask_expanded",
       "operators": [
         "Add",
@@ -1623,8 +1614,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1646,7 +1636,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 13,
       "name": "test_attention_3d_gqa_causal_expanded",
       "operators": [
         "Add",
@@ -1673,15 +1663,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_gqa_expanded",
       "operators": [
         "Add",
@@ -1707,8 +1696,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1730,7 +1718,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_gqa_scaled_expanded",
       "operators": [
         "Add",
@@ -1756,8 +1744,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1779,7 +1766,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 13,
       "name": "test_attention_3d_gqa_softcap_expanded",
       "operators": [
         "Add",
@@ -1806,8 +1793,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1829,7 +1815,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_gqa_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -1855,8 +1841,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1878,7 +1863,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 11,
       "name": "test_attention_3d_scaled_expanded",
       "operators": [
         "Add",
@@ -1904,8 +1889,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1927,7 +1911,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 13,
       "name": "test_attention_3d_softcap_expanded",
       "operators": [
         "Add",
@@ -1954,8 +1938,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -1977,7 +1960,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -2003,8 +1986,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2041,7 +2023,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_bias_expanded",
       "operators": [
         "Add",
@@ -2067,15 +2049,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_expanded",
       "operators": [
         "Add",
@@ -2101,8 +2082,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2124,7 +2104,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 16,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softcap_expanded",
       "operators": [
         "Add",
@@ -2151,8 +2131,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2174,7 +2153,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 14,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softmax_expanded",
       "operators": [
         "Add",
@@ -2200,8 +2179,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2253,7 +2231,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_attn_mask_bool_expanded",
       "operators": [
         "Add",
@@ -2279,15 +2257,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_attn_mask_expanded",
       "operators": [
         "Add",
@@ -2313,8 +2290,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2336,7 +2312,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 12,
       "name": "test_attention_4d_causal_expanded",
       "operators": [
         "Add",
@@ -2363,8 +2339,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2401,7 +2376,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_diff_heads_sizes_attn_mask_expanded",
       "operators": [
         "Add",
@@ -2427,8 +2402,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2450,7 +2424,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 12,
       "name": "test_attention_4d_diff_heads_sizes_causal_expanded",
       "operators": [
         "Add",
@@ -2477,15 +2451,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_diff_heads_sizes_expanded",
       "operators": [
         "Add",
@@ -2511,8 +2484,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2534,7 +2506,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_diff_heads_sizes_scaled_expanded",
       "operators": [
         "Add",
@@ -2560,8 +2532,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2583,7 +2554,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 12,
       "name": "test_attention_4d_diff_heads_sizes_softcap_expanded",
       "operators": [
         "Add",
@@ -2610,8 +2581,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2633,7 +2603,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 13,
       "name": "test_attention_4d_diff_heads_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -2659,15 +2629,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_expanded",
       "operators": [
         "Add",
@@ -2693,8 +2662,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2731,7 +2699,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_gqa_attn_mask_expanded",
       "operators": [
         "Add",
@@ -2757,8 +2725,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2780,7 +2747,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 12,
       "name": "test_attention_4d_gqa_causal_expanded",
       "operators": [
         "Add",
@@ -2807,15 +2774,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_gqa_expanded",
       "operators": [
         "Add",
@@ -2841,8 +2807,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2864,7 +2829,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_gqa_scaled_expanded",
       "operators": [
         "Add",
@@ -2890,8 +2855,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2913,7 +2877,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 12,
       "name": "test_attention_4d_gqa_softcap_expanded",
       "operators": [
         "Add",
@@ -2940,8 +2904,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -2963,7 +2926,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 13,
       "name": "test_attention_4d_gqa_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -2989,8 +2952,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3012,7 +2974,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_scaled_expanded",
       "operators": [
         "Add",
@@ -3038,8 +3000,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3061,7 +3022,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 12,
       "name": "test_attention_4d_softcap_expanded",
       "operators": [
         "Add",
@@ -3088,8 +3049,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3111,7 +3071,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 13,
       "name": "test_attention_4d_with_past_and_present_expanded",
       "operators": [
         "Add",
@@ -3137,8 +3097,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3175,7 +3134,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 13,
       "name": "test_attention_4d_with_past_and_present_qk_matmul_bias_expanded",
       "operators": [
         "Add",
@@ -3201,15 +3160,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 6,
+      "dispatches": 13,
       "name": "test_attention_4d_with_past_and_present_qk_matmul_expanded",
       "operators": [
         "Add",
@@ -3235,8 +3193,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3273,7 +3230,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_with_qk_matmul_bias_expanded",
       "operators": [
         "Add",
@@ -3299,15 +3256,14 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 3,
+      "dispatches": 10,
       "name": "test_attention_4d_with_qk_matmul_expanded",
       "operators": [
         "Add",
@@ -3333,8 +3289,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3356,7 +3311,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 13,
       "name": "test_attention_4d_with_qk_matmul_softcap_expanded",
       "operators": [
         "Add",
@@ -3383,8 +3338,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3406,7 +3360,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 4,
+      "dispatches": 11,
       "name": "test_attention_4d_with_qk_matmul_softmax_expanded",
       "operators": [
         "Add",
@@ -3432,8 +3386,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4268,7 +4221,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_blackmanwindow_expanded",
       "operators": [
         "Add",
@@ -4281,7 +4234,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -4304,7 +4257,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_blackmanwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -4317,7 +4270,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -4374,7 +4327,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(11)",
         "status": "unsupported"
       }
     },
@@ -4382,14 +4335,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_FLOAT16_to_FLOAT",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4403,7 +4355,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(23)",
         "status": "unsupported"
       }
     },
@@ -4418,7 +4370,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(17)",
         "status": "unsupported"
       }
     },
@@ -4433,7 +4385,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(18)",
         "status": "unsupported"
       }
     },
@@ -4448,7 +4400,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(19)",
         "status": "unsupported"
       }
     },
@@ -4463,7 +4415,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(20)",
         "status": "unsupported"
       }
     },
@@ -4478,7 +4430,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(22)",
         "status": "unsupported"
       }
     },
@@ -4493,7 +4445,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(21)",
         "status": "unsupported"
       }
     },
@@ -4680,14 +4632,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_FLOAT_to_FLOAT16",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU Cast(10)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4926,7 +4877,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(17)",
         "status": "unsupported"
       }
     },
@@ -4941,7 +4892,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(18)",
         "status": "unsupported"
       }
     },
@@ -4956,7 +4907,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(19)",
         "status": "unsupported"
       }
     },
@@ -4971,7 +4922,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU Cast(20)",
         "status": "unsupported"
       }
     },
@@ -5131,7 +5082,7 @@
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
@@ -5145,7 +5096,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU tensor data type 11",
         "status": "unsupported"
       }
     },
@@ -5153,28 +5104,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT16_to_FLOAT",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT16_to_FLOAT_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -5359,28 +5308,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT_to_FLOAT16",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT_to_FLOAT16_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7797,28 +7744,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_equal",
       "operators": [
         "Equal"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_equal_bcast",
       "operators": [
         "Equal"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -9078,7 +9023,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_hammingwindow_expanded",
       "operators": [
         "Add",
@@ -9091,7 +9036,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -9114,7 +9059,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_hammingwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -9127,7 +9072,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -9150,7 +9095,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_hannwindow_expanded",
       "operators": [
         "Add",
@@ -9163,7 +9108,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -9186,7 +9131,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_hannwindow_symmetric_expanded",
       "operators": [
         "Add",
@@ -9199,7 +9144,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -9760,7 +9705,7 @@
         "IsNaN"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU IsNaN",
         "status": "unsupported"
       }
     },
@@ -11987,7 +11932,7 @@
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU variadic type",
         "status": "unsupported"
       }
     },
@@ -12043,7 +11988,7 @@
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU variadic type",
         "status": "unsupported"
       }
     },
@@ -12520,7 +12465,7 @@
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
+        "reason": "GPU variadic type",
         "status": "unsupported"
       }
     },
@@ -12576,7 +12521,7 @@
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU variadic type",
         "status": "unsupported"
       }
     },
@@ -12729,14 +12674,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_broadcast",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12757,14 +12701,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_mod_mixed_sign_float16",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 10",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12813,14 +12756,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_mixed_sign_int32",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13094,14 +13036,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_nllloss_NC",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13126,14 +13067,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13159,14 +13099,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13199,14 +13138,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1_mean_weight_negative_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13240,14 +13178,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1_weight",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13276,14 +13213,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1_weight_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13317,14 +13253,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_nllloss_NCd1d2",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13349,14 +13284,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1d2_no_weight_reduction_mean_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13389,14 +13323,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1d2_reduction_mean",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13422,14 +13355,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_nllloss_NCd1d2_reduction_sum",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13455,14 +13387,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_nllloss_NCd1d2_with_weight",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13489,14 +13420,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1d2_with_weight_reduction_mean",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13525,14 +13455,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13560,14 +13489,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: Some(0), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13600,14 +13528,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_nllloss_NCd1d2d3_none_no_weight_negative_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13638,14 +13565,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_nllloss_NCd1d2d3_sum_weight_high_ii",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13678,14 +13604,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_nllloss_NCd1d2d3d4d5_mean_weight",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -13714,14 +13639,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_nllloss_NCd1d2d3d4d5_none_no_weight",
       "operators": [
         "NegativeLogLikelihoodLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14323,7 +14247,7 @@
         "Pow"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -14383,7 +14307,7 @@
         "Pow"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -14398,7 +14322,7 @@
         "Pow"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU int32 binary operator",
         "status": "unsupported"
       }
     },
@@ -14836,7 +14760,7 @@
         "Range"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 6",
+        "reason": "GPU Range",
         "status": "unsupported"
       }
     },
@@ -18844,21 +18768,20 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_NCd1_mean_weight_negative_ii",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_NCd1_mean_weight_negative_ii_expanded",
       "operators": [
         "Constant",
@@ -18869,29 +18792,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_NCd1_mean_weight_negative_ii_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(-1), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_NCd1_mean_weight_negative_ii_log_prob_expanded",
       "operators": [
         "Constant",
@@ -18903,29 +18824,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(-1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_expanded",
       "operators": [
         "Constant",
@@ -18936,29 +18855,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: None, ignore: Some(-5), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_NCd1d2d3_none_no_weight_negative_ii_log_prob_expanded",
       "operators": [
         "Constant",
@@ -18970,22 +18887,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: Some(-5), from_logits: false }",
-        "status": "unsupported"
-      }
-    },
-    {
-      "cpu": {
         "status": "passed"
-      },
-      "dispatches": 0,
-      "name": "test_sce_NCd1d2d3_sum_weight_high_ii",
-      "operators": [
-        "SoftmaxCrossEntropyLoss"
-      ],
-      "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: true }",
-        "status": "unsupported"
       }
     },
     {
@@ -18993,6 +18895,19 @@
         "status": "passed"
       },
       "dispatches": 5,
+      "name": "test_sce_NCd1d2d3_sum_weight_high_ii",
+      "operators": [
+        "SoftmaxCrossEntropyLoss"
+      ],
+      "webgpu": {
+        "status": "passed"
+      }
+    },
+    {
+      "cpu": {
+        "status": "passed"
+      },
+      "dispatches": 7,
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_expanded",
       "operators": [
         "Constant",
@@ -19003,22 +18918,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: false }",
-        "status": "unsupported"
-      }
-    },
-    {
-      "cpu": {
         "status": "passed"
-      },
-      "dispatches": 0,
-      "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob",
-      "operators": [
-        "SoftmaxCrossEntropyLoss"
-      ],
-      "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Sum, ignore: Some(10), from_logits: true }",
-        "status": "unsupported"
       }
     },
     {
@@ -19026,6 +18926,19 @@
         "status": "passed"
       },
       "dispatches": 5,
+      "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob",
+      "operators": [
+        "SoftmaxCrossEntropyLoss"
+      ],
+      "webgpu": {
+        "status": "passed"
+      }
+    },
+    {
+      "cpu": {
+        "status": "passed"
+      },
+      "dispatches": 7,
       "name": "test_sce_NCd1d2d3_sum_weight_high_ii_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19037,29 +18950,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: Some(10), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_NCd1d2d3d4d5_mean_weight",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_expanded",
       "operators": [
         "Constant",
@@ -19070,29 +18981,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_NCd1d2d3d4d5_mean_weight_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19104,29 +19013,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_expanded",
       "operators": [
         "Constant",
@@ -19137,29 +19044,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_NCd1d2d3d4d5_none_no_weight_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19171,43 +19076,40 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_3d",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_3d_expanded",
       "operators": [
         "Constant",
@@ -19218,29 +19120,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_3d_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_3d_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19252,15 +19152,14 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_expanded",
       "operators": [
         "Constant",
@@ -19271,29 +19170,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19305,43 +19202,40 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii_3d",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_3d_expanded",
       "operators": [
         "Constant",
@@ -19352,29 +19246,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii_3d_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_3d_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19386,29 +19278,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii_4d",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_4d_expanded",
       "operators": [
         "Constant",
@@ -19419,29 +19309,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii_4d_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_4d_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19453,15 +19341,14 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_expanded",
       "operators": [
         "Constant",
@@ -19472,29 +19359,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_no_weight_ii_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_no_weight_ii_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19506,29 +19391,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_expanded",
       "operators": [
         "Constant",
@@ -19539,43 +19422,40 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(0), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii_3d",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_3d_expanded",
       "operators": [
         "Constant",
@@ -19586,29 +19466,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii_3d_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(1), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_3d_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19620,29 +19498,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(1), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii_4d",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_4d_expanded",
       "operators": [
         "Constant",
@@ -19653,29 +19529,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii_4d_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(2), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_4d_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19687,15 +19561,14 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(2), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_expanded",
       "operators": [
         "Constant",
@@ -19706,29 +19579,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(0), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_ii_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: Some(0), from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_ii_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19740,29 +19611,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: Some(0), from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 8,
       "name": "test_sce_mean_weight_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Mean, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 10,
       "name": "test_sce_mean_weight_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19774,29 +19643,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Mean, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_none",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_none_expanded",
       "operators": [
         "Constant",
@@ -19807,29 +19674,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_none_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_none_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19841,29 +19706,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_none_weights",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_none_weights_expanded",
       "operators": [
         "Constant",
@@ -19874,29 +19737,27 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_sce_none_weights_log_prob",
       "operators": [
         "SoftmaxCrossEntropyLoss"
       ],
       "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: None, ignore: None, from_logits: true }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 5,
+      "dispatches": 6,
       "name": "test_sce_none_weights_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19908,22 +19769,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: None, ignore: None, from_logits: false }",
-        "status": "unsupported"
-      }
-    },
-    {
-      "cpu": {
         "status": "passed"
-      },
-      "dispatches": 0,
-      "name": "test_sce_sum",
-      "operators": [
-        "SoftmaxCrossEntropyLoss"
-      ],
-      "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: true }",
-        "status": "unsupported"
       }
     },
     {
@@ -19931,6 +19777,19 @@
         "status": "passed"
       },
       "dispatches": 5,
+      "name": "test_sce_sum",
+      "operators": [
+        "SoftmaxCrossEntropyLoss"
+      ],
+      "webgpu": {
+        "status": "passed"
+      }
+    },
+    {
+      "cpu": {
+        "status": "passed"
+      },
+      "dispatches": 7,
       "name": "test_sce_sum_expanded",
       "operators": [
         "Constant",
@@ -19941,22 +19800,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
-        "status": "unsupported"
-      }
-    },
-    {
-      "cpu": {
         "status": "passed"
-      },
-      "dispatches": 0,
-      "name": "test_sce_sum_log_prob",
-      "operators": [
-        "SoftmaxCrossEntropyLoss"
-      ],
-      "webgpu": {
-        "reason": "GPU multi-output Loss { aggregate: Sum, ignore: None, from_logits: true }",
-        "status": "unsupported"
       }
     },
     {
@@ -19964,6 +19808,19 @@
         "status": "passed"
       },
       "dispatches": 5,
+      "name": "test_sce_sum_log_prob",
+      "operators": [
+        "SoftmaxCrossEntropyLoss"
+      ],
+      "webgpu": {
+        "status": "passed"
+      }
+    },
+    {
+      "cpu": {
+        "status": "passed"
+      },
+      "dispatches": 7,
       "name": "test_sce_sum_log_prob_expanded",
       "operators": [
         "Constant",
@@ -19975,8 +19832,7 @@
         "Transpose"
       ],
       "webgpu": {
-        "reason": "GPU Loss { aggregate: Sum, ignore: None, from_logits: false }",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -23210,9 +23066,8 @@
     "ai.onnx.preview.training::Momentum": 3
   },
   "operators_in_unsupported_webgpu_cases": {
-    "Add": 64,
+    "Add": 17,
     "AffineGrid": 4,
-    "And": 47,
     "ArgMax": 16,
     "ArgMin": 16,
     "Attention": 47,
@@ -23224,17 +23079,17 @@
     "BitwiseOr": 4,
     "BitwiseXor": 4,
     "BlackmanWindow": 2,
-    "Cast": 143,
-    "CastLike": 31,
+    "Cast": 92,
+    "CastLike": 29,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
     "Clip": 6,
     "Col2Im": 5,
     "Compress": 4,
-    "Concat": 57,
-    "Constant": 113,
-    "ConstantOfShape": 54,
+    "Concat": 10,
+    "Constant": 32,
+    "ConstantOfShape": 7,
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "Cos": 6,
@@ -23244,11 +23099,11 @@
     "DepthToSpace": 2,
     "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 69,
+    "Div": 22,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
-    "Equal": 62,
+    "Equal": 13,
     "Exp": 9,
     "EyeLike": 3,
     "GRU": 4,
@@ -23262,7 +23117,7 @@
     "HammingWindow": 2,
     "HannWindow": 2,
     "Hardmax": 7,
-    "Identity": 70,
+    "Identity": 6,
     "If": 7,
     "ImageDecoder": 9,
     "IsInf": 4,
@@ -23272,10 +23127,9 @@
     "LayerNormalization": 19,
     "Less": 2,
     "Log": 9,
-    "LogSoftmax": 34,
     "Loop": 11,
     "LpPool": 8,
-    "MatMul": 51,
+    "MatMul": 4,
     "MatMulInteger": 1,
     "Max": 19,
     "MaxPool": 3,
@@ -23284,13 +23138,11 @@
     "MelWeightMatrix": 1,
     "Min": 13,
     "Mish": 1,
-    "Mod": 59,
-    "Mul": 65,
+    "Mod": 9,
+    "Mul": 18,
     "Neg": 7,
-    "NegativeLogLikelihoodLoss": 52,
     "NonMaxSuppression": 9,
     "NonZero": 1,
-    "Not": 47,
     "OneHot": 4,
     "OptionalGetElement": 4,
     "OptionalHasElement": 7,
@@ -23308,7 +23160,7 @@
     "ReduceSum": 15,
     "RegexFullMatch": 3,
     "Relu": 2,
-    "Reshape": 85,
+    "Reshape": 4,
     "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -23323,30 +23175,24 @@
     "SequenceInsert": 2,
     "SequenceLength": 6,
     "SequenceMap": 6,
-    "Shape": 87,
+    "Shape": 6,
     "Shrink": 2,
     "Size": 4,
     "Slice": 17,
-    "Softmax": 47,
-    "SoftmaxCrossEntropyLoss": 34,
     "SpaceToDepth": 2,
     "SplitToSequence": 3,
-    "Sqrt": 47,
-    "Squeeze": 54,
+    "Squeeze": 7,
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
     "Sub": 25,
-    "Tanh": 8,
     "TfIdfVectorizer": 7,
-    "Tile": 47,
     "TopK": 7,
-    "Transpose": 85,
-    "Trilu": 6,
+    "Transpose": 4,
     "Unique": 6,
     "Unsqueeze": 11,
     "Upsample": 1,
-    "Where": 56,
+    "Where": 9,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,
     "ai.onnx.ml::LabelEncoder": 4,
@@ -23361,9 +23207,9 @@
   },
   "webgpu": {
     "failed": 1,
-    "passed": 618,
+    "passed": 762,
     "total": 1450,
-    "unsupported": 831
+    "unsupported": 687
   },
   "webgpu_passes_without_dispatch": 49
 }

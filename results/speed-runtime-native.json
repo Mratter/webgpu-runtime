@@ -1,9 +1,15 @@
 [
   {
     "milliseconds": [
-      53.5745,
-      51.3671,
-      51.249900000000004
+      50.952999999999996,
+      49.0032,
+      49.2298,
+      49.5738,
+      49.330400000000004,
+      49.258900000000004,
+      49.232699999999994,
+      49.221000000000004,
+      49.260999999999996
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -14,7 +20,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 51.3671,
+    "median_ms": 49.258900000000004,
     "model": "resnet50/resnet50-v1-12.onnx",
     "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
     "machine": {
@@ -25,17 +31,23 @@
         "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
       ]
     },
-    "warmups": 1,
-    "repeats": 3,
+    "warmups": 3,
+    "repeats": 9,
     "backend": "runtime-native",
     "atol": 0.0001,
     "rtol": 0.0001
   },
   {
     "milliseconds": [
-      86.9387,
-      84.85589999999999,
-      84.2519
+      90.4401,
+      81.564,
+      79.0783,
+      79.2992,
+      78.19460000000001,
+      78.6813,
+      78.0825,
+      79.489,
+      78.7546
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -166,7 +178,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 84.85589999999999,
+    "median_ms": 79.0783,
     "model": "gpt2/model.onnx",
     "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
     "machine": {
@@ -177,17 +189,23 @@
         "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
       ]
     },
-    "warmups": 1,
-    "repeats": 3,
+    "warmups": 3,
+    "repeats": 9,
     "backend": "runtime-native",
     "atol": 0.0001,
     "rtol": 0.0001
   },
   {
     "milliseconds": [
-      157.39839999999998,
-      160.0764,
-      153.4873
+      157.7411,
+      157.308,
+      155.9789,
+      155.68619999999999,
+      156.7479,
+      157.0602,
+      156.47230000000002,
+      155.31619999999998,
+      157.6214
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -218,7 +236,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 157.39839999999998,
+    "median_ms": 156.7479,
     "model": "whisper-tiny/encoder_model.onnx",
     "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
     "machine": {
@@ -229,17 +247,23 @@
         "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
       ]
     },
-    "warmups": 1,
-    "repeats": 3,
+    "warmups": 3,
+    "repeats": 9,
     "backend": "runtime-native",
     "atol": 0.0001,
     "rtol": 0.0001
   },
   {
     "milliseconds": [
-      62.051,
-      60.9015,
-      60.419
+      61.885799999999996,
+      57.4333,
+      56.6766,
+      57.8131,
+      57.5379,
+      58.2286,
+      56.9069,
+      57.2594,
+      56.9043
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -370,7 +394,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 60.9015,
+    "median_ms": 57.4333,
     "model": "whisper-tiny/decoder_model.onnx",
     "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
     "machine": {
@@ -381,17 +405,23 @@
         "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
       ]
     },
-    "warmups": 1,
-    "repeats": 3,
+    "warmups": 3,
+    "repeats": 9,
     "backend": "runtime-native",
     "atol": 0.0001,
     "rtol": 0.0001
   },
   {
     "milliseconds": [
-      6.8782000000000005,
-      6.311,
-      6.2482
+      7.3924,
+      4.8989,
+      4.8412999999999995,
+      4.7395,
+      4.781,
+      4.8770999999999995,
+      5.0383,
+      5.127,
+      4.9046
     ],
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "outputs": [
@@ -402,7 +432,7 @@
       }
     ],
     "passed": true,
-    "median_ms": 6.311,
+    "median_ms": 4.8989,
     "model": "monodiffuse/mnist_conditional_fp32.onnx",
     "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
     "machine": {
@@ -413,8 +443,8 @@
         "NVIDIA GeForce RTX 3050, 610.88, 8192 MiB"
       ]
     },
-    "warmups": 1,
-    "repeats": 3,
+    "warmups": 3,
+    "repeats": 9,
     "backend": "runtime-native",
     "atol": 0.0001,
     "rtol": 0.0001
