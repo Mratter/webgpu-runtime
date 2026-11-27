@@ -1,0 +1,717 @@
+[
+  {
+    "model": "resnet50/resnet50-v1-12.onnx",
+    "sha256": "3f03fdef724b22947eed826f1eef1dc5c34151bb4c37d634f1db89dfa2dd1526",
+    "milliseconds": [
+      29.7194,
+      26.9152,
+      26.782,
+      26.7502,
+      26.8953,
+      26.798,
+      26.8151,
+      26.871699999999997,
+      27.135099999999998
+    ],
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "dispatches": 125,
+    "serialized": {
+      "allocated_scratch_bytes": 0,
+      "dispatch_output_bytes": 107589536,
+      "operators": {
+        "BatchNorm": [
+          53,
+          4.1822
+        ],
+        "Binary": [
+          16,
+          1.3669000000000002
+        ],
+        "Conv": [
+          53,
+          26.6126
+        ],
+        "Flatten": [
+          1,
+          0.0009
+        ],
+        "Gemm": [
+          1,
+          0.3141
+        ],
+        "Pool": [
+          2,
+          0.1758
+        ]
+      },
+      "readback_ms": 1.1107999999999998,
+      "staging_bytes": 4000,
+      "staging_maps": 1,
+      "upload_bytes": 602112
+    },
+    "outputs": [
+      {
+        "name": "resnetv17_dense0_fwd",
+        "max_abs": 1.049041748046875e-05,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "model": "gpt2/model.onnx",
+    "sha256": "42c1e92a21c41ebd3c536d4c6f09732450a43db35977593236f696d3346c7c0d",
+    "milliseconds": [
+      28.0543,
+      21.0442,
+      20.8668,
+      20.646500000000003,
+      20.644699999999997,
+      20.6614,
+      20.6282,
+      20.5369,
+      20.723399999999998
+    ],
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "dispatches": 512,
+    "serialized": {
+      "allocated_scratch_bytes": 0,
+      "dispatch_output_bytes": 20824728,
+      "operators": {
+        "Binary": [
+          192,
+          13.263199999999996
+        ],
+        "Cast": [
+          3,
+          0.21539999999999998
+        ],
+        "Compare": [
+          3,
+          0.0168
+        ],
+        "Concat": [
+          128,
+          1.7708000000000002
+        ],
+        "ConstantOfShape": [
+          2,
+          0.0179
+        ],
+        "Expand": [
+          2,
+          0.0989
+        ],
+        "Gather": [
+          174,
+          0.5798999999999994
+        ],
+        "Gemm": [
+          48,
+          10.104699999999998
+        ],
+        "MatMul": [
+          25,
+          4.341
+        ],
+        "Range": [
+          1,
+          0.0024
+        ],
+        "Reduce": [
+          50,
+          5.806999999999999
+        ],
+        "Reshape": [
+          148,
+          0.05940000000000002
+        ],
+        "Shape": [
+          89,
+          0.052200000000000045
+        ],
+        "Slice": [
+          2,
+          0.006699999999999999
+        ],
+        "Softmax": [
+          12,
+          0.9927
+        ],
+        "Split": [
+          12,
+          1.1676
+        ],
+        "Squeeze": [
+          180,
+          0.18700000000000008
+        ],
+        "Transpose": [
+          60,
+          4.253900000000001
+        ],
+        "Unary": [
+          1,
+          0.1013
+        ],
+        "Where": [
+          5,
+          0.1552
+        ]
+      },
+      "readback_ms": 1.1425999999999998,
+      "staging_bytes": 824268,
+      "staging_maps": 1,
+      "upload_bytes": 344
+    },
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 0.00028228759765625,
+        "passed": true
+      },
+      {
+        "name": "present.0.key",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.value",
+        "max_abs": 9.5367431640625e-07,
+        "passed": true
+      },
+      {
+        "name": "present.1.key",
+        "max_abs": 3.814697265625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.value",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.key",
+        "max_abs": 4.291534423828125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.value",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.key",
+        "max_abs": 1.33514404296875e-05,
+        "passed": true
+      },
+      {
+        "name": "present.3.value",
+        "max_abs": 1.9073486328125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.4.key",
+        "max_abs": 9.775161743164062e-06,
+        "passed": true
+      },
+      {
+        "name": "present.4.value",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.5.key",
+        "max_abs": 8.106231689453125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.5.value",
+        "max_abs": 3.2782554626464844e-06,
+        "passed": true
+      },
+      {
+        "name": "present.6.key",
+        "max_abs": 6.67572021484375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.6.value",
+        "max_abs": 2.8014183044433594e-06,
+        "passed": true
+      },
+      {
+        "name": "present.7.key",
+        "max_abs": 9.5367431640625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.7.value",
+        "max_abs": 3.814697265625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.8.key",
+        "max_abs": 6.67572021484375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.8.value",
+        "max_abs": 3.3229589462280273e-06,
+        "passed": true
+      },
+      {
+        "name": "present.9.key",
+        "max_abs": 4.76837158203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.9.value",
+        "max_abs": 3.2261013984680176e-06,
+        "passed": true
+      },
+      {
+        "name": "present.10.key",
+        "max_abs": 4.76837158203125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.10.value",
+        "max_abs": 3.993511199951172e-06,
+        "passed": true
+      },
+      {
+        "name": "present.11.key",
+        "max_abs": 3.5762786865234375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.11.value",
+        "max_abs": 1.1444091796875e-05,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "model": "whisper-tiny/encoder_model.onnx",
+    "sha256": "39e81b6c86a5b2b4beda1bb3145486a769d594801f780a66cad1ae72c7ad2c5e",
+    "milliseconds": [
+      132.7824,
+      120.3143,
+      116.5031,
+      132.0882,
+      134.10250000000002,
+      118.30369999999999,
+      116.9119,
+      133.33900000000003,
+      120.1959
+    ],
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "dispatches": 162,
+    "serialized": {
+      "allocated_scratch_bytes": 216000000,
+      "dispatch_output_bytes": 902178000,
+      "operators": {
+        "Binary": [
+          83,
+          26.007400000000008
+        ],
+        "Concat": [
+          40,
+          0.06539999999999999
+        ],
+        "Conv": [
+          2,
+          20.431600000000003
+        ],
+        "Gather": [
+          12,
+          0.0253
+        ],
+        "MatMul": [
+          32,
+          147.21630000000002
+        ],
+        "Reduce": [
+          18,
+          5.9941
+        ],
+        "Reshape": [
+          40,
+          0.0233
+        ],
+        "Shape": [
+          12,
+          0.011000000000000001
+        ],
+        "Softmax": [
+          4,
+          27.9452
+        ],
+        "Squeeze": [
+          68,
+          0.11420000000000002
+        ],
+        "Transpose": [
+          21,
+          5.4148
+        ],
+        "Unary": [
+          6,
+          2.5734999999999997
+        ]
+      },
+      "readback_ms": 179.96200000000002,
+      "staging_bytes": 218304000,
+      "staging_maps": 1,
+      "upload_bytes": 960000
+    },
+    "outputs": [
+      {
+        "name": "last_hidden_state",
+        "max_abs": 0.00013875961303710938,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.0",
+        "max_abs": 6.794929504394531e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.1",
+        "max_abs": 2.652406692504883e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.2",
+        "max_abs": 5.066394805908203e-06,
+        "passed": true
+      },
+      {
+        "name": "encoder_attentions.3",
+        "max_abs": 3.129243850708008e-06,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "model": "whisper-tiny/decoder_model.onnx",
+    "sha256": "d7668e6e5d90c757759d2a29c918f5f24f6eef073fc5a17c5b86c1a68a17555f",
+    "milliseconds": [
+      55.4931,
+      48.1488,
+      48.4409,
+      48.1477,
+      50.8812,
+      49.655199999999994,
+      49.509699999999995,
+      49.463899999999995,
+      48.608
+    ],
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "dispatches": 250,
+    "serialized": {
+      "allocated_scratch_bytes": 0,
+      "dispatch_output_bytes": 57864288,
+      "operators": {
+        "Binary": [
+          119,
+          7.948200000000003
+        ],
+        "Cast": [
+          3,
+          0.0066
+        ],
+        "Compare": [
+          2,
+          0.0077
+        ],
+        "Concat": [
+          92,
+          0.10120000000000011
+        ],
+        "ConstantOfShape": [
+          2,
+          0.0181
+        ],
+        "Expand": [
+          1,
+          0.0033
+        ],
+        "Gather": [
+          28,
+          0.49820000000000014
+        ],
+        "MatMul": [
+          57,
+          16.8448
+        ],
+        "Range": [
+          1,
+          0.0018
+        ],
+        "Reduce": [
+          26,
+          2.4726
+        ],
+        "Reshape": [
+          91,
+          0.03660000000000002
+        ],
+        "Shape": [
+          30,
+          0.0193
+        ],
+        "Slice": [
+          3,
+          0.16940000000000002
+        ],
+        "Softmax": [
+          8,
+          0.6974
+        ],
+        "Squeeze": [
+          172,
+          0.15890000000000024
+        ],
+        "Transpose": [
+          40,
+          3.241199999999999
+        ],
+        "Unary": [
+          4,
+          0.2657
+        ],
+        "Where": [
+          2,
+          0.0056
+        ]
+      },
+      "readback_ms": 43.1068,
+      "staging_bytes": 19524108,
+      "staging_maps": 1,
+      "upload_bytes": 2304328
+    },
+    "outputs": [
+      {
+        "name": "logits",
+        "max_abs": 3.0517578125e-05,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.key",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.decoder.value",
+        "max_abs": 8.344650268554688e-07,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.key",
+        "max_abs": 2.6226043701171875e-06,
+        "passed": true
+      },
+      {
+        "name": "present.0.encoder.value",
+        "max_abs": 1.3113021850585938e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.key",
+        "max_abs": 5.7220458984375e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.decoder.value",
+        "max_abs": 4.0121376514434814e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.key",
+        "max_abs": 1.9073486328125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.1.encoder.value",
+        "max_abs": 1.5497207641601562e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.key",
+        "max_abs": 5.364418029785156e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.decoder.value",
+        "max_abs": 3.933906555175781e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.key",
+        "max_abs": 2.5033950805664062e-06,
+        "passed": true
+      },
+      {
+        "name": "present.2.encoder.value",
+        "max_abs": 2.1457672119140625e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.key",
+        "max_abs": 5.7853758335113525e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.decoder.value",
+        "max_abs": 5.386769771575928e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.key",
+        "max_abs": 1.9073486328125e-06,
+        "passed": true
+      },
+      {
+        "name": "present.3.encoder.value",
+        "max_abs": 2.86102294921875e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.0",
+        "max_abs": 5.364418029785156e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.1",
+        "max_abs": 4.76837158203125e-07,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.2",
+        "max_abs": 1.7285346984863281e-06,
+        "passed": true
+      },
+      {
+        "name": "decoder_attentions.3",
+        "max_abs": 1.1026859283447266e-06,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.0",
+        "max_abs": 4.936009645462036e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.1",
+        "max_abs": 2.3096799850463867e-07,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.2",
+        "max_abs": 9.685754776000977e-08,
+        "passed": true
+      },
+      {
+        "name": "cross_attentions.3",
+        "max_abs": 5.4016709327697754e-08,
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  {
+    "model": "monodiffuse/mnist_conditional_fp32.onnx",
+    "sha256": "8562896336d9e02e88e7fcd04d583db8327baaab59240e3e3b73a54fd664dd81",
+    "milliseconds": [
+      7.3445,
+      6.1178,
+      6.0436,
+      6.037,
+      6.0186,
+      5.988,
+      5.9337,
+      5.827,
+      5.7907
+    ],
+    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
+    "dispatches": 91,
+    "serialized": {
+      "allocated_scratch_bytes": 0,
+      "dispatch_output_bytes": 2364868,
+      "operators": {
+        "Binary": [
+          23,
+          2.3972
+        ],
+        "Cast": [
+          1,
+          0.1688
+        ],
+        "Concat": [
+          5,
+          0.2842
+        ],
+        "Conv": [
+          16,
+          3.5307000000000004
+        ],
+        "Gather": [
+          1,
+          0.0841
+        ],
+        "Gemm": [
+          7,
+          0.7361
+        ],
+        "InstanceNorm": [
+          11,
+          3.1863999999999995
+        ],
+        "Pool": [
+          2,
+          0.2094
+        ],
+        "Reshape": [
+          22,
+          0.017300000000000003
+        ],
+        "ResizeNearest": [
+          2,
+          0.32420000000000004
+        ],
+        "Shape": [
+          13,
+          0.0189
+        ],
+        "Slice": [
+          2,
+          0.0118
+        ],
+        "Squeeze": [
+          11,
+          0.0082
+        ],
+        "Unary": [
+          14,
+          1.3304
+        ]
+      },
+      "readback_ms": 1.5347,
+      "staging_bytes": 3136,
+      "staging_maps": 1,
+      "upload_bytes": 3148
+    },
+    "outputs": [
+      {
+        "name": "predicted_noise",
+        "max_abs": 3.6954879760742188e-06,
+        "passed": true
+      }
+    ],
+    "passed": true
+  }
+]
