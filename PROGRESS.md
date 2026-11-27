@@ -1,12 +1,12 @@
 # Runtime progress
 
-M0–M7 have working implementations. The inference session retains weights and compiles each distinct shader once per device. Scratch buffers return to a bounded pool after their last reader. GPT-2 reuses its attention cache and Whisper keeps the encoder output on the GPU. See the [speed experiments](BENCHMARKS.md) for each optimization and both external comparisons. The three-sample CUDA run still included long first calls. The latest comparison uses three warmups and nine samples on every backend. Native GPT-2 has the largest remaining gap to PyTorch CUDA.
+M7 is complete. Final verification ran through `scripts/check.ps1 -All`. The [headline table](README.md#measured-on-the-local-machine) and [benchmarks](BENCHMARKS.md) are generated from the raw results. Run `python scripts/serve_web.py` to open the demo locally. [Architecture and code-review questions](docs/TOUR.md)
 
-The [node suite](results/summary.md) passes 876/1,450 on CPU and 762/1,450 on WebGPU. GPU additions include expanded attention, classification losses, int32 data and binary16 arithmetic with float32 intermediates. The [training curves](results/tinylm-curves.png) cover 240 AdamW steps on the same full-context story batches. To reproduce, use the existing environments and run `scripts/check.ps1 -All`. The page is served by `python scripts/serve_web.py`.
+The GPU trainer keeps weights, gradients and both AdamW moments on the device. Native and Edge read the loss and gradient validity flags at each update. Warm inference batches host readback, retains constant transposes and fuses single-use expressions. The [native profiles](results/native-profile-final.json) count dispatches, logical buffer writes, allocations and staged reads.
 
-**Known discrepancies.** The rounded AveragePool fixture and the float32 LayerNormalization gradient miss their original tolerances. Keep both visible. [Pool diagnostic](results/pool-precision.json) · [Gradient diagnostic](results/layer-precision.json)
+Two comparisons retain their original failures. The [AveragePool note](results/averagepool.md) gives the upstream fixture values. The [LayerNormalization note](results/layer-normalization.md) compares the generated backward probe at two precisions. The node suite passes 889/1,450 on CPU and 809/1,450 on WebGPU. Both backends pass 949/950 gradient graphs. The full check returns nonzero for the two documented discrepancies.
 
-**Next three steps.** Profile native GPT-2 dispatch and readback costs, then the ResNet convolution kernels. Move validated AdamW updates and moments onto the GPU. Extend the remaining integer and reduction kernels using the unsupported-case ledger.
+**Optional follow-up:** decide whether the AveragePool fixture merits an upstream report, run the same checks on a second adapter, and extend the TinyLM trajectory before drawing longer-run conclusions.
 
 ## Bandwidth
 
