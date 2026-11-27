@@ -1,0 +1,11 @@
+[package]
+name = "tensor-runtime"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Foundry"
+
+[dependencies]
+prost = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
