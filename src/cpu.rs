@@ -34,6 +34,20 @@ fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         data: a.data.clone(),
     };
     match op {
+        Op::Cast(to) => {
+            return Ok(Tensor {
+                shape: a.shape.clone(),
+                data: a.data.cast(*to)?,
+            });
+        }
+        Op::CastLike => {
+            return Ok(Tensor {
+                shape: a.shape.clone(),
+                data: a.data.cast(i64::from(args[1].data.dtype()))?,
+            });
+        }
+        Op::Concat(axis) => return crate::shape::concat(args, *axis),
+        Op::Gather { axis, elements } => return crate::shape::gather(a, args[1], *axis, *elements),
         Op::Conv(conv) => return conv.run(args),
         Op::MatMul => return crate::matrix::matmul(a, args[1]),
         Op::Gemm {

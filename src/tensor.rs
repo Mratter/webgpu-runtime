@@ -9,6 +9,50 @@ pub enum Data {
 }
 
 impl Data {
+    pub fn dtype(&self) -> i32 {
+        match self {
+            Self::F32(_) => 1,
+            Self::I32(_) => 6,
+            Self::I64(_) => 7,
+            Self::Bool(_) => 9,
+        }
+    }
+
+    pub(crate) fn cast(&self, to: i64) -> Result<Self> {
+        if i64::from(self.dtype()) == to {
+            return Ok(self.clone());
+        }
+        Ok(match (self, to) {
+            (Self::F32(v), 6) => Self::I32(v.iter().map(|&x| x as i32).collect()),
+            (Self::F32(v), 7) => Self::I64(v.iter().map(|&x| x as i64).collect()),
+            (Self::F32(v), 9) => Self::Bool(v.iter().map(|&x| x != 0.0).collect()),
+            (Self::I32(v), 1) => Self::F32(v.iter().map(|&x| x as f32).collect()),
+            (Self::I32(v), 7) => Self::I64(v.iter().map(|&x| x as i64).collect()),
+            (Self::I32(v), 9) => Self::Bool(v.iter().map(|&x| x != 0).collect()),
+            (Self::I64(v), 1) => Self::F32(v.iter().map(|&x| x as f32).collect()),
+            (Self::I64(v), 6) => Self::I32(v.iter().map(|&x| x as i32).collect()),
+            (Self::I64(v), 9) => Self::Bool(v.iter().map(|&x| x != 0).collect()),
+            (Self::Bool(v), 1) => Self::F32(v.iter().map(|&x| u8::from(x) as f32).collect()),
+            (Self::Bool(v), 6) => Self::I32(v.iter().map(|&x| i32::from(x)).collect()),
+            (Self::Bool(v), 7) => Self::I64(v.iter().map(|&x| i64::from(x)).collect()),
+            _ => return Err(Error::Unsupported(format!("Cast to tensor data type {to}"))),
+        })
+    }
+
+    pub(crate) fn extend_slice(
+        &mut self,
+        other: &Self,
+        range: std::ops::Range<usize>,
+    ) -> Result<()> {
+        match (self, other) {
+            (Self::F32(a), Self::F32(b)) => a.extend_from_slice(&b[range]),
+            (Self::I32(a), Self::I32(b)) => a.extend_from_slice(&b[range]),
+            (Self::I64(a), Self::I64(b)) => a.extend_from_slice(&b[range]),
+            (Self::Bool(a), Self::Bool(b)) => a.extend_from_slice(&b[range]),
+            _ => return Err(Error::Invalid("Concat input data types differ".into())),
+        }
+        Ok(())
+    }
     pub(crate) fn select(&self, indices: impl Iterator<Item = usize>) -> Self {
         match self {
             Self::F32(v) => Self::F32(indices.map(|i| v[i]).collect()),

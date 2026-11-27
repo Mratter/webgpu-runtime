@@ -171,6 +171,13 @@ pub enum Logical {
 }
 #[derive(Debug)]
 pub enum Op {
+    Cast(i64),
+    CastLike,
+    Concat(i64),
+    Gather {
+        axis: i64,
+        elements: bool,
+    },
     Conv(crate::conv::Conv),
     MatMul,
     Gemm {
@@ -241,6 +248,28 @@ pub(crate) fn attr<'a>(node: &'a Node, name: &str, kind: i32) -> Result<Option<&
     Ok(a)
 }
 
+fn constant(node: &Node) -> Result<Tensor> {
+    use crate::tensor::Data;
+    let [a] = node.attrs.as_slice() else {
+        return Err(Error::Invalid("Constant needs one value attribute".into()));
+    };
+    let (shape, data) = match (a.name.as_str(), a.kind) {
+        ("value", 4) => {
+            return Tensor::decode(
+                a.tensor
+                    .as_ref()
+                    .ok_or_else(|| Error::Invalid("missing constant tensor".into()))?,
+            );
+        }
+        ("value_int", 2) => (vec![], Data::I64(vec![a.i])),
+        ("value_float", 1) => (vec![], Data::F32(vec![a.f])),
+        ("value_ints", 7) => (vec![a.ints.len()], Data::I64(a.ints.clone())),
+        ("value_floats", 6) => (vec![a.floats.len()], Data::F32(a.floats.clone())),
+        _ => return Err(Error::Invalid("Constant attribute type".into())),
+    };
+    Ok(Tensor { shape, data })
+}
+
 impl Instruction {
     fn lower(n: &Node, version: i64) -> Result<Self> {
         if !n.domain.is_empty() && n.domain != "ai.onnx" {
@@ -248,6 +277,9 @@ impl Instruction {
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
+            "Cast" => &["to", "saturate"],
+            "CastLike" => &["saturate"],
+            "Concat" | "Gather" | "GatherElements" => &["axis"],
             "Conv" => &[
                 "kernel_shape",
                 "pads",
@@ -274,7 +306,13 @@ impl Instruction {
                 }
             }
             "Softmax" | "LogSoftmax" => &["axis"],
-            "Constant" => &["value"],
+            "Constant" => &[
+                "value",
+                "value_int",
+                "value_ints",
+                "value_float",
+                "value_floats",
+            ],
             "Elu" | "ThresholdedRelu" => {
                 alpha = 1.0;
                 &["alpha"]
@@ -311,6 +349,21 @@ impl Instruction {
             }
         }
         let op = match n.op.as_str() {
+            "Cast" => Op::Cast(
+                attr(n, "to", 2)?
+                    .ok_or_else(|| Error::Invalid("missing Cast target".into()))?
+                    .i,
+            ),
+            "CastLike" => Op::CastLike,
+            "Concat" => Op::Concat(
+                attr(n, "axis", 2)?
+                    .ok_or_else(|| Error::Invalid("missing Concat axis".into()))?
+                    .i,
+            ),
+            "Gather" | "GatherElements" => Op::Gather {
+                axis: attr(n, "axis", 2)?.map_or(0, |a| a.i),
+                elements: n.op == "GatherElements",
+            },
             "Conv" => Op::Conv(crate::conv::Conv::load(n)?),
             "MatMul" => Op::MatMul,
             "Gemm" if version >= 7 => Op::Gemm {
@@ -369,11 +422,7 @@ impl Instruction {
                     input_axes: version >= if n.op == "ReduceSum" { 13 } else { 18 },
                 }
             }
-            "Constant" => Op::Constant(Tensor::decode(
-                attr(n, "value", 4)?
-                    .and_then(|a| a.tensor.as_ref())
-                    .ok_or_else(|| Error::Invalid("constant value missing".into()))?,
-            )?),
+            "Constant" => Op::Constant(constant(n)?),
             "Identity" => Op::Identity,
             "Not" => Op::Not,
             "IsNaN" => Op::IsNaN,
@@ -452,6 +501,8 @@ impl Instruction {
             inputs.pop();
         }
         let arity = match op {
+            Op::CastLike | Op::Gather { .. } => 2..=2,
+            Op::Concat(_) => 1..=usize::MAX,
             Op::MatMul => 2..=2,
             Op::Gemm { .. } | Op::Conv(_) => 2..=3,
             Op::Reshape { .. }

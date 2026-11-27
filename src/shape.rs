@@ -134,6 +134,90 @@ pub fn transpose(t: &Tensor, perm: Option<&[i64]>) -> Result<Tensor> {
     reindex(t, shape, &strides)
 }
 
+pub fn concat(args: &[&Tensor], index: i64) -> Result<Tensor> {
+    let first = args[0];
+    let axis = axis(index, first.shape.len())?;
+    let mut shape = first.shape.clone();
+    shape[axis] = 0;
+    for t in args {
+        if t.data.dtype() != first.data.dtype()
+            || t.shape.len() != shape.len()
+            || t.shape[..axis] != shape[..axis]
+            || t.shape[axis + 1..] != shape[axis + 1..]
+        {
+            return Err(Error::Invalid(
+                "Concat requires matching types and non-axis dimensions".into(),
+            ));
+        }
+        shape[axis] = shape[axis]
+            .checked_add(t.shape[axis])
+            .ok_or_else(|| Error::Invalid("Concat axis overflow".into()))?;
+    }
+    let mut data = first.data.select(std::iter::empty());
+    if volume(&shape)? > 0 {
+        let inner = volume(&shape[axis + 1..])?;
+        for i in 0..volume(&shape[..axis])? {
+            for t in args {
+                let width = t.shape[axis] * inner;
+                data.extend_slice(&t.data, i * width..(i + 1) * width)?;
+            }
+        }
+    }
+    Ok(Tensor { shape, data })
+}
+
+pub fn gather(t: &Tensor, indices: &Tensor, index: i64, elements: bool) -> Result<Tensor> {
+    let d = axis(index, t.shape.len())?;
+    let values = match &indices.data {
+        Data::I32(v) => v.iter().map(|&i| i64::from(i)).collect(),
+        Data::I64(v) => v.clone(),
+        _ => {
+            return Err(Error::Invalid(
+                "Gather indices must be int32 or int64".into(),
+            ));
+        }
+    };
+    let indices_flat = values
+        .into_iter()
+        .map(|i| axis(i, t.shape[d]))
+        .collect::<Result<Vec<_>>>()?;
+    if elements {
+        if t.shape.len() != indices.shape.len()
+            || t.shape
+                .iter()
+                .zip(&indices.shape)
+                .enumerate()
+                .any(|(i, (a, b))| i != d && b > a)
+        {
+            return Err(Error::Invalid("GatherElements indices shape".into()));
+        }
+        let mut strides = broadcast_strides(&t.shape, &t.shape)?;
+        let step = strides[d];
+        strides[d] = 0;
+        let mapped = indices_flat
+            .iter()
+            .enumerate()
+            .map(|(i, &index)| offset(i, &indices.shape, &strides) + index * step);
+        return Ok(Tensor {
+            shape: indices.shape.clone(),
+            data: t.data.select(mapped),
+        });
+    }
+    let mut shape = t.shape[..d].to_vec();
+    shape.extend(&indices.shape);
+    shape.extend(&t.shape[d + 1..]);
+    let inner = volume(&t.shape[d + 1..])?;
+    let mapped = (0..volume(&shape)?).map(|i| {
+        let slot = i / inner;
+        (slot / indices_flat.len() * t.shape[d] + indices_flat[slot % indices_flat.len()]) * inner
+            + i % inner
+    });
+    Ok(Tensor {
+        shape,
+        data: t.data.select(mapped),
+    })
+}
+
 pub fn expand(t: &Tensor, target: &Tensor) -> Result<Tensor> {
     let requested = int_vector(target)?
         .iter()
