@@ -1,4 +1,5 @@
 mod adjoint;
+mod attention;
 mod autodiff;
 mod conv;
 pub mod cpu;

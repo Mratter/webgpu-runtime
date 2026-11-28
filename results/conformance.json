@@ -1087,8 +1087,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d",
@@ -1096,14 +1095,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_attn_mask",
@@ -1111,7 +1109,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1150,8 +1148,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_causal",
@@ -1159,7 +1156,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1199,8 +1196,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_sizes",
@@ -1208,14 +1204,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_sizes_attn_mask",
@@ -1223,7 +1218,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1262,8 +1257,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_sizes_causal",
@@ -1271,7 +1265,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1344,8 +1338,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_sizes_scaled",
@@ -1353,7 +1346,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1392,8 +1385,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_sizes_softcap",
@@ -1401,7 +1393,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 3.0 })",
         "status": "unsupported"
       }
     },
@@ -1441,8 +1433,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_diff_heads_with_past_and_present",
@@ -1450,7 +1441,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1522,8 +1513,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa",
@@ -1531,14 +1521,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa_attn_mask",
@@ -1546,7 +1535,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1585,8 +1574,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa_causal",
@@ -1594,7 +1582,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1667,8 +1655,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa_scaled",
@@ -1676,7 +1663,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1715,8 +1702,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa_softcap",
@@ -1724,7 +1710,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 3.0 })",
         "status": "unsupported"
       }
     },
@@ -1764,8 +1750,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_gqa_with_past_and_present",
@@ -1773,7 +1758,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(9), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1812,8 +1797,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_scaled",
@@ -1821,7 +1805,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1860,8 +1844,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_softcap",
@@ -1869,7 +1852,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 3.0 })",
         "status": "unsupported"
       }
     },
@@ -1909,8 +1892,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_with_past_and_present",
@@ -1918,7 +1900,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -1957,8 +1939,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_with_past_and_present_qk_matmul",
@@ -1966,14 +1947,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_bias",
@@ -1981,7 +1961,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 1, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2053,8 +2033,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softcap",
@@ -2062,7 +2041,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 2, scale: None, softcap: 2.0 })",
         "status": "unsupported"
       }
     },
@@ -2102,8 +2081,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute kv_num_heads",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_3d_with_past_and_present_qk_matmul_softmax",
@@ -2111,7 +2089,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute kv_num_heads",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: Some(3), kv_heads: Some(3), qk_output: 3, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2150,8 +2128,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d",
@@ -2159,14 +2136,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_attn_mask",
@@ -2174,14 +2150,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_attn_mask_bool",
@@ -2189,7 +2164,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2261,8 +2236,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_causal",
@@ -2270,7 +2244,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2310,8 +2284,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_sizes",
@@ -2319,14 +2292,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_sizes_attn_mask",
@@ -2334,7 +2306,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2373,8 +2345,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_sizes_causal",
@@ -2382,7 +2353,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2455,8 +2426,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute scale",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_sizes_scaled",
@@ -2464,7 +2434,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute scale",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2503,8 +2473,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute softcap",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_sizes_softcap",
@@ -2512,7 +2481,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute softcap",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 2.0 })",
         "status": "unsupported"
       }
     },
@@ -2552,8 +2521,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_diff_heads_with_past_and_present",
@@ -2561,7 +2529,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2633,8 +2601,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa",
@@ -2642,14 +2609,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa_attn_mask",
@@ -2657,7 +2623,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2696,8 +2662,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute is_causal",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa_causal",
@@ -2705,7 +2670,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute is_causal",
+        "reason": "GPU Attention(Attention { causal: true, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2778,8 +2743,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute scale",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa_scaled",
@@ -2787,7 +2751,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute scale",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2826,8 +2790,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute softcap",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa_softcap",
@@ -2835,7 +2798,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute softcap",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 2.0 })",
         "status": "unsupported"
       }
     },
@@ -2875,8 +2838,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_gqa_with_past_and_present",
@@ -2884,7 +2846,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2923,8 +2885,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute scale",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_scaled",
@@ -2932,7 +2893,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute scale",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: Some(0.009999999776482582), softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -2971,8 +2932,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute softcap",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_softcap",
@@ -2980,7 +2940,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute softcap",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 2.0 })",
         "status": "unsupported"
       }
     },
@@ -3020,8 +2980,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_past_and_present",
@@ -3029,7 +2988,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -3068,8 +3027,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_past_and_present_qk_matmul",
@@ -3077,14 +3035,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_past_and_present_qk_matmul_bias",
@@ -3092,7 +3049,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 1, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -3164,8 +3121,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_qk_matmul",
@@ -3173,14 +3129,13 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 0, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_qk_matmul_bias",
@@ -3188,7 +3143,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 1, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -3260,8 +3215,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_qk_matmul_softcap",
@@ -3269,7 +3223,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 2, scale: None, softcap: 2.0 })",
         "status": "unsupported"
       }
     },
@@ -3309,8 +3263,7 @@
     },
     {
       "cpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_attention_4d_with_qk_matmul_softmax",
@@ -3318,7 +3271,7 @@
         "Attention"
       ],
       "webgpu": {
-        "reason": "Attention attribute qk_matmul_output_mode",
+        "reason": "GPU Attention(Attention { causal: false, q_heads: None, kv_heads: None, qk_output: 3, scale: None, softcap: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -22530,9 +22483,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1081,
+    "passed": 1128,
     "total": 1450,
-    "unsupported": 364
+    "unsupported": 317
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22542,7 +22495,6 @@
   "operators_in_unsupported_cpu_cases": {
     "Add": 10,
     "AffineGrid": 4,
-    "Attention": 47,
     "Bernoulli": 3,
     "BlackmanWindow": 2,
     "Cast": 5,
