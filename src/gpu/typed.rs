@@ -3,7 +3,10 @@
 //! Narrow integers compute in 32-bit WGSL arithmetic and wrap the result back to their
 //! width, which gives the same two's complement result as the CPU backend. Low precision
 //! floats decode to f32 exactly and encode with the same rounding rules as `small.rs`.
-use super::layout::{integer_bits, is_signed_integer, wgsl_type, zero};
+use super::{
+    layout::{integer_bits, is_signed_integer, is_wide, wgsl_type, zero},
+    wide,
+};
 use crate::{
     Error, Result,
     gpu::{Gpu, Value},
@@ -22,6 +25,7 @@ pub(crate) fn execute(gpu: &Gpu, op: &Op, args: &[&Value]) -> Result<Option<Valu
             cast(gpu, a, to, false).map(Some)
         }
         Op::CastLike => cast(gpu, a, i64::from(args[1].dtype), true).map(Some),
+        _ if is_wide(a.dtype) => wide::execute(gpu, op, args),
         _ if integer_bits(a.dtype).is_none() => Ok(None),
         Op::Binary(f) if args[1].dtype == a.dtype => binary(gpu, *f, a, args[1]).map(Some),
         Op::Bitwise(f) if args[1].dtype == a.dtype => {
@@ -129,11 +133,11 @@ fn binary(gpu: &Gpu, f: Binary, a: &Value, b: &Value) -> Result<Value> {
     elementwise(gpu, a, b, "", &expr)
 }
 
-/// A WGSL expression for the f32 value of word `w` of an ONNX type. Low precision codes
-/// decode exactly; int64 words already hold their f32 value.
+/// A WGSL expression for the f32 value of word `w` of a 32-bit or narrower ONNX type.
+/// Low precision codes decode exactly.
 fn as_float(dtype: i32, w: &str) -> Result<String> {
     Ok(match dtype {
-        1 | 10 | 9 | 7 => w.to_owned(),
+        1 | 10 | 9 => w.to_owned(),
         16..=23 => format!("decode_{dtype}({w})"),
         d if integer_bits(d).is_some() => format!("f32({w})"),
         _ => return Err(Error::Unsupported(format!("GPU Cast from {dtype}"))),
@@ -145,6 +149,9 @@ fn cast(gpu: &Gpu, a: &Value, to: i64, saturate: bool) -> Result<Value> {
     let from = a.dtype;
     if to == from {
         return Ok(a.clone());
+    }
+    if is_wide(from) || is_wide(to) {
+        return wide_cast(gpu, a, to);
     }
     let mut prelude = String::new();
     if (16..=23).contains(&from) {
@@ -167,9 +174,6 @@ fn cast(gpu: &Gpu, a: &Value, to: i64, saturate: bool) -> Result<Value> {
         _ if integer_bits(to).is_some() && integer_bits(from).is_some() => {
             wrap(to, &format!("bitcast<{}>(a0[i])", wgsl_type(to)))
         }
-        _ if integer_bits(to).is_some() && from == 7 => {
-            wrap(to, &format!("bitcast<{}>(i32(a0[i]))", wgsl_type(to)))
-        }
         // Float to integer conversion truncates and saturates, and NaN becomes zero.
         _ if integer_bits(to).is_some() => {
             let (low, high) = limits(to);
@@ -181,7 +185,6 @@ fn cast(gpu: &Gpu, a: &Value, to: i64, saturate: bool) -> Result<Value> {
             );
             format!("to_integer({x})")
         }
-        // int64 words hold exact f32 values only up to 2^24, so wider results stay on the host.
         _ => return Err(Error::Unsupported(format!("GPU Cast({to})"))),
     };
     let body = format!("dst[i]={expr};");
@@ -189,10 +192,65 @@ fn cast(gpu: &Gpu, a: &Value, to: i64, saturate: bool) -> Result<Value> {
     Ok(value.with_dtype(to))
 }
 
+/// Casts to or from int64, uint64 and double, which `wide.rs` stores as pairs. Every
+/// conversion is exact or rounds once to nearest even. Conversions that would need a
+/// second rounding report as unsupported.
+fn wide_cast(gpu: &Gpu, a: &Value, to: i32) -> Result<Value> {
+    let from = a.dtype;
+    let unsupported = || Err(Error::Unsupported(format!("GPU Cast from {from} to {to}")));
+    let mut prelude = format!("{}{F16}", wide::LIBRARY);
+    let source = if is_wide(from) {
+        wide::load(0, a, "i")
+    } else {
+        "a0[i]".to_owned()
+    };
+    let expr = match (from, to) {
+        (7 | 13, 7 | 13) => "x".to_owned(),
+        (7, 1) => "w_s_to_f32(x)".into(),
+        (13, 1) => "w_u_to_f32(x)".into(),
+        (7, 10) => "to_f16(w_s_to_f32(x))".into(),
+        (13, 10) => "to_f16(w_u_to_f32(x))".into(),
+        (7 | 13, 9) => "select(0.,1.,x.x!=0u||x.y!=0u)".into(),
+        (7 | 13, _) if integer_bits(to).is_some() => {
+            wrap(to, &format!("bitcast<{}>(x.x)", wgsl_type(to)))
+        }
+        (11, 1) => "d_round(x,23u,127)".into(),
+        (11, 10) => "d_round(x,10u,15)".into(),
+        (11, 9) => "select(0.,1.,!d_is_zero(x))".into(),
+        _ if is_wide(from) => return unsupported(),
+        // Narrow integers widen exactly.
+        (_, 7 | 13) if is_signed_integer(from) => {
+            "vec2<u32>(bitcast<u32>(x),select(0u,0xffffffffu,x<0))".into()
+        }
+        (_, 7 | 13) if integer_bits(from).is_some() => "vec2<u32>(x,0u)".into(),
+        (_, 11) if integer_bits(from).is_some_and(|bits| bits <= 16) => "f32_to_d(f32(x))".into(),
+        (_, 7 | 13 | 11) if integer_bits(from).is_none() => {
+            if (16..=23).contains(&from) {
+                prelude += &crate::small::wgsl_decoder(from);
+            }
+            let value = as_float(from, "x")?;
+            if to == 11 {
+                format!("f32_to_d({value})")
+            } else {
+                format!("f32_to_w({value},{})", to == 7)
+            }
+        }
+        _ => return unsupported(),
+    };
+    let store = if is_wide(to) {
+        wide::store(&a.shape, &expr)
+    } else {
+        format!("dst[i]={expr};")
+    };
+    let body = format!("let x={source};{store}");
+    gpu.dispatch_wide(&[a], a.shape.clone(), &prelude, &body, to)
+}
+
 /// Round to float16 and back. `quantizeToF16` is only defined inside the finite range.
 const F16: &str = "fn to_f16(x:f32)->f32 {
-    if is_nan(x) || abs(x)<=65504. { return quantizeToF16(x); }
-    if abs(x)<65520. { return sign(x)*65504.; }
-    return sign(x)*from_bits(0x7f800000u);
+    if is_nan(x) { return x; }
+    if abs(x)<=65504. { return quantizeToF16(x); }
+    if abs(x)<65520. { return select(65504.,-65504.,x<0.); }
+    return bitcast<f32>((bitcast<u32>(x)&0x80000000u)|0x7f800000u);
 }
 ";

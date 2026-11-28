@@ -179,3 +179,187 @@ fn promoted_half_arithmetic_rounds_before_the_next_operator() {
     let gpu = pollster::block_on(Gpu::new()).unwrap();
     assert_eq!(pollster::block_on(gpu.run(&p, inputs)).unwrap(), expected);
 }
+
+/// One-node graphs over 64-bit operands, including edge values, must give the CPU
+/// backend's exact bits on the GPU.
+#[test]
+fn wide_integer_and_double_kernels_match_the_cpu_exactly() {
+    use tensor_runtime::onnx::Attribute;
+    let mut state = 77u64;
+    let mut next = || {
+        state = state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        state
+    };
+    let n = 96;
+    let mut ints: Vec<i64> = vec![0, 1, -1, i64::MIN, i64::MAX, 1 << 32, -(1 << 32), 7, -7];
+    while ints.len() < n {
+        let x = next() as i64;
+        ints.push(x >> (next() % 64));
+    }
+    let mut divisors: Vec<i64> = ints.iter().map(|&x| if x == 0 { 3 } else { x }).collect();
+    divisors.rotate_left(5);
+    let mut doubles = vec![
+        0.0,
+        -0.0,
+        1.0,
+        -2.5,
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+        f64::NAN,
+        f64::MIN_POSITIVE,
+        5e-324,
+        -1e300,
+        1e-310,
+        3.0000000000000004,
+        65520.0,
+        65519.99,
+        1.0 + f64::EPSILON / 2.0,
+    ];
+    while doubles.len() < n {
+        let bits = next();
+        let x = f64::from_bits(bits);
+        doubles.push(if next() % 2 == 0 {
+            x
+        } else {
+            (next() as i64 >> 40) as f64 / 1024.0
+        });
+    }
+    let mut other = doubles.clone();
+    other.rotate_left(3);
+    let floats: Vec<f32> = doubles.iter().map(|&x| x as f32).collect();
+    let tensor = |data: Data| Tensor {
+        shape: vec![n],
+        data,
+    };
+    let cases: Vec<(&str, Vec<Attribute>, Vec<Tensor>)> = {
+        let attr = |name: &str, i: i64| Attribute {
+            name: name.into(),
+            kind: 2,
+            i,
+            ..Default::default()
+        };
+        let i64s = |v: &[i64]| tensor(Data::I64(v.to_vec()));
+        let u64s = |v: &[i64]| tensor(Data::U64(v.iter().map(|&x| x as u64).collect()));
+        let f64s = |v: &[f64]| tensor(Data::F64(v.to_vec()));
+        let mut cases = vec![];
+        for op in [
+            "Add", "Sub", "Mul", "Div", "Max", "Min", "Equal", "Less", "Greater",
+        ] {
+            cases.push((op, vec![], vec![i64s(&ints), i64s(&divisors)]));
+            cases.push((op, vec![], vec![u64s(&ints), u64s(&divisors)]));
+        }
+        for fmod in [0, 1] {
+            cases.push((
+                "Mod",
+                vec![attr("fmod", fmod)],
+                vec![i64s(&ints), i64s(&divisors)],
+            ));
+        }
+        cases.push(("Mod", vec![], vec![u64s(&ints), u64s(&divisors)]));
+        cases.push((
+            "Mod",
+            vec![attr("fmod", 1)],
+            vec![f64s(&doubles), f64s(&other)],
+        ));
+        for op in ["Add", "Sub", "Max", "Min", "Equal", "Less", "LessOrEqual"] {
+            cases.push((op, vec![], vec![f64s(&doubles), f64s(&other)]));
+        }
+        for op in ["Neg", "Abs"] {
+            cases.push((op, vec![], vec![i64s(&ints)]));
+            cases.push((op, vec![], vec![f64s(&doubles)]));
+        }
+        for to in [1, 10, 9, 6, 3, 13] {
+            cases.push(("Cast", vec![attr("to", to)], vec![i64s(&ints)]));
+        }
+        for to in [1, 10, 9] {
+            cases.push(("Cast", vec![attr("to", to)], vec![f64s(&doubles)]));
+        }
+        for to in [7, 13, 11] {
+            cases.push((
+                "Cast",
+                vec![attr("to", to)],
+                vec![tensor(Data::F32(floats.clone()))],
+            ));
+            let small: Vec<i32> = ints.iter().map(|&x| x as i32).collect();
+            if to != 11 {
+                cases.push(("Cast", vec![attr("to", to)], vec![tensor(Data::I32(small))]));
+            }
+        }
+        cases
+    };
+    let gpu = pollster::block_on(Gpu::new()).unwrap();
+    for (op, attrs, inputs) in cases {
+        let decl = |name: &str, dtype| Value {
+            name: name.into(),
+            ty: Some(ValueType {
+                tensor: Some(TensorType { dtype, shape: None }),
+            }),
+        };
+        let names = ["x", "y"];
+        let model = Model {
+            graph: Some(Graph {
+                inputs: inputs
+                    .iter()
+                    .zip(names)
+                    .map(|(t, name)| decl(name, t.data.dtype()))
+                    .collect(),
+                outputs: vec![decl("z", 0)],
+                nodes: vec![Node {
+                    op: op.into(),
+                    inputs: names[..inputs.len()]
+                        .iter()
+                        .map(|s| s.to_string())
+                        .collect(),
+                    outputs: vec!["z".into()],
+                    attrs,
+                    ..Default::default()
+                }],
+                ..Default::default()
+            }),
+            opsets: vec![Opset {
+                domain: String::new(),
+                version: 18,
+            }],
+        };
+        let p = Program::load(&model).unwrap();
+        let expected = p.run(inputs.clone()).unwrap();
+        let actual = pollster::block_on(gpu.run(&p, inputs.clone())).unwrap();
+        let bits = |t: &Tensor| match &t.data {
+            Data::F64(v) => v
+                .iter()
+                .map(|x| if x.is_nan() { u64::MAX } else { x.to_bits() })
+                .collect::<Vec<_>>(),
+            Data::F32(v) => v
+                .iter()
+                .map(|x| {
+                    if x.is_nan() {
+                        u64::MAX
+                    } else {
+                        x.to_bits().into()
+                    }
+                })
+                .collect(),
+            Data::F16(v) => v
+                .iter()
+                .map(|x| {
+                    if x.is_nan() {
+                        u64::MAX
+                    } else {
+                        x.to_bits().into()
+                    }
+                })
+                .collect(),
+            _ => vec![],
+        };
+        let (a, b) = (&actual[0], &expected[0]);
+        if bits(b).is_empty() {
+            assert_eq!(a, b, "{op} on {:?}", inputs[0].data.dtype());
+        } else {
+            for (j, (x, y)) in bits(a).iter().zip(bits(b)).enumerate() {
+                assert_eq!(*x, y, "{op} on {:?}, element {j}", inputs[0].data.dtype());
+            }
+        }
+    }
+}

@@ -9,6 +9,7 @@ mod fusion;
 pub(crate) mod layout;
 mod training;
 pub(crate) mod typed;
+mod wide;
 pub(crate) use training::DeviceTraining;
 
 #[derive(Clone, Copy)]
@@ -255,6 +256,17 @@ impl Drop for Storage {
     }
 }
 
+/// How a kernel treats 64-bit operands, which `layout.rs` stores as two planes.
+#[derive(Clone, Copy)]
+enum Wide {
+    /// The kernel has no 64-bit operands.
+    None,
+    /// The body only moves words, so it runs once per plane.
+    Planes,
+    /// The body reads and writes both planes itself.
+    Explicit,
+}
+
 #[derive(Clone)]
 pub(crate) struct Value {
     pub dtype: i32,
@@ -285,8 +297,12 @@ impl Value {
             .filter(|_| self.shape.len() == 1)
             .ok_or_else(|| Error::Invalid("expected int64 vector".into()))
     }
+    fn elements(&self) -> usize {
+        self.shape.iter().product()
+    }
     fn bytes(&self) -> Result<u64> {
-        u64::try_from(volume(&self.shape)?)
+        let elements = volume(&self.shape)?;
+        u64::try_from(layout::words(self.dtype, elements))
             .ok()
             .and_then(|n| n.checked_mul(4))
             .ok_or_else(|| Error::Invalid("GPU buffer size overflow".into()))
@@ -451,6 +467,8 @@ impl Gpu {
         // Integer tensors keep a host copy for shape arguments, indices and divisor checks.
         value.integers = match &t.data {
             Data::I64(x) => Some(x.clone()),
+            // Only the zero test for divisors reads these, so the bits suffice.
+            Data::U64(x) => Some(x.iter().map(|&v| v as i64).collect()),
             Data::I32(_)
             | Data::I16(_)
             | Data::I8(_)
@@ -462,9 +480,7 @@ impl Gpu {
             },
             _ => None,
         };
-        let Some(words) = layout::encode(&t.data)? else {
-            return Ok(value);
-        };
+        let words = layout::encode(&t.data)?;
         self.check_size(value.bytes()?)?;
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(p) = self.profile.borrow_mut().as_mut() {
@@ -514,7 +530,7 @@ impl Gpu {
         block: u64,
         dtype: i32,
     ) -> Result<Value> {
-        self.kernel(args, shape, "", body, dtype, block, None)
+        self.kernel(args, shape, "", body, dtype, block, None, Wide::None)
     }
 
     /// Like `dispatch_typed`, with WGSL helper functions declared before the kernel.
@@ -526,7 +542,32 @@ impl Gpu {
         body: &str,
         dtype: i32,
     ) -> Result<Value> {
-        self.kernel(args, shape, prelude, body, dtype, 1, None)
+        self.kernel(args, shape, prelude, body, dtype, 1, None, Wide::None)
+    }
+
+    /// A kernel whose body only moves elements: it loads, selects and stores words and
+    /// does no arithmetic on them. It runs on each plane of a 64-bit result in turn.
+    pub(crate) fn dispatch_copy(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        body: &str,
+        dtype: i32,
+    ) -> Result<Value> {
+        self.kernel(args, shape, "", body, dtype, 1, None, Wide::Planes)
+    }
+
+    /// A kernel that reads both planes of its 64-bit operands and writes both planes of a
+    /// 64-bit result itself, at the offsets that `layout::plane` gives.
+    pub(crate) fn dispatch_wide(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        prelude: &str,
+        body: &str,
+        dtype: i32,
+    ) -> Result<Value> {
+        self.kernel(args, shape, prelude, body, dtype, 1, None, Wide::Explicit)
     }
 
     /// Each full 64-lane workgroup executes the same barriers, including edge tiles.
@@ -540,7 +581,7 @@ impl Gpu {
         if args.iter().any(|v| v.dtype != 1) {
             return Err(Error::Unsupported("tiled kernel requires float32".into()));
         }
-        self.kernel(args, shape, "", body, 1, 1, Some(groups))
+        self.kernel(args, shape, "", body, 1, 1, Some(groups), Wide::None)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -553,7 +594,19 @@ impl Gpu {
         dtype: i32,
         block: u64,
         tiles: Option<u64>,
+        wide: Wide,
     ) -> Result<Value> {
+        let wide_args = args.iter().any(|v| layout::is_wide(v.dtype));
+        let planes = match wide {
+            Wide::None if wide_args || layout::is_wide(dtype) => {
+                return Err(Error::Unsupported("GPU kernel for 64-bit operands".into()));
+            }
+            Wide::Planes if wide_args && !layout::is_wide(dtype) => {
+                return Err(Error::Unsupported("GPU kernel for 64-bit operands".into()));
+            }
+            Wide::Planes if layout::is_wide(dtype) => 2,
+            _ => 1,
+        };
         let mut out = Value {
             dtype,
             shape,
@@ -569,7 +622,7 @@ impl Gpu {
         }
         let size = out.bytes()?;
         self.check_size(size)?;
-        let n = size / 4 / block;
+        let n = out.elements() as u64 / block;
         let limit = self.device.limits().max_compute_workgroups_per_dimension as u64;
         let groups = tiles.unwrap_or_else(|| n.div_ceil(64));
         let gx = groups.min(limit).max(1);
@@ -648,31 +701,52 @@ impl Gpu {
                         cache: None,
                     })
             });
-            let entries = args
-                .iter()
-                .map(|x| &x.buffer.as_ref().unwrap().raw)
-                .chain(std::iter::once(&buf))
-                .enumerate()
-                .map(|(j, b)| wgpu::BindGroupEntry {
-                    binding: j as u32,
-                    resource: b.as_entire_binding(),
+            // With two planes, bind plane `p` of every 64-bit buffer and run the body again.
+            let binding = |buffer, dtype, elements, p: u64| {
+                if planes == 1 || !layout::is_wide(dtype) {
+                    return wgpu::Buffer::as_entire_binding(buffer);
+                }
+                let bytes = 4 * layout::plane(elements) as u64;
+                wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                    buffer,
+                    offset: p * bytes,
+                    size: std::num::NonZeroU64::new(bytes),
+                })
+            };
+            let groups = (0..planes)
+                .map(|p| {
+                    let entries = args
+                        .iter()
+                        .map(|x| {
+                            let raw = &x.buffer.as_ref().unwrap().raw;
+                            binding(raw, x.dtype, x.elements(), p)
+                        })
+                        .chain(std::iter::once(binding(&buf, dtype, out.elements(), p)))
+                        .enumerate()
+                        .map(|(j, resource)| wgpu::BindGroupEntry {
+                            binding: j as u32,
+                            resource,
+                        })
+                        .collect::<Vec<_>>();
+                    self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                        label: None,
+                        layout: &pipeline.get_bind_group_layout(0),
+                        entries: &entries,
+                    })
                 })
                 .collect::<Vec<_>>();
-            let bind = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: None,
-                layout: &pipeline.get_bind_group_layout(0),
-                entries: &entries,
-            });
             let mut batch = self.encoder.borrow_mut();
             let encoder = batch
                 .get_or_insert_with(|| self.device.create_command_encoder(&Default::default()));
             {
                 let mut pass = encoder.begin_compute_pass(&Default::default());
                 pass.set_pipeline(pipeline);
-                pass.set_bind_group(0, &bind, &[]);
-                pass.dispatch_workgroups(gx as u32, gy as u32, 1);
+                for bind in &groups {
+                    pass.set_bind_group(0, bind, &[]);
+                    pass.dispatch_workgroups(gx as u32, gy as u32, 1);
+                }
             }
-            self.dispatched.set(self.dispatched.get() + 1);
+            self.dispatched.set(self.dispatched.get() + planes);
             #[cfg(not(target_arch = "wasm32"))]
             if let Some(p) = self.profile.borrow_mut().as_mut() {
                 p.dispatch_output_bytes += size;
@@ -760,11 +834,12 @@ impl Gpu {
                 } else if let Some(ints) = &v.integers {
                     Data::I64(ints.clone()).cast(i64::from(v.dtype))?
                 } else if range.is_empty() {
-                    layout::decode(v.dtype, &[])
+                    layout::decode(v.dtype, &[], 0)
                 } else {
                     layout::decode(
                         v.dtype,
                         bytemuck::cast_slice(&mapped.as_ref().unwrap()[range]),
+                        v.elements(),
                     )
                 };
                 tensors.push(Tensor {
@@ -1015,15 +1090,12 @@ impl Gpu {
                     let mut shape = x.shape.clone();
                     shape[d] = width;
                     let chunk = (width * inner).max(1);
-                    let out = self
-                        .dispatch_typed(
-                            &[x],
-                            shape,
-                            &format!("dst[i]=a0[i/{chunk}u*{stride}u+{start}u+i%{chunk}u];"),
-                            1,
-                            x.dtype,
-                        )?
-                        .with_dtype(x.dtype);
+                    let out = self.dispatch_copy(
+                        &[x],
+                        shape,
+                        &format!("dst[i]=a0[i/{chunk}u*{stride}u+{start}u+i%{chunk}u];"),
+                        x.dtype,
+                    )?;
                     outputs.push(out);
                     start += width * inner;
                 }

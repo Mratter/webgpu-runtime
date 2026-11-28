@@ -234,6 +234,11 @@ pub(crate) fn execute(
             if width == 0 {
                 return Err(Error::Invalid("arg reduction over empty axis".into()));
             }
+            if crate::gpu::layout::is_wide(a.dtype) {
+                return Err(Error::Unsupported(
+                    "GPU arg reduction of 64-bit values".into(),
+                ));
+            }
             if width > 16_777_217 {
                 return Err(Error::Unsupported(
                     "GPU arg index exceeds exact int64 representation".into(),
@@ -252,8 +257,9 @@ pub(crate) fn execute(
                 (false, true) => "<=",
                 (false, false) => "<",
             };
-            return gpu.dispatch_typed(&[a],shape,&format!("let base=i/{inner}u*{width}u*{inner}u+i%{inner}u;
-                var best=a0[base];var idx=0u;for(var j=1u;j<{width}u;j++){{let v=a0[base+j*{inner}u];if v{cmp}best {{best=v;idx=j;}}}}dst[i]=f32(idx);"),1,7);
+            let high = crate::gpu::layout::plane(volume(&shape)?);
+            return gpu.dispatch_wide(&[a],shape,"",&format!("let base=i/{inner}u*{width}u*{inner}u+i%{inner}u;
+                var best=a0[base];var idx=0u;for(var j=1u;j<{width}u;j++){{let v=a0[base+j*{inner}u];if v{cmp}best {{best=v;idx=j;}}}}dst[i]=idx;dst[i+{high}u]=0u;"),7);
         }
         Op::CumSum { exclusive, reverse } if matches!(a.dtype, 1 | 6) => {
             let dim = args[1];
@@ -306,7 +312,7 @@ pub(crate) fn execute(
                 })
                 .collect::<Result<_>>()?;
             let value = gpu.upload(fill)?;
-            return gpu.dispatch_typed(&[&value], shape, "dst[i]=a0[0];", 1, value.dtype);
+            return gpu.dispatch_copy(&[&value], shape, "dst[i]=a0[0];", value.dtype);
         }
         Op::Trilu { upper } => {
             let [.., rows, cols] = a.shape.as_slice() else {
@@ -323,10 +329,10 @@ pub(crate) fn execute(
                 0
             };
             let op = if *upper { ">=" } else { "<=" };
-            let zero = if a.dtype == 6 { "0i" } else { "0." };
+            let zero = crate::gpu::layout::zero(a.dtype);
             let k = k.clamp(i64::from(i32::MIN) + 1, i64::from(i32::MAX));
             return Ok(gpu
-                .dispatch_typed(
+                .dispatch_copy(
                     &[a],
                     a.shape.clone(),
                     &format!(
@@ -334,7 +340,7 @@ pub(crate) fn execute(
                         cols.max(&1),
                         cols.max(&1),
                         rows.max(&1)
-                    ),1,a.dtype,
+                    ),a.dtype,
                 )?
                 .with_dtype(a.dtype));
         }
@@ -386,11 +392,10 @@ pub(crate) fn execute(
                 terms.push(format!("(i/{step}u%{}u)*{stride}u", width.max(1)));
             }
             return Ok(gpu
-                .dispatch_typed(
+                .dispatch_copy(
                     &[a],
                     shape,
                     &format!("dst[i]=a0[{}];", terms.join("+")),
-                    1,
                     a.dtype,
                 )?
                 .with_dtype(a.dtype));
@@ -600,11 +605,10 @@ pub(crate) fn execute(
                 data: crate::tensor::Data::F32(offsets),
             })?;
             return Ok(gpu
-                .dispatch_typed(
+                .dispatch_copy(
                     &[a, &table],
                     id.shape.clone(),
                     "dst[i]=a0[bitcast<u32>(a1[i])];",
-                    1,
                     a.dtype,
                 )?
                 .with_dtype(a.dtype));
@@ -635,7 +639,7 @@ pub(crate) fn execute(
             })?;
             let inner = volume(&a.shape[d + 1..])?.max(1);
             let shape = [&a.shape[..d], &args[1].shape, &a.shape[d + 1..]].concat();
-            return gpu.dispatch_typed(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]),1,a.dtype);
+            return gpu.dispatch_copy(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]),a.dtype);
         }
         Op::Compare(f) if a.dtype == args[1].dtype => {
             use crate::ir::Compare::*;
@@ -700,11 +704,10 @@ pub(crate) fn execute(
             let x = index(&args[1].shape, &shape, "i")?;
             let y = index(&args[2].shape, &shape, "i")?;
             return Ok(gpu
-                .dispatch_typed(
+                .dispatch_copy(
                     args,
                     shape,
                     &format!("dst[i]=select(a2[{y}],a1[{x}],a0[{c}]!=0.0);"),
-                    1,
                     args[1].dtype,
                 )?
                 .with_dtype(args[1].dtype));
@@ -737,11 +740,10 @@ pub(crate) fn execute(
             if args.iter().any(|v| v.dtype != a.dtype) {
                 return Err(Error::Invalid("Concat dtype".into()));
             }
-            return gpu.dispatch_typed(
+            return gpu.dispatch_copy(
                 args,
                 shape,
                 &format!("let row=i/{stride}u;let pos=i%{stride}u;{select}"),
-                1,
                 a.dtype,
             );
         }
@@ -760,7 +762,7 @@ pub(crate) fn execute(
                 );
             }
             return Ok(gpu
-                .dispatch_typed(&[a], shape, &format!("dst[i]=a0[{idx}];"), 1, a.dtype)?
+                .dispatch_copy(&[a], shape, &format!("dst[i]=a0[{idx}];"), a.dtype)?
                 .with_dtype(a.dtype));
         }
         Op::LayerNorm { axis, epsilon, rms } => {
@@ -810,10 +812,11 @@ pub(crate) fn execute(
                     volume(&a.shape[d + 1..])?
                 ));
             }
-            return gpu.dispatch(
+            return gpu.dispatch_copy(
                 &args[..1],
                 shape,
                 &format!("dst[i]=a0[{}];", terms.join("+")),
+                a.dtype,
             );
         }
         Op::Expand => {
@@ -827,13 +830,13 @@ pub(crate) fn execute(
             let shape = broadcast(&a.shape, &sizes)?;
             let idx = index(&a.shape, &shape, "i")?;
             return Ok(gpu
-                .dispatch_typed(&[a], shape, &format!("dst[i]=a0[{idx}];"), 1, a.dtype)?
+                .dispatch_copy(&[a], shape, &format!("dst[i]=a0[{idx}];"), a.dtype)?
                 .with_dtype(a.dtype));
         }
         Op::Transpose { perm } => {
             let (shape, strides) = crate::shape::transpose_layout(&a.shape, perm.as_deref())?;
             let offset = coordinate(&shape, &strides, "i")?;
-            return gpu.dispatch_typed(&[a], shape, &format!("dst[i]=a0[{offset}];"), 1, a.dtype);
+            return gpu.dispatch_copy(&[a], shape, &format!("dst[i]=a0[{offset}];"), a.dtype);
         }
         Op::Reduce {
             kind,

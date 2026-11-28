@@ -3853,14 +3853,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitshift_left_uint64",
       "operators": [
         "BitShift"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3906,14 +3905,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitshift_right_uint64",
       "operators": [
         "BitShift"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -3959,14 +3957,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_and_ui64_bcast_3v1d",
       "operators": [
         "BitwiseAnd"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4051,14 +4048,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_or_ui64_bcast_3v1d",
       "operators": [
         "BitwiseOr"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4104,14 +4100,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_bitwise_xor_ui64_bcast_3v1d",
       "operators": [
         "BitwiseXor"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4216,42 +4211,39 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_DOUBLE_to_FLOAT",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_DOUBLE_to_FLOAT16",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_FLOAT16_to_DOUBLE",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU Cast(11)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4505,14 +4497,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cast_FLOAT_to_DOUBLE",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU Cast(11)",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -4682,7 +4673,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -4859,84 +4850,78 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_DOUBLE_to_FLOAT",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_DOUBLE_to_FLOAT16",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_DOUBLE_to_FLOAT16_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_DOUBLE_to_FLOAT_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT16_to_DOUBLE",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT16_to_DOUBLE_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -5099,28 +5084,26 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT_to_DOUBLE",
       "operators": [
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_castlike_FLOAT_to_DOUBLE_expanded",
       "operators": [
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -5263,7 +5246,7 @@
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -5277,7 +5260,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -5291,7 +5274,7 @@
         "CastLike"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -5305,7 +5288,7 @@
         "Cast"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -6610,98 +6593,91 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 3,
       "name": "test_cumsum_1d",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_cumsum_1d_exclusive",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 3,
       "name": "test_cumsum_1d_reverse",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 5,
       "name": "test_cumsum_1d_reverse_exclusive",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_cumsum_2d_axis_0",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_cumsum_2d_axis_1",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 2,
       "name": "test_cumsum_2d_negative_axis",
       "operators": [
         "CumSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7551,7 +7527,7 @@
         "Equal"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -7565,7 +7541,7 @@
         "Equal"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 8",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -11705,14 +11681,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_max_float64",
       "operators": [
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -11823,14 +11798,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_max_uint64",
       "operators": [
         "Max"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12224,14 +12198,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_min_float64",
       "operators": [
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12342,14 +12315,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_min_uint64",
       "operators": [
         "Min"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12412,14 +12384,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_int64_fmod",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12452,14 +12423,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_mixed_sign_float64",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12492,14 +12462,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_mixed_sign_int64",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU integer Mod",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12545,14 +12514,13 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_mod_uint64",
       "operators": [
         "Mod"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -12824,7 +12792,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1_ii_expanded",
       "operators": [
         "Cast",
@@ -12842,7 +12810,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -12863,7 +12831,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1_mean_weight_negative_ii_expanded",
       "operators": [
         "Cast",
@@ -12882,7 +12850,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -12938,7 +12906,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1_weight_ii_expanded",
       "operators": [
         "Cast",
@@ -12957,7 +12925,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -13009,7 +12977,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1d2_no_weight_reduction_mean_ii_expanded",
       "operators": [
         "Cast",
@@ -13027,7 +12995,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -13214,7 +13182,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1d2_with_weight_reduction_sum_ii_expanded",
       "operators": [
         "Cast",
@@ -13232,7 +13200,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -13253,7 +13221,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1d2d3_none_no_weight_negative_ii_expanded",
       "operators": [
         "Cast",
@@ -13269,7 +13237,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -13290,7 +13258,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 4,
       "name": "test_nllloss_NCd1d2d3_sum_weight_high_ii_expanded",
       "operators": [
         "Cast",
@@ -13308,7 +13276,7 @@
         "Where"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "device-only gather indices",
         "status": "unsupported"
       }
     },
@@ -14004,7 +13972,7 @@
         "Pow"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 13",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -14064,7 +14032,7 @@
         "Pow"
       ],
       "webgpu": {
-        "reason": "GPU kernel requires float32",
+        "reason": "GPU Binary(Pow) on type 7",
         "status": "unsupported"
       }
     },
@@ -15153,7 +15121,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15171,7 +15139,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15185,7 +15153,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15203,7 +15171,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15217,7 +15185,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15235,7 +15203,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15249,7 +15217,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15267,7 +15235,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15298,7 +15266,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU Cast(11)",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15312,7 +15280,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15330,7 +15298,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15344,7 +15312,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15362,7 +15330,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15376,7 +15344,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15394,7 +15362,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -15408,7 +15376,7 @@
         "ReduceLogSumExp"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU kernel requires float32",
         "status": "unsupported"
       }
     },
@@ -15426,7 +15394,7 @@
         "ReduceSum"
       ],
       "webgpu": {
-        "reason": "GPU tensor data type 11",
+        "reason": "GPU Unary(Exp, 0.0, 0.0) on type 11",
         "status": "unsupported"
       }
     },
@@ -22065,7 +22033,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril",
       "operators": [
         "Trilu"
@@ -22078,7 +22046,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_neg",
       "operators": [
         "Trilu"
@@ -22091,7 +22059,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_one_row_neg",
       "operators": [
         "Trilu"
@@ -22104,7 +22072,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_out_neg",
       "operators": [
         "Trilu"
@@ -22117,7 +22085,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_out_pos",
       "operators": [
         "Trilu"
@@ -22130,7 +22098,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_pos",
       "operators": [
         "Trilu"
@@ -22143,7 +22111,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_square",
       "operators": [
         "Trilu"
@@ -22156,7 +22124,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_tril_square_neg",
       "operators": [
         "Trilu"
@@ -22182,7 +22150,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu",
       "operators": [
         "Trilu"
@@ -22195,7 +22163,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_neg",
       "operators": [
         "Trilu"
@@ -22208,7 +22176,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_one_row",
       "operators": [
         "Trilu"
@@ -22221,7 +22189,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_out_neg_out",
       "operators": [
         "Trilu"
@@ -22234,7 +22202,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_out_pos",
       "operators": [
         "Trilu"
@@ -22247,7 +22215,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_pos",
       "operators": [
         "Trilu"
@@ -22260,7 +22228,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_square",
       "operators": [
         "Trilu"
@@ -22273,7 +22241,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_triu_square_neg",
       "operators": [
         "Trilu"
@@ -22508,7 +22476,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 1,
+      "dispatches": 2,
       "name": "test_where_long_example",
       "operators": [
         "Where"
@@ -22768,13 +22736,9 @@
     "Attention": 47,
     "BatchNormalization": 2,
     "Bernoulli": 3,
-    "BitShift": 2,
-    "BitwiseAnd": 1,
-    "BitwiseOr": 1,
-    "BitwiseXor": 1,
     "BlackmanWindow": 2,
-    "Cast": 42,
-    "CastLike": 19,
+    "Cast": 34,
+    "CastLike": 15,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
@@ -22787,7 +22751,6 @@
     "ConvInteger": 2,
     "ConvTranspose": 11,
     "Cos": 6,
-    "CumSum": 7,
     "DFT": 6,
     "DeformConv": 4,
     "DepthToSpace": 2,
@@ -22822,14 +22785,13 @@
     "LpPool": 8,
     "MatMul": 4,
     "MatMulInteger": 1,
-    "Max": 11,
+    "Max": 9,
     "MaxPool": 3,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Min": 5,
+    "Min": 3,
     "Mish": 1,
-    "Mod": 4,
     "Mul": 17,
     "Neg": 7,
     "NonMaxSuppression": 9,
@@ -22898,9 +22860,9 @@
   },
   "webgpu": {
     "failed": 1,
-    "passed": 928,
+    "passed": 960,
     "total": 1450,
-    "unsupported": 521
+    "unsupported": 489
   },
   "webgpu_passes_without_dispatch": 51
 }
