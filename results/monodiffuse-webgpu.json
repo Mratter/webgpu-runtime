@@ -20,26 +20,7 @@
     },
     "atol": 0.0001,
     "rtol": 0.0001,
-    "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
-    "graph_profile": null,
-    "samples_seconds": [
-      0.2930229
-    ],
-    "seconds": 0.2930229,
-    "shapes_inferred": true,
-    "outputs": [
-      {
-        "name": "predicted_noise",
-        "shape": [
-          1,
-          1,
-          28,
-          28
-        ],
-        "max_abs": 3.6954879760742188e-06,
-        "passed": true
-      }
-    ],
-    "passed": true
+    "passed": false,
+    "reason": "Error: Unsupported(\"Resize attribute coordinate_transformation_mode\")"
   }
 ]

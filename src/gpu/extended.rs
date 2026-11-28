@@ -175,11 +175,7 @@ fn quantize(gpu: &Gpu, q: &Quantize, args: &[Option<&Value>]) -> Result<Value> {
             };
             (format!("let j=bitcast<u32>(a2[i]);dst[i]={y};"), to)
         }
-        Quantize::Quantize {
-            output_dtype,
-            saturate,
-            ..
-        } => {
+        Quantize::Quantize { saturate, .. } => {
             if !matches!(x.dtype, 1 | 10) || x.dtype != scale.dtype {
                 return Err(Error::Unsupported("GPU QuantizeLinear input type".into()));
             }

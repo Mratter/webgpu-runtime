@@ -11,6 +11,7 @@ pub mod ir;
 mod loss;
 pub mod matrix;
 mod misc;
+mod more;
 mod normalize;
 pub mod onnx;
 mod pool;

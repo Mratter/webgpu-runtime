@@ -20,26 +20,7 @@
     },
     "atol": 0.0001,
     "rtol": 0.0001,
-    "adapter": null,
-    "graph_profile": null,
-    "samples_seconds": [
-      0.0322142
-    ],
-    "seconds": 0.0322142,
-    "shapes_inferred": true,
-    "outputs": [
-      {
-        "name": "predicted_noise",
-        "shape": [
-          1,
-          1,
-          28,
-          28
-        ],
-        "max_abs": 1.1920928955078125e-06,
-        "passed": true
-      }
-    ],
-    "passed": true
+    "passed": false,
+    "reason": "Error: Unsupported(\"Resize attribute coordinate_transformation_mode\")"
   }
 ]

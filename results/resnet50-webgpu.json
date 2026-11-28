@@ -17,9 +17,9 @@
     "adapter": "NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu)",
     "graph_profile": null,
     "samples_seconds": [
-      0.8944012
+      0.945004
     ],
-    "seconds": 0.8944012,
+    "seconds": 0.945004,
     "shapes_inferred": true,
     "outputs": [
       {

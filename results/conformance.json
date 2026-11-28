@@ -4022,8 +4022,7 @@
     },
     {
       "cpu": {
-        "reason": "BlackmanWindow",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_blackmanwindow",
@@ -4031,7 +4030,7 @@
         "BlackmanWindow"
       ],
       "webgpu": {
-        "reason": "BlackmanWindow",
+        "reason": "GPU More(Window { kind: Blackman, periodic: true, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -4058,8 +4057,7 @@
     },
     {
       "cpu": {
-        "reason": "BlackmanWindow attribute periodic",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_blackmanwindow_symmetric",
@@ -4067,7 +4065,7 @@
         "BlackmanWindow"
       ],
       "webgpu": {
-        "reason": "BlackmanWindow attribute periodic",
+        "reason": "GPU More(Window { kind: Blackman, periodic: false, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -5218,8 +5216,7 @@
     },
     {
       "cpu": {
-        "reason": "Celu attribute alpha",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_celu",
@@ -5227,7 +5224,7 @@
         "Celu"
       ],
       "webgpu": {
-        "reason": "Celu attribute alpha",
+        "reason": "GPU More(Celu(2.0))",
         "status": "unsupported"
       }
     },
@@ -5865,8 +5862,7 @@
     },
     {
       "cpu": {
-        "reason": "Compress attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_compress_0",
@@ -5874,14 +5870,13 @@
         "Compress"
       ],
       "webgpu": {
-        "reason": "Compress attribute axis",
+        "reason": "GPU More(Compress { axis: Some(0) })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Compress attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_compress_1",
@@ -5889,14 +5884,13 @@
         "Compress"
       ],
       "webgpu": {
-        "reason": "Compress attribute axis",
+        "reason": "GPU More(Compress { axis: Some(1) })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Compress",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_compress_default_axis",
@@ -5904,14 +5898,13 @@
         "Compress"
       ],
       "webgpu": {
-        "reason": "Compress",
+        "reason": "GPU More(Compress { axis: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Compress attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_compress_negative_axis",
@@ -5919,7 +5912,7 @@
         "Compress"
       ],
       "webgpu": {
-        "reason": "Compress attribute axis",
+        "reason": "GPU More(Compress { axis: Some(-1) })",
         "status": "unsupported"
       }
     },
@@ -6593,8 +6586,7 @@
     },
     {
       "cpu": {
-        "reason": "DepthToSpace attribute blocksize",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_depthtospace_crd_mode_example",
@@ -6602,14 +6594,13 @@
         "DepthToSpace"
       ],
       "webgpu": {
-        "reason": "DepthToSpace attribute blocksize",
+        "reason": "GPU More(DepthToSpace { block: 2, column_first: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "DepthToSpace attribute blocksize",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_depthtospace_example",
@@ -6617,7 +6608,7 @@
         "DepthToSpace"
       ],
       "webgpu": {
-        "reason": "DepthToSpace attribute blocksize",
+        "reason": "GPU More(DepthToSpace { block: 2, column_first: false })",
         "status": "unsupported"
       }
     },
@@ -6779,8 +6770,7 @@
     },
     {
       "cpu": {
-        "reason": "Det",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_det_2d",
@@ -6788,14 +6778,13 @@
         "Det"
       ],
       "webgpu": {
-        "reason": "Det",
+        "reason": "GPU More(Det)",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Det",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_det_nd",
@@ -6803,7 +6792,7 @@
         "Det"
       ],
       "webgpu": {
-        "reason": "Det",
+        "reason": "GPU More(Det)",
         "status": "unsupported"
       }
     },
@@ -7453,8 +7442,7 @@
     },
     {
       "cpu": {
-        "reason": "EyeLike attribute dtype",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_eyelike_populate_off_main_diagonal",
@@ -7462,14 +7450,13 @@
         "EyeLike"
       ],
       "webgpu": {
-        "reason": "EyeLike attribute dtype",
+        "reason": "GPU More(EyeLike { dtype: Some(1), k: 1 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "EyeLike attribute dtype",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_eyelike_with_dtype",
@@ -7477,14 +7464,13 @@
         "EyeLike"
       ],
       "webgpu": {
-        "reason": "EyeLike attribute dtype",
+        "reason": "GPU More(EyeLike { dtype: Some(11), k: 0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "EyeLike",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_eyelike_without_dtype",
@@ -7492,7 +7478,7 @@
         "EyeLike"
       ],
       "webgpu": {
-        "reason": "EyeLike",
+        "reason": "GPU More(EyeLike { dtype: None, k: 0 })",
         "status": "unsupported"
       }
     },
@@ -7732,8 +7718,7 @@
     },
     {
       "cpu": {
-        "reason": "GatherND",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gathernd_example_float32",
@@ -7741,14 +7726,13 @@
         "GatherND"
       ],
       "webgpu": {
-        "reason": "GatherND",
+        "reason": "GPU More(GatherNd { batch: 0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GatherND",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gathernd_example_int32",
@@ -7756,14 +7740,13 @@
         "GatherND"
       ],
       "webgpu": {
-        "reason": "GatherND",
+        "reason": "GPU More(GatherNd { batch: 0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GatherND attribute batch_dims",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gathernd_example_int32_batch_dim1",
@@ -7771,14 +7754,13 @@
         "GatherND"
       ],
       "webgpu": {
-        "reason": "GatherND attribute batch_dims",
+        "reason": "GPU More(GatherNd { batch: 1 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Gelu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gelu_default_1",
@@ -7786,7 +7768,7 @@
         "Gelu"
       ],
       "webgpu": {
-        "reason": "Gelu",
+        "reason": "GPU More(Gelu { tanh: false })",
         "status": "unsupported"
       }
     },
@@ -7811,8 +7793,7 @@
     },
     {
       "cpu": {
-        "reason": "Gelu",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gelu_default_2",
@@ -7820,7 +7801,7 @@
         "Gelu"
       ],
       "webgpu": {
-        "reason": "Gelu",
+        "reason": "GPU More(Gelu { tanh: false })",
         "status": "unsupported"
       }
     },
@@ -7845,8 +7826,7 @@
     },
     {
       "cpu": {
-        "reason": "Gelu attribute approximate",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gelu_tanh_1",
@@ -7854,7 +7834,7 @@
         "Gelu"
       ],
       "webgpu": {
-        "reason": "Gelu attribute approximate",
+        "reason": "GPU More(Gelu { tanh: true })",
         "status": "unsupported"
       }
     },
@@ -7879,8 +7859,7 @@
     },
     {
       "cpu": {
-        "reason": "Gelu attribute approximate",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gelu_tanh_2",
@@ -7888,7 +7867,7 @@
         "Gelu"
       ],
       "webgpu": {
-        "reason": "Gelu attribute approximate",
+        "reason": "GPU More(Gelu { tanh: true })",
         "status": "unsupported"
       }
     },
@@ -8592,8 +8571,7 @@
     },
     {
       "cpu": {
-        "reason": "HammingWindow",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hammingwindow",
@@ -8601,7 +8579,7 @@
         "HammingWindow"
       ],
       "webgpu": {
-        "reason": "HammingWindow",
+        "reason": "GPU More(Window { kind: Hamming, periodic: true, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -8628,8 +8606,7 @@
     },
     {
       "cpu": {
-        "reason": "HammingWindow attribute periodic",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hammingwindow_symmetric",
@@ -8637,7 +8614,7 @@
         "HammingWindow"
       ],
       "webgpu": {
-        "reason": "HammingWindow attribute periodic",
+        "reason": "GPU More(Window { kind: Hamming, periodic: false, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -8664,8 +8641,7 @@
     },
     {
       "cpu": {
-        "reason": "HannWindow",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hannwindow",
@@ -8673,7 +8649,7 @@
         "HannWindow"
       ],
       "webgpu": {
-        "reason": "HannWindow",
+        "reason": "GPU More(Window { kind: Hann, periodic: true, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -8700,8 +8676,7 @@
     },
     {
       "cpu": {
-        "reason": "HannWindow attribute periodic",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hannwindow_symmetric",
@@ -8709,7 +8684,7 @@
         "HannWindow"
       ],
       "webgpu": {
-        "reason": "HannWindow attribute periodic",
+        "reason": "GPU More(Window { kind: Hann, periodic: false, dtype: 1 })",
         "status": "unsupported"
       }
     },
@@ -9198,8 +9173,7 @@
     },
     {
       "cpu": {
-        "reason": "IsInf",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_isinf",
@@ -9207,14 +9181,13 @@
         "IsInf"
       ],
       "webgpu": {
-        "reason": "IsInf",
+        "reason": "GPU More(IsInf { positive: true, negative: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "IsInf",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_isinf_float16",
@@ -9222,14 +9195,13 @@
         "IsInf"
       ],
       "webgpu": {
-        "reason": "IsInf",
+        "reason": "GPU More(IsInf { positive: true, negative: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "IsInf attribute detect_positive",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_isinf_negative",
@@ -9237,14 +9209,13 @@
         "IsInf"
       ],
       "webgpu": {
-        "reason": "IsInf attribute detect_positive",
+        "reason": "GPU More(IsInf { positive: false, negative: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "IsInf attribute detect_negative",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_isinf_positive",
@@ -9252,7 +9223,7 @@
         "IsInf"
       ],
       "webgpu": {
-        "reason": "IsInf attribute detect_negative",
+        "reason": "GPU More(IsInf { positive: true, negative: false })",
         "status": "unsupported"
       }
     },
@@ -11198,8 +11169,7 @@
     },
     {
       "cpu": {
-        "reason": "LpPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_1d_default",
@@ -11207,14 +11177,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute kernel_shape",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2]), strides: Some([1]), dilations: None, pads: None, groups: 1, padding: Explicit }, p: 3.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_default",
@@ -11222,14 +11191,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute kernel_shape",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2, 2]), strides: None, dilations: None, pads: None, groups: 1, padding: Explicit }, p: 4.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute dilations",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_dilations",
@@ -11237,14 +11205,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute dilations",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2, 2]), strides: Some([1, 1]), dilations: Some([2, 2]), pads: None, groups: 1, padding: Explicit }, p: 2.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_pads",
@@ -11252,14 +11219,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute kernel_shape",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([3, 3]), strides: None, dilations: None, pads: Some([2, 2, 2, 2]), groups: 1, padding: Explicit }, p: 3.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_same_lower",
@@ -11267,14 +11233,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute auto_pad",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2, 2]), strides: None, dilations: None, pads: None, groups: 1, padding: SameLower }, p: 4.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute auto_pad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_same_upper",
@@ -11282,14 +11247,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute auto_pad",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2, 2]), strides: None, dilations: None, pads: None, groups: 1, padding: SameUpper }, p: 2.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_2d_strides",
@@ -11297,14 +11261,13 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute kernel_shape",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([5, 5]), strides: Some([3, 3]), dilations: None, pads: None, groups: 1, padding: Explicit }, p: 2.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LpPool attribute kernel_shape",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lppool_3d_default",
@@ -11312,7 +11275,7 @@
         "LpPool"
       ],
       "webgpu": {
-        "reason": "LpPool attribute kernel_shape",
+        "reason": "GPU More(LpPool { window: Conv { kernel: Some([2, 2, 2]), strides: None, dilations: None, pads: None, groups: 1, padding: Explicit }, p: 3.0 })",
         "status": "unsupported"
       }
     },
@@ -12156,8 +12119,7 @@
     },
     {
       "cpu": {
-        "reason": "Mish",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_mish",
@@ -12165,7 +12127,7 @@
         "Mish"
       ],
       "webgpu": {
-        "reason": "Mish",
+        "reason": "GPU More(Mish)",
         "status": "unsupported"
       }
     },
@@ -13300,8 +13262,7 @@
     },
     {
       "cpu": {
-        "reason": "NonZero",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_nonzero_example",
@@ -13309,7 +13270,7 @@
         "NonZero"
       ],
       "webgpu": {
-        "reason": "NonZero",
+        "reason": "GPU More(NonZero)",
         "status": "unsupported"
       }
     },
@@ -13354,8 +13315,7 @@
     },
     {
       "cpu": {
-        "reason": "OneHot attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_onehot_negative_indices",
@@ -13363,14 +13323,13 @@
         "OneHot"
       ],
       "webgpu": {
-        "reason": "OneHot attribute axis",
+        "reason": "GPU More(OneHot { axis: 1 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "OneHot attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_onehot_with_axis",
@@ -13378,14 +13337,13 @@
         "OneHot"
       ],
       "webgpu": {
-        "reason": "OneHot attribute axis",
+        "reason": "GPU More(OneHot { axis: 1 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "OneHot attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_onehot_with_negative_axis",
@@ -13393,14 +13351,13 @@
         "OneHot"
       ],
       "webgpu": {
-        "reason": "OneHot attribute axis",
+        "reason": "GPU More(OneHot { axis: -2 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "OneHot",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_onehot_without_axis",
@@ -13408,7 +13365,7 @@
         "OneHot"
       ],
       "webgpu": {
-        "reason": "OneHot",
+        "reason": "GPU More(OneHot { axis: -1 })",
         "status": "unsupported"
       }
     },
@@ -16797,8 +16754,7 @@
     },
     {
       "cpu": {
-        "reason": "ReverseSequence attribute batch_axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_reversesequence_batch",
@@ -16806,14 +16762,13 @@
         "ReverseSequence"
       ],
       "webgpu": {
-        "reason": "ReverseSequence attribute batch_axis",
+        "reason": "GPU More(ReverseSequence { batch: 0, time: 1 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ReverseSequence attribute batch_axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_reversesequence_time",
@@ -16821,7 +16776,7 @@
         "ReverseSequence"
       ],
       "webgpu": {
-        "reason": "ReverseSequence attribute batch_axis",
+        "reason": "GPU More(ReverseSequence { batch: 1, time: 0 })",
         "status": "unsupported"
       }
     },
@@ -17931,8 +17886,7 @@
     },
     {
       "cpu": {
-        "reason": "ScatterElements attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_with_axis",
@@ -17940,14 +17894,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterElements attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_with_duplicate_indices",
@@ -17955,14 +17908,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: Add })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterElements attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_with_negative_indices",
@@ -17970,14 +17922,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterElements attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_with_reduction_max",
@@ -17985,14 +17936,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: Max })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterElements attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_with_reduction_min",
@@ -18000,14 +17950,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: Min })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterElements",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_elements_without_axis",
@@ -18015,14 +17964,13 @@
         "ScatterElements"
       ],
       "webgpu": {
-        "reason": "ScatterElements",
+        "reason": "GPU More(ScatterElements { axis: 0, reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Scatter attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_with_axis",
@@ -18030,14 +17978,13 @@
         "Scatter"
       ],
       "webgpu": {
-        "reason": "Scatter attribute axis",
+        "reason": "GPU More(ScatterElements { axis: 1, reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Scatter",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatter_without_axis",
@@ -18045,14 +17992,13 @@
         "Scatter"
       ],
       "webgpu": {
-        "reason": "Scatter",
+        "reason": "GPU More(ScatterElements { axis: 0, reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterND",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatternd",
@@ -18060,14 +18006,13 @@
         "ScatterND"
       ],
       "webgpu": {
-        "reason": "ScatterND",
+        "reason": "GPU More(ScatterNd { reduction: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterND attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatternd_add",
@@ -18075,14 +18020,13 @@
         "ScatterND"
       ],
       "webgpu": {
-        "reason": "ScatterND attribute reduction",
+        "reason": "GPU More(ScatterNd { reduction: Add })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterND attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatternd_max",
@@ -18090,14 +18034,13 @@
         "ScatterND"
       ],
       "webgpu": {
-        "reason": "ScatterND attribute reduction",
+        "reason": "GPU More(ScatterNd { reduction: Max })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterND attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatternd_min",
@@ -18105,14 +18048,13 @@
         "ScatterND"
       ],
       "webgpu": {
-        "reason": "ScatterND attribute reduction",
+        "reason": "GPU More(ScatterNd { reduction: Min })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ScatterND attribute reduction",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_scatternd_multiply",
@@ -18120,7 +18062,7 @@
         "ScatterND"
       ],
       "webgpu": {
-        "reason": "ScatterND attribute reduction",
+        "reason": "GPU More(ScatterNd { reduction: Mul })",
         "status": "unsupported"
       }
     },
@@ -19637,8 +19579,7 @@
     },
     {
       "cpu": {
-        "reason": "Shrink attribute lambd",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_shrink_hard",
@@ -19646,7 +19587,7 @@
         "Shrink"
       ],
       "webgpu": {
-        "reason": "Shrink attribute lambd",
+        "reason": "GPU More(Shrink { lambda: 1.5, bias: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -19671,8 +19612,7 @@
     },
     {
       "cpu": {
-        "reason": "Shrink attribute bias",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_shrink_soft",
@@ -19680,7 +19620,7 @@
         "Shrink"
       ],
       "webgpu": {
-        "reason": "Shrink attribute bias",
+        "reason": "GPU More(Shrink { lambda: 1.5, bias: 1.5 })",
         "status": "unsupported"
       }
     },
@@ -20431,8 +20371,7 @@
     },
     {
       "cpu": {
-        "reason": "SpaceToDepth attribute blocksize",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_spacetodepth",
@@ -20440,14 +20379,13 @@
         "SpaceToDepth"
       ],
       "webgpu": {
-        "reason": "SpaceToDepth attribute blocksize",
+        "reason": "GPU More(SpaceToDepth { block: 2 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "SpaceToDepth attribute blocksize",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_spacetodepth_example",
@@ -20455,7 +20393,7 @@
         "SpaceToDepth"
       ],
       "webgpu": {
-        "reason": "SpaceToDepth attribute blocksize",
+        "reason": "GPU More(SpaceToDepth { block: 2 })",
         "status": "unsupported"
       }
     },
@@ -22242,9 +22180,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1256,
+    "passed": 1318,
     "total": 1450,
-    "unsupported": 189
+    "unsupported": 127
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22254,48 +22192,27 @@
   "operators_in_unsupported_cpu_cases": {
     "AffineGrid": 4,
     "Bernoulli": 3,
-    "BlackmanWindow": 2,
     "Cast": 3,
-    "Celu": 1,
     "Col2Im": 5,
-    "Compress": 4,
     "ConvTranspose": 11,
     "DFT": 6,
     "DeformConv": 4,
-    "DepthToSpace": 2,
-    "Det": 2,
     "Dropout": 4,
     "Einsum": 5,
-    "EyeLike": 3,
-    "GatherND": 3,
-    "Gelu": 4,
     "Greater": 3,
     "GridSample": 18,
     "GroupNormalization": 2,
-    "HammingWindow": 2,
-    "HannWindow": 2,
     "ImageDecoder": 9,
-    "IsInf": 4,
     "LRN": 2,
-    "LpPool": 8,
     "MaxPool": 1,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Mish": 1,
     "NonMaxSuppression": 9,
-    "NonZero": 1,
-    "OneHot": 4,
     "RandomUniformLike": 3,
-    "ReverseSequence": 2,
     "RoiAlign": 3,
     "RotaryEmbedding": 8,
     "STFT": 2,
-    "Scatter": 2,
-    "ScatterElements": 6,
-    "ScatterND": 5,
-    "Shrink": 2,
-    "SpaceToDepth": 2,
     "TfIdfVectorizer": 7,
     "Unique": 6,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
