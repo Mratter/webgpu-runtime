@@ -21,3 +21,8 @@ from its inputs and records the comparison in
 In every case the fixture equals the wrapped result and differs from the saturated one.
 The runtime keeps the documented saturation, so these four cases count as failed on the
 CPU backend. The uint8 variants stay in range and pass.
+
+Upstream has since made the same correction. ONNX pull request 7868, merged on 14 May
+2026, clips the reference output to the target range before the cast and replaces the
+stored outputs of these same four cases; the question was first raised in ONNX issue
+6169. The pinned v1.18.0 suite predates that change, so there is nothing to report.

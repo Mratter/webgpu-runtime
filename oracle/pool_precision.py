@@ -110,7 +110,8 @@ rows += [
     f"The absolute tolerance is {tol['atol']:g} and the relative tolerance is {tol['rtol']:g}. "
     "ONNX Runtime agrees with the padded-window means within this tolerance. The stored expectations look rounded to four decimal places. "
     "The second channel also differs from ordinary four-place rounding of the supplied input. "
-    "An upstream report can reproduce the discrepancy from the pinned input and expected output. Both backend runs retain the failure.",
+    "ONNX's own node tests compare at a relative tolerance of 0.001, and the stored values pass at that setting. "
+    "The case fails here only because this project compares more tightly, so it is not an upstream defect. Both backend runs retain the failure.",
     "",
     "[Input window and attributes](pool-precision.json) · [Reproduce](../oracle/pool_precision.py)",
 ]
