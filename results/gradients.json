@@ -8545,122 +8545,142 @@
     {
       "backend": "cpu",
       "case": "Resize-00",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-00",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-01",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-01",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-02",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-02",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-03",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-03",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-04",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-04",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-05",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-05",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-06",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-06",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-07",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-07",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-08",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-08",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
       "case": "Resize-09",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "webgpu",
       "case": "Resize-09",
-      "passed": false,
-      "reason": "Resize attribute coordinate_transformation_mode"
+      "checked": 1,
+      "max_abs": 0.0,
+      "passed": true
     },
     {
       "backend": "cpu",
@@ -13281,7 +13301,7 @@
       "passed": true
     }
   ],
-  "failed": 22,
+  "failed": 2,
   "fixtures": {
     "kinds": [
       "conv",
@@ -13395,6 +13415,6 @@
     ],
     "torch": "2.14.1+cpu"
   },
-  "passed": 1878,
+  "passed": 1898,
   "rtol": 0.0001
 }

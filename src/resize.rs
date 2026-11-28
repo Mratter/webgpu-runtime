@@ -79,7 +79,9 @@ pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Resize>> {
     };
     let flag = |name: &str| -> Result<bool> { Ok(attr(n, name, 2)?.is_some_and(|a| a.i != 0)) };
     let (legacy, default_transform, default_rounding) = match n.op.as_str() {
-        "Resize" if version >= 11 && !core_nearest(n) => {
+        // That case stays `Op::ResizeNearest`, which both backends run.
+        "Resize" if version >= 11 && core_nearest(n) => return Ok(None),
+        "Resize" if version >= 11 => {
             check_attributes(
                 n,
                 &[
