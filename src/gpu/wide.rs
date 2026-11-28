@@ -24,8 +24,8 @@ use crate::{
     wgsl::index,
 };
 
-/// WGSL functions on 64-bit pairs. Every wide kernel includes them.
-pub(crate) const LIBRARY: &str = r#"
+/// WGSL functions on 64-bit integer pairs. Every wide kernel includes them.
+const INTEGERS: &str = r#"
 fn w_add(a:vec2<u32>,b:vec2<u32>)->vec2<u32> {
     let low=a.x+b.x;
     return vec2<u32>(low,a.y+b.y+select(0u,1u,low<a.x));
@@ -129,7 +129,11 @@ fn f32_to_w(x:f32,is_signed:bool)->vec2<u32> {
     if e>=23 { m=w_shl(m,u32(e-23)); } else { m=w_shr(m,u32(23-e)); }
     return select(m,w_neg(m),x<0.);
 }
+"#;
 
+/// WGSL functions on doubles, which build on `INTEGERS`. Shader compilation time grows
+/// with source length, so integer kernels leave these out.
+const DOUBLES: &str = r#"
 const D_NAN=vec2<u32>(0u,0x7ff80000u);
 fn d_exponent(v:vec2<u32>)->u32 { return (v.y>>20u)&0x7ffu; }
 fn d_is_nan(v:vec2<u32>)->bool {
@@ -292,6 +296,15 @@ fn d_fmod(a:vec2<u32>,b:vec2<u32>)->vec2<u32> {
 }
 "#;
 
+/// The WGSL helpers for kernels whose 64-bit operands include `double` when asked.
+pub(crate) fn library(doubles: bool) -> String {
+    if doubles {
+        format!("{INTEGERS}{DOUBLES}")
+    } else {
+        INTEGERS.to_owned()
+    }
+}
+
 /// Read element `at` of operand `j` as a pair.
 pub(crate) fn load(j: usize, v: &Value, at: &str) -> String {
     let p = plane(v.shape.iter().product());
@@ -387,7 +400,8 @@ pub(crate) fn execute(gpu: &Gpu, op: &Op, args: &[&Value]) -> Result<Option<Valu
                 load(0, a, &index(&a.shape, &shape, "i")?),
                 load(1, args[1], &index(&args[1].shape, &shape, "i")?),
             );
-            gpu.dispatch_wide(args, shape, LIBRARY, &body, 9).map(Some)
+            gpu.dispatch_wide(args, shape, &library(float), &body, 9)
+                .map(Some)
         }
         Op::Variadic {
             binary,
@@ -431,12 +445,18 @@ fn pairwise(gpu: &Gpu, args: &[&Value], expr: &str, dtype: i32) -> Result<Value>
         load(1, b, &index(&b.shape, &shape, "i")?),
         store(&shape, expr),
     );
-    gpu.dispatch_wide(&[a, b], shape, LIBRARY, &body, dtype)
+    gpu.dispatch_wide(&[a, b], shape, &library(dtype == 11), &body, dtype)
 }
 
 fn unary(gpu: &Gpu, a: &Value, expr: &str) -> Result<Value> {
     let body = format!("let x={};{}", load(0, a, "i"), store(&a.shape, expr));
-    gpu.dispatch_wide(&[a], a.shape.clone(), LIBRARY, &body, a.dtype)
+    gpu.dispatch_wide(
+        &[a],
+        a.shape.clone(),
+        &library(a.dtype == 11),
+        &body,
+        a.dtype,
+    )
 }
 
 /// Inclusive or exclusive prefix sums by doubling, as the float kernel does.
@@ -478,7 +498,13 @@ fn cumsum(gpu: &Gpu, a: &Value, axis: &Value, exclusive: bool, reverse: bool) ->
             load(0, &current, &format!("i{step}{}u", gap * inner)),
             store(&a.shape, "x"),
         );
-        current = gpu.dispatch_wide(&[&current], a.shape.clone(), LIBRARY, &body, a.dtype)?;
+        current = gpu.dispatch_wide(
+            &[&current],
+            a.shape.clone(),
+            &library(a.dtype == 11),
+            &body,
+            a.dtype,
+        )?;
         gap *= 2;
     }
     Ok(current)

@@ -198,7 +198,7 @@ fn cast(gpu: &Gpu, a: &Value, to: i64, saturate: bool) -> Result<Value> {
 fn wide_cast(gpu: &Gpu, a: &Value, to: i32) -> Result<Value> {
     let from = a.dtype;
     let unsupported = || Err(Error::Unsupported(format!("GPU Cast from {from} to {to}")));
-    let mut prelude = format!("{}{F16}", wide::LIBRARY);
+    let mut prelude = format!("{}{F16}", wide::library(from == 11 || to == 11));
     let source = if is_wide(from) {
         wide::load(0, a, "i")
     } else {
