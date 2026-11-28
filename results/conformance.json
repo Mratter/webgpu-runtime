@@ -8158,8 +8158,7 @@
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample",
@@ -8167,14 +8166,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_aligncorners_true",
@@ -8182,14 +8180,14 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute mode",
-        "status": "unsupported"
+        "reason": "test_data_set_0 output 0: element 0: -0.140625, expected -0.1406",
+        "status": "failed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bicubic",
@@ -8197,14 +8195,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute mode",
+        "reason": "GPU GridSample(GridSample { mode: Cubic, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bicubic_align_corners_0_additional_1",
@@ -8212,14 +8209,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Cubic, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bicubic_align_corners_1_additional_1",
@@ -8227,14 +8223,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Cubic, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bilinear",
@@ -8242,14 +8237,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute mode",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bilinear_align_corners_0_additional_1",
@@ -8257,14 +8251,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_bilinear_align_corners_1_additional_1",
@@ -8272,14 +8265,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute padding_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_border_padding",
@@ -8287,14 +8279,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute padding_mode",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Border, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_nearest",
@@ -8302,14 +8293,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute mode",
+        "reason": "GPU GridSample(GridSample { mode: Nearest, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_nearest_align_corners_0_additional_1",
@@ -8317,14 +8307,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Nearest, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_nearest_align_corners_1_additional_1",
@@ -8332,14 +8321,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Nearest, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute padding_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_reflection_padding",
@@ -8347,14 +8335,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute padding_mode",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Reflection, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_volumetric_bilinear_align_corners_0",
@@ -8362,14 +8349,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_volumetric_bilinear_align_corners_1",
@@ -8377,14 +8363,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_volumetric_nearest_align_corners_0",
@@ -8392,14 +8377,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Nearest, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute align_corners",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_volumetric_nearest_align_corners_1",
@@ -8407,14 +8391,13 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute align_corners",
+        "reason": "GPU GridSample(GridSample { mode: Nearest, padding: Zeros, align_corners: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GridSample attribute padding_mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gridsample_zeros_padding",
@@ -8422,7 +8405,7 @@
         "GridSample"
       ],
       "webgpu": {
-        "reason": "GridSample attribute padding_mode",
+        "reason": "GPU GridSample(GridSample { mode: Linear, padding: Zeros, align_corners: false })",
         "status": "unsupported"
       }
     },
@@ -22168,10 +22151,10 @@
     }
   ],
   "cpu": {
-    "failed": 5,
-    "passed": 1329,
+    "failed": 6,
+    "passed": 1346,
     "total": 1450,
-    "unsupported": 116
+    "unsupported": 98
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22188,7 +22171,6 @@
     "Dropout": 4,
     "Einsum": 5,
     "Greater": 3,
-    "GridSample": 18,
     "GroupNormalization": 2,
     "ImageDecoder": 9,
     "LRN": 2,

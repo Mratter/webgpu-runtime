@@ -5,6 +5,7 @@ mod control;
 mod conv;
 pub mod cpu;
 mod extended;
+mod gridsample;
 mod index;
 mod infer_shape;
 pub mod ir;

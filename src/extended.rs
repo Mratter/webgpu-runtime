@@ -17,6 +17,7 @@ pub enum Extended {
     Misc(crate::misc::Misc),
     More(crate::more::More),
     ConvTranspose(crate::transpose_conv::ConvTranspose),
+    GridSample(crate::gridsample::GridSample),
     /// Control flow reads the enclosing scope, so the interpreter runs it directly.
     Control(crate::control::Control),
 }
@@ -39,6 +40,9 @@ pub(crate) fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Option<E
     }
     if let Some(op) = crate::transpose_conv::lower(n)? {
         return Ok(Some(Extended::ConvTranspose(op)));
+    }
+    if let Some(op) = crate::gridsample::lower(n)? {
+        return Ok(Some(Extended::GridSample(op)));
     }
     if let Some(op) = crate::quantize::lower(n, version)? {
         return Ok(Some(Extended::Quantize(op)));
@@ -73,6 +77,7 @@ pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
         Extended::Misc(m) => m.arity(),
         Extended::More(m) => m.arity(),
         Extended::ConvTranspose(c) => c.arity(),
+        Extended::GridSample(g) => g.arity(),
         Extended::Control(c) => c.arity(),
     }
 }
@@ -99,6 +104,7 @@ pub(crate) fn evaluate(
         Extended::Misc(m) => m.evaluate(&tensors, outputs),
         Extended::More(m) => m.evaluate(&tensors),
         Extended::ConvTranspose(c) => c.evaluate(&tensors),
+        Extended::GridSample(g) => g.evaluate(&tensors),
         Extended::Sequence(_) | Extended::Control(_) => unreachable!("handled above"),
     }?;
     Ok(results.into_iter().map(Value::Tensor).collect())
