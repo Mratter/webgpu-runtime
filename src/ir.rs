@@ -430,10 +430,11 @@ fn constant(node: &Node) -> Result<Tensor> {
 
 impl Instruction {
     fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Self> {
-        if !n.domain.is_empty() && n.domain != "ai.onnx" {
+        let extended = crate::extended::lower(n, version, opsets)?;
+        if extended.is_none() && !n.domain.is_empty() && n.domain != "ai.onnx" {
             return Err(Error::Unsupported(n.operator()));
         }
-        if let Some(op) = crate::extended::lower(n, version, opsets)? {
+        if let Some(op) = extended {
             // Omitted trailing inputs need no placeholder; inner ones keep their empty name.
             let mut inputs = n.inputs.clone();
             while inputs.last().is_some_and(String::is_empty) {

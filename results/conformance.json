@@ -369,8 +369,7 @@
     },
     {
       "cpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_ai_onnx_ml_label_encoder_string_int",
@@ -378,14 +377,13 @@
         "ai.onnx.ml::LabelEncoder"
       ],
       "webgpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_ai_onnx_ml_label_encoder_string_int_no_default",
@@ -393,14 +391,13 @@
         "ai.onnx.ml::LabelEncoder"
       ],
       "webgpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_ai_onnx_ml_label_encoder_tensor_mapping",
@@ -408,14 +405,13 @@
         "ai.onnx.ml::LabelEncoder"
       ],
       "webgpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_ai_onnx_ml_label_encoder_tensor_value_only_mapping",
@@ -423,7 +419,7 @@
         "ai.onnx.ml::LabelEncoder"
       ],
       "webgpu": {
-        "reason": "ai.onnx.ml::LabelEncoder",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -16205,8 +16201,7 @@
     },
     {
       "cpu": {
-        "reason": "RegexFullMatch attribute pattern",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_regex_full_match_basic",
@@ -16214,14 +16209,13 @@
         "RegexFullMatch"
       ],
       "webgpu": {
-        "reason": "RegexFullMatch attribute pattern",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "RegexFullMatch attribute pattern",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_regex_full_match_email_domain",
@@ -16229,14 +16223,13 @@
         "RegexFullMatch"
       ],
       "webgpu": {
-        "reason": "RegexFullMatch attribute pattern",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "RegexFullMatch attribute pattern",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_regex_full_match_empty",
@@ -16244,7 +16237,7 @@
         "RegexFullMatch"
       ],
       "webgpu": {
-        "reason": "RegexFullMatch attribute pattern",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -20950,8 +20943,7 @@
     },
     {
       "cpu": {
-        "reason": "StringConcat",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_concat",
@@ -20959,14 +20951,13 @@
         "StringConcat"
       ],
       "webgpu": {
-        "reason": "StringConcat",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringConcat",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_concat_broadcasting",
@@ -20974,14 +20965,13 @@
         "StringConcat"
       ],
       "webgpu": {
-        "reason": "StringConcat",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringConcat",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_concat_empty_string",
@@ -20989,14 +20979,13 @@
         "StringConcat"
       ],
       "webgpu": {
-        "reason": "StringConcat",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringConcat",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_concat_utf8",
@@ -21004,14 +20993,13 @@
         "StringConcat"
       ],
       "webgpu": {
-        "reason": "StringConcat",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringConcat",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_concat_zero_dimensional",
@@ -21019,14 +21007,13 @@
         "StringConcat"
       ],
       "webgpu": {
-        "reason": "StringConcat",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit attribute delimiter",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_basic",
@@ -21034,14 +21021,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit attribute delimiter",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit attribute delimiter",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_consecutive_delimiters",
@@ -21049,14 +21035,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit attribute delimiter",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit attribute delimiter",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_empty_string_delimiter",
@@ -21064,14 +21049,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit attribute delimiter",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_empty_tensor",
@@ -21079,14 +21063,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit attribute maxsplit",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_maxsplit",
@@ -21094,14 +21077,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit attribute maxsplit",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringSplit",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_string_split_no_delimiter",
@@ -21109,14 +21091,13 @@
         "StringSplit"
       ],
       "webgpu": {
-        "reason": "StringSplit",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute case_change_action",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_export_monday_casesensintive_lower",
@@ -21124,14 +21105,13 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute case_change_action",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute is_case_sensitive",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_export_monday_casesensintive_nochangecase",
@@ -21139,14 +21119,13 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute is_case_sensitive",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute case_change_action",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_export_monday_casesensintive_upper",
@@ -21154,14 +21133,13 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute case_change_action",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute case_change_action",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_export_monday_empty_output",
@@ -21169,14 +21147,13 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute case_change_action",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute case_change_action",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_export_monday_insensintive_upper_twodim",
@@ -21184,14 +21161,13 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute case_change_action",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "StringNormalizer attribute is_case_sensitive",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_strnormalizer_nostopwords_nochangecase",
@@ -21199,7 +21175,7 @@
         "StringNormalizer"
       ],
       "webgpu": {
-        "reason": "StringNormalizer attribute is_case_sensitive",
+        "reason": "GPU tensor data type 8: strings have no device representation",
         "status": "unsupported"
       }
     },
@@ -22427,9 +22403,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1184,
+    "passed": 1208,
     "total": 1450,
-    "unsupported": 261
+    "unsupported": 237
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22482,7 +22458,6 @@
     "Pad": 12,
     "Pow": 8,
     "RandomUniformLike": 3,
-    "RegexFullMatch": 3,
     "ReverseSequence": 2,
     "RoiAlign": 3,
     "RotaryEmbedding": 8,
@@ -22494,16 +22469,12 @@
     "Shrink": 2,
     "Slice": 6,
     "SpaceToDepth": 2,
-    "StringConcat": 5,
-    "StringNormalizer": 6,
-    "StringSplit": 6,
     "Sub": 6,
     "TfIdfVectorizer": 7,
     "TopK": 7,
     "Unique": 6,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,
-    "ai.onnx.ml::LabelEncoder": 4,
     "ai.onnx.ml::TreeEnsemble": 2,
     "ai.onnx.preview.training::Adagrad": 2,
     "ai.onnx.preview.training::Adam": 2,

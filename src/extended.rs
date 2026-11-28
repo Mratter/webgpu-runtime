@@ -13,12 +13,21 @@ pub enum Extended {
     Attention(crate::attention::Attention),
     Recurrent(crate::recurrent::Recurrent),
     Sequence(crate::sequence::Sequence),
+    Strings(crate::strings::Strings),
     /// Control flow reads the enclosing scope, so the interpreter runs it directly.
     Control(crate::control::Control),
 }
 
 /// Lower a node if it belongs to one of the extended families.
 pub(crate) fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Option<Extended>> {
+    match n.domain.as_str() {
+        "" | "ai.onnx" => (),
+        "ai.onnx.ml" => return Ok(crate::strings::lower_ml(n)?.map(Extended::Strings)),
+        _ => return Ok(None),
+    }
+    if let Some(op) = crate::strings::lower(n)? {
+        return Ok(Some(Extended::Strings(op)));
+    }
     if let Some(op) = crate::quantize::lower(n, version)? {
         return Ok(Some(Extended::Quantize(op)));
     }
@@ -48,6 +57,7 @@ pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
         Extended::Attention(a) => a.arity(),
         Extended::Recurrent(r) => r.arity(),
         Extended::Sequence(s) => s.arity(),
+        Extended::Strings(s) => s.arity(),
         Extended::Control(c) => c.arity(),
     }
 }
@@ -70,6 +80,7 @@ pub(crate) fn evaluate(
         Extended::Resize(r) => r.evaluate(&tensors),
         Extended::Attention(a) => a.evaluate(&tensors, outputs),
         Extended::Recurrent(r) => r.evaluate(&tensors, outputs),
+        Extended::Strings(s) => s.evaluate(&tensors),
         Extended::Sequence(_) | Extended::Control(_) => unreachable!("handled above"),
     }?;
     Ok(results.into_iter().map(Value::Tensor).collect())

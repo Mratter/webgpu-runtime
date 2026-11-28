@@ -21,6 +21,7 @@ mod sequence;
 pub mod shape;
 mod slice;
 mod small;
+mod strings;
 pub mod tensor;
 pub mod train;
 pub mod value;
