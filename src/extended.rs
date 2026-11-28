@@ -11,6 +11,7 @@ pub enum Extended {
     Quantize(crate::quantize::Quantize),
     Resize(crate::resize::Resize),
     Attention(crate::attention::Attention),
+    Recurrent(crate::recurrent::Recurrent),
 }
 
 /// Lower a node if it belongs to one of the extended families.
@@ -24,6 +25,9 @@ pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Extended>> {
     if let Some(op) = crate::attention::lower(n, version)? {
         return Ok(Some(Extended::Attention(op)));
     }
+    if let Some(op) = crate::recurrent::lower(n, version)? {
+        return Ok(Some(Extended::Recurrent(op)));
+    }
     Ok(None)
 }
 
@@ -33,6 +37,7 @@ pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
         Extended::Quantize(q) => q.arity(),
         Extended::Resize(r) => r.arity(),
         Extended::Attention(a) => a.arity(),
+        Extended::Recurrent(r) => r.arity(),
     }
 }
 
@@ -45,6 +50,7 @@ pub(crate) fn evaluate(
         Extended::Quantize(q) => q.evaluate(args, outputs),
         Extended::Resize(r) => r.evaluate(args),
         Extended::Attention(a) => a.evaluate(args, outputs),
+        Extended::Recurrent(r) => r.evaluate(args, outputs),
     }
 }
 

@@ -440,7 +440,7 @@ impl Instruction {
             let ((least, most), (fewest, outputs)) = crate::extended::arity(&op);
             if !(least..=most).contains(&inputs.len())
                 || !(fewest..=outputs).contains(&n.outputs.len())
-                || n.outputs[0].is_empty()
+                || n.outputs.iter().all(String::is_empty)
             {
                 return Err(Error::Invalid(format!("{} arity", n.op)));
             }

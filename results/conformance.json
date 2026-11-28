@@ -8628,8 +8628,7 @@
     },
     {
       "cpu": {
-        "reason": "GRU attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gru_batchwise",
@@ -8637,14 +8636,13 @@
         "GRU"
       ],
       "webgpu": {
-        "reason": "GRU attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Gru { linear_before_reset: false }, hidden: 6, directions: [false], activations: [[Sigmoid, Tanh]], clip: None, batch_first: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GRU attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gru_defaults",
@@ -8652,14 +8650,13 @@
         "GRU"
       ],
       "webgpu": {
-        "reason": "GRU attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Gru { linear_before_reset: false }, hidden: 5, directions: [false], activations: [[Sigmoid, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GRU attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gru_seq_length",
@@ -8667,14 +8664,13 @@
         "GRU"
       ],
       "webgpu": {
-        "reason": "GRU attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Gru { linear_before_reset: false }, hidden: 5, directions: [false], activations: [[Sigmoid, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "GRU attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_gru_with_initial_bias",
@@ -8682,7 +8678,7 @@
         "GRU"
       ],
       "webgpu": {
-        "reason": "GRU attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Gru { linear_before_reset: false }, hidden: 3, directions: [false], activations: [[Sigmoid, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
@@ -11459,8 +11455,7 @@
     },
     {
       "cpu": {
-        "reason": "LSTM attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lstm_batchwise",
@@ -11468,14 +11463,13 @@
         "LSTM"
       ],
       "webgpu": {
-        "reason": "LSTM attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Lstm { input_forget: false }, hidden: 7, directions: [false], activations: [[Sigmoid, Tanh, Tanh]], clip: None, batch_first: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LSTM attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lstm_defaults",
@@ -11483,14 +11477,13 @@
         "LSTM"
       ],
       "webgpu": {
-        "reason": "LSTM attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Lstm { input_forget: false }, hidden: 3, directions: [false], activations: [[Sigmoid, Tanh, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LSTM attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lstm_with_initial_bias",
@@ -11498,14 +11491,13 @@
         "LSTM"
       ],
       "webgpu": {
-        "reason": "LSTM attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Lstm { input_forget: false }, hidden: 4, directions: [false], activations: [[Sigmoid, Tanh, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "LSTM attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_lstm_with_peepholes",
@@ -11513,7 +11505,7 @@
         "LSTM"
       ],
       "webgpu": {
-        "reason": "LSTM attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Lstm { input_forget: false }, hidden: 3, directions: [false], activations: [[Sigmoid, Tanh, Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
@@ -17691,8 +17683,7 @@
     },
     {
       "cpu": {
-        "reason": "RNN attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_rnn_seq_length",
@@ -17700,7 +17691,7 @@
         "RNN"
       ],
       "webgpu": {
-        "reason": "RNN attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Rnn, hidden: 5, directions: [false], activations: [[Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
@@ -19951,8 +19942,7 @@
     },
     {
       "cpu": {
-        "reason": "RNN attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_simple_rnn_batchwise",
@@ -19960,14 +19950,13 @@
         "RNN"
       ],
       "webgpu": {
-        "reason": "RNN attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Rnn, hidden: 4, directions: [false], activations: [[Tanh]], clip: None, batch_first: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "RNN attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_simple_rnn_defaults",
@@ -19975,14 +19964,13 @@
         "RNN"
       ],
       "webgpu": {
-        "reason": "RNN attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Rnn, hidden: 4, directions: [false], activations: [[Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "RNN attribute hidden_size",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_simple_rnn_with_initial_bias",
@@ -19990,7 +19978,7 @@
         "RNN"
       ],
       "webgpu": {
-        "reason": "RNN attribute hidden_size",
+        "reason": "GPU Recurrent(Recurrent { cell: Rnn, hidden: 5, directions: [false], activations: [[Tanh]], clip: None, batch_first: false })",
         "status": "unsupported"
       }
     },
@@ -22483,9 +22471,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1128,
+    "passed": 1140,
     "total": 1450,
-    "unsupported": 317
+    "unsupported": 305
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22517,7 +22505,6 @@
     "Einsum": 5,
     "Equal": 4,
     "EyeLike": 3,
-    "GRU": 4,
     "Gather": 3,
     "GatherND": 3,
     "Gelu": 4,
@@ -22532,7 +22519,6 @@
     "ImageDecoder": 9,
     "IsInf": 4,
     "LRN": 2,
-    "LSTM": 4,
     "Loop": 11,
     "LpPool": 8,
     "MatMul": 4,
@@ -22550,7 +22536,6 @@
     "OptionalHasElement": 7,
     "Pad": 12,
     "Pow": 8,
-    "RNN": 4,
     "RandomUniformLike": 3,
     "Range": 4,
     "RegexFullMatch": 3,

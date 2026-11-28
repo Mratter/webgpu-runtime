@@ -13,6 +13,7 @@ mod normalize;
 pub mod onnx;
 mod pool;
 mod quantize;
+mod recurrent;
 pub mod reduce;
 mod resize;
 pub mod shape;
