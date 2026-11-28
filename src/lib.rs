@@ -26,6 +26,7 @@ mod small;
 mod strings;
 pub mod tensor;
 pub mod train;
+mod transpose_conv;
 pub mod value;
 
 #[derive(Debug)]
