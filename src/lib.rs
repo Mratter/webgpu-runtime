@@ -10,6 +10,7 @@ mod infer_shape;
 pub mod ir;
 mod loss;
 pub mod matrix;
+mod misc;
 mod normalize;
 pub mod onnx;
 mod pool;

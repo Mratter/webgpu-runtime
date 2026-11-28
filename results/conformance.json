@@ -5296,8 +5296,7 @@
     },
     {
       "cpu": {
-        "reason": "CenterCropPad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_crop",
@@ -5305,14 +5304,13 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad",
+        "reason": "GPU Misc(CenterCropPad { axes: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CenterCropPad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_crop_and_pad",
@@ -5320,16 +5318,15 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad",
+        "reason": "GPU Misc(CenterCropPad { axes: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_crop_and_pad_expanded",
       "operators": [
         "Add",
@@ -5343,14 +5340,13 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CenterCropPad attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_crop_axes_chw",
@@ -5358,16 +5354,15 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad attribute axes",
+        "reason": "GPU Misc(CenterCropPad { axes: Some([1, 2]) })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_crop_axes_chw_expanded",
       "operators": [
         "Add",
@@ -5382,14 +5377,13 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CenterCropPad attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_crop_axes_hwc",
@@ -5397,16 +5391,15 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad attribute axes",
+        "reason": "GPU Misc(CenterCropPad { axes: Some([0, 1]) })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_crop_axes_hwc_expanded",
       "operators": [
         "Add",
@@ -5421,16 +5414,15 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_crop_expanded",
       "operators": [
         "Add",
@@ -5444,14 +5436,13 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CenterCropPad attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_crop_negative_axes_hwc",
@@ -5459,16 +5450,15 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad attribute axes",
+        "reason": "GPU Misc(CenterCropPad { axes: Some([-3, -2]) })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_crop_negative_axes_hwc_expanded",
       "operators": [
         "Add",
@@ -5483,14 +5473,13 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "CenterCropPad",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_center_crop_pad_pad",
@@ -5498,16 +5487,15 @@
         "CenterCropPad"
       ],
       "webgpu": {
-        "reason": "CenterCropPad",
+        "reason": "GPU Misc(CenterCropPad { axes: None })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad",
-        "status": "unsupported"
+        "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 6,
       "name": "test_center_crop_pad_pad_expanded",
       "operators": [
         "Add",
@@ -5521,7 +5509,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "Pad",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -6153,8 +6141,7 @@
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_constant_pad",
@@ -6162,14 +6149,13 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_constant_pad_axes",
@@ -6177,14 +6163,13 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_constant_pad_negative_axes",
@@ -6192,7 +6177,7 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Constant, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -7025,8 +7010,7 @@
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_default",
@@ -7034,14 +7018,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_default_mask",
@@ -7049,14 +7032,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_default_mask_ratio",
@@ -7064,14 +7046,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_default_old",
@@ -7079,14 +7060,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_default_ratio",
@@ -7094,14 +7074,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute ratio",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_dropout_random_old",
@@ -7109,7 +7088,7 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute ratio",
+        "reason": "GPU Misc(Dropout { ratio: 0.2, legacy: true })",
         "status": "unsupported"
       }
     },
@@ -7232,8 +7211,7 @@
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_edge_pad",
@@ -7241,7 +7219,7 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Edge, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -8820,8 +8798,7 @@
     },
     {
       "cpu": {
-        "reason": "Hardmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_axis_0",
@@ -8829,14 +8806,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax attribute axis",
+        "reason": "GPU Misc(Hardmax { axis: 0, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_axis_1",
@@ -8844,14 +8820,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax attribute axis",
+        "reason": "GPU Misc(Hardmax { axis: 1, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_axis_2",
@@ -8859,14 +8834,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax attribute axis",
+        "reason": "GPU Misc(Hardmax { axis: 2, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_default_axis",
@@ -8874,14 +8848,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax",
+        "reason": "GPU Misc(Hardmax { axis: -1, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_example",
@@ -8889,14 +8862,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax",
+        "reason": "GPU Misc(Hardmax { axis: -1, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_negative_axis",
@@ -8904,14 +8876,13 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax attribute axis",
+        "reason": "GPU Misc(Hardmax { axis: -1, flatten: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Hardmax",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_hardmax_one_hot",
@@ -8919,7 +8890,7 @@
         "Hardmax"
       ],
       "webgpu": {
-        "reason": "Hardmax",
+        "reason": "GPU Misc(Hardmax { axis: -1, flatten: false })",
         "status": "unsupported"
       }
     },
@@ -13815,8 +13786,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_float32_int32",
@@ -13830,8 +13800,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_float32_int64",
@@ -13845,8 +13814,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_float32_uint32",
@@ -13860,8 +13828,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_float32_uint64",
@@ -13875,8 +13842,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_int32_float32",
@@ -13890,8 +13856,7 @@
     },
     {
       "cpu": {
-        "reason": "integer Pow",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_int32_int32",
@@ -13905,8 +13870,7 @@
     },
     {
       "cpu": {
-        "reason": "input dtypes for Binary(Pow)",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_int64_float32",
@@ -13920,8 +13884,7 @@
     },
     {
       "cpu": {
-        "reason": "integer Pow",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_pow_types_int64_int64",
@@ -16186,8 +16149,7 @@
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_reflect_pad",
@@ -16195,7 +16157,7 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Reflect, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -21542,8 +21504,7 @@
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k",
@@ -21551,14 +21512,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 1, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_negative_axis",
@@ -21566,14 +21526,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: -1, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_same_values",
@@ -21581,14 +21540,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 0, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_same_values_2d",
@@ -21596,14 +21554,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 1, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_same_values_largest",
@@ -21611,14 +21568,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 0, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_smallest",
@@ -21626,14 +21582,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 1, largest: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "TopK attribute axis",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_top_k_uint64",
@@ -21641,13 +21596,13 @@
         "TopK"
       ],
       "webgpu": {
-        "reason": "TopK attribute axis",
+        "reason": "GPU Misc(TopK { axis: 1, largest: true })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "Dropout with a random mask",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -21656,13 +21611,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "Dropout with a random mask",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -21671,13 +21626,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "Dropout with a random mask",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -21686,13 +21641,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "Dropout with a random mask",
         "status": "unsupported"
       },
       "dispatches": 0,
@@ -21701,14 +21656,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_training_dropout_zero_ratio",
@@ -21716,14 +21670,13 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Dropout attribute seed",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_training_dropout_zero_ratio_mask",
@@ -21731,7 +21684,7 @@
         "Dropout"
       ],
       "webgpu": {
-        "reason": "Dropout attribute seed",
+        "reason": "GPU Misc(Dropout { ratio: 0.5, legacy: false })",
         "status": "unsupported"
       }
     },
@@ -22283,8 +22236,7 @@
     },
     {
       "cpu": {
-        "reason": "Pad attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_wrap_pad",
@@ -22292,7 +22244,7 @@
         "Pad"
       ],
       "webgpu": {
-        "reason": "Pad attribute mode",
+        "reason": "GPU Misc(Pad { mode: Wrap, pads: None, value: 0.0 })",
         "status": "unsupported"
       }
     },
@@ -22403,9 +22355,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1208,
+    "passed": 1256,
     "total": 1450,
-    "unsupported": 237
+    "unsupported": 189
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22413,27 +22365,21 @@
     "rtol": 0.00001
   },
   "operators_in_unsupported_cpu_cases": {
-    "Add": 6,
     "AffineGrid": 4,
     "Bernoulli": 3,
     "BlackmanWindow": 2,
     "Cast": 3,
     "Celu": 1,
-    "CenterCropPad": 6,
     "Col2Im": 5,
     "Compress": 4,
-    "Concat": 6,
-    "Constant": 6,
     "ConvTranspose": 11,
     "DFT": 6,
     "DeformConv": 4,
     "DepthToSpace": 2,
     "Det": 2,
-    "Div": 6,
-    "Dropout": 12,
+    "Dropout": 4,
     "Einsum": 5,
     "EyeLike": 3,
-    "Gather": 3,
     "GatherND": 3,
     "Gelu": 4,
     "Greater": 3,
@@ -22441,12 +22387,10 @@
     "GroupNormalization": 2,
     "HammingWindow": 2,
     "HannWindow": 2,
-    "Hardmax": 7,
     "ImageDecoder": 9,
     "IsInf": 4,
     "LRN": 2,
     "LpPool": 8,
-    "Max": 6,
     "MaxPool": 1,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
@@ -22455,8 +22399,6 @@
     "NonMaxSuppression": 9,
     "NonZero": 1,
     "OneHot": 4,
-    "Pad": 12,
-    "Pow": 8,
     "RandomUniformLike": 3,
     "ReverseSequence": 2,
     "RoiAlign": 3,
@@ -22465,13 +22407,9 @@
     "Scatter": 2,
     "ScatterElements": 6,
     "ScatterND": 5,
-    "Shape": 6,
     "Shrink": 2,
-    "Slice": 6,
     "SpaceToDepth": 2,
-    "Sub": 6,
     "TfIdfVectorizer": 7,
-    "TopK": 7,
     "Unique": 6,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,

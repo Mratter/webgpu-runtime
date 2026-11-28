@@ -14,6 +14,7 @@ pub enum Extended {
     Recurrent(crate::recurrent::Recurrent),
     Sequence(crate::sequence::Sequence),
     Strings(crate::strings::Strings),
+    Misc(crate::misc::Misc),
     /// Control flow reads the enclosing scope, so the interpreter runs it directly.
     Control(crate::control::Control),
 }
@@ -27,6 +28,9 @@ pub(crate) fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Option<E
     }
     if let Some(op) = crate::strings::lower(n)? {
         return Ok(Some(Extended::Strings(op)));
+    }
+    if let Some(op) = crate::misc::lower(n, version)? {
+        return Ok(Some(Extended::Misc(op)));
     }
     if let Some(op) = crate::quantize::lower(n, version)? {
         return Ok(Some(Extended::Quantize(op)));
@@ -58,6 +62,7 @@ pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
         Extended::Recurrent(r) => r.arity(),
         Extended::Sequence(s) => s.arity(),
         Extended::Strings(s) => s.arity(),
+        Extended::Misc(m) => m.arity(),
         Extended::Control(c) => c.arity(),
     }
 }
@@ -81,6 +86,7 @@ pub(crate) fn evaluate(
         Extended::Attention(a) => a.evaluate(&tensors, outputs),
         Extended::Recurrent(r) => r.evaluate(&tensors, outputs),
         Extended::Strings(s) => s.evaluate(&tensors),
+        Extended::Misc(m) => m.evaluate(&tensors, outputs),
         Extended::Sequence(_) | Extended::Control(_) => unreachable!("handled above"),
     }?;
     Ok(results.into_iter().map(Value::Tensor).collect())

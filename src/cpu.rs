@@ -636,6 +636,23 @@ fn elementwise(op: &Op, a: &Tensor, b: &Tensor) -> Result<Tensor> {
     }
     let sa = broadcast_strides(&a.shape, &shape)?;
     let sb = broadcast_strides(&b.shape, &shape)?;
+    let integer = |d: &Data| d.floats().is_err();
+    if matches!(op, Op::Binary(Binary::Pow))
+        && (a.data.dtype() != b.data.dtype() || integer(&a.data))
+    {
+        // Pow keeps the base type. As in the reference, the power is a double that
+        // converts back, truncating for integer bases.
+        let (Data::F64(x), Data::F64(y)) = (a.data.cast(11)?, b.data.cast(11)?) else {
+            unreachable!()
+        };
+        let values = (0..volume(&shape)?)
+            .map(|i| x[offset(i, &shape, &sa)].powf(y[offset(i, &shape, &sb)]))
+            .collect();
+        return Ok(Tensor {
+            shape,
+            data: Data::F64(values).cast(i64::from(a.data.dtype()))?,
+        });
+    }
     let pairs = (0..volume(&shape)?).map(|i| (offset(i, &shape, &sa), offset(i, &shape, &sb)));
     let data = match (op, &a.data, &b.data) {
         (_, Data::U8(a), Data::U8(b)) => match op {
