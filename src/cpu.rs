@@ -289,6 +289,12 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
                 Data::F32(_) => (Data::F32(vec![*min_attr]), Data::F32(vec![*max_attr])),
                 Data::I32(_) => (Data::I32(vec![i32::MIN]), Data::I32(vec![i32::MAX])),
                 Data::I64(_) => (Data::I64(vec![i64::MIN]), Data::I64(vec![i64::MAX])),
+                Data::I16(_) => (Data::I16(vec![i16::MIN]), Data::I16(vec![i16::MAX])),
+                Data::I8(_) => (Data::I8(vec![i8::MIN]), Data::I8(vec![i8::MAX])),
+                Data::U64(_) => (Data::U64(vec![0]), Data::U64(vec![u64::MAX])),
+                Data::U32(_) => (Data::U32(vec![0]), Data::U32(vec![u32::MAX])),
+                Data::U16(_) => (Data::U16(vec![0]), Data::U16(vec![u16::MAX])),
+                Data::U8(_) => (Data::U8(vec![0]), Data::U8(vec![u8::MAX])),
                 Data::F64(_) => (
                     Data::F64(vec![if *min_attr == f32::MIN {
                         f64::MIN

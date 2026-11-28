@@ -6,7 +6,9 @@ use crate::{
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 use wgpu::util::DeviceExt;
 mod fusion;
+pub(crate) mod layout;
 mod training;
+pub(crate) mod typed;
 pub(crate) use training::DeviceTraining;
 
 #[derive(Clone, Copy)]
@@ -446,46 +448,32 @@ impl Gpu {
             known: None,
             dtype: t.data.dtype(),
         };
-        let converted;
-        let floats = match &t.data {
-            Data::F32(x) => x,
-            Data::F16(x) => {
-                converted = x.iter().map(|v| v.to_f32()).collect();
-                &converted
-            }
-            Data::I32(x) => {
-                value.integers = Some(x.iter().copied().map(i64::from).collect());
-                converted = x.iter().map(|&v| f32::from_bits(v as u32)).collect();
-                &converted
-            }
-            Data::I64(x) => {
-                value.integers = Some(x.clone());
-                if !x.iter().all(|v| (-16777216..=16777216).contains(v)) {
-                    return Ok(value);
-                }
-                converted = x.iter().map(|&v| v as f32).collect::<Vec<_>>();
-                &converted
-            }
-            Data::Bool(x) => {
-                converted = x.iter().map(|&v| u8::from(v) as f32).collect();
-                &converted
-            }
-            other => {
-                return Err(Error::Unsupported(format!(
-                    "GPU tensor data type {}",
-                    other.dtype()
-                )));
-            }
+        // Integer tensors keep a host copy for shape arguments, indices and divisor checks.
+        value.integers = match &t.data {
+            Data::I64(x) => Some(x.clone()),
+            Data::I32(_)
+            | Data::I16(_)
+            | Data::I8(_)
+            | Data::U32(_)
+            | Data::U16(_)
+            | Data::U8(_) => match t.data.cast(7)? {
+                Data::I64(x) => Some(x),
+                _ => unreachable!(),
+            },
+            _ => None,
+        };
+        let Some(words) = layout::encode(&t.data)? else {
+            return Ok(value);
         };
         self.check_size(value.bytes()?)?;
         #[cfg(not(target_arch = "wasm32"))]
         if let Some(p) = self.profile.borrow_mut().as_mut() {
             p.upload_bytes += value.bytes()?;
         }
-        let bytes = if floats.is_empty() {
+        let bytes = if words.is_empty() {
             &[0u8; 4]
         } else {
-            bytemuck::cast_slice(floats)
+            bytemuck::cast_slice(&words)
         };
         value.buffer = Some(Rc::new(Storage {
             pool: None,
@@ -526,7 +514,19 @@ impl Gpu {
         block: u64,
         dtype: i32,
     ) -> Result<Value> {
-        self.kernel(args, shape, body, dtype, block, None)
+        self.kernel(args, shape, "", body, dtype, block, None)
+    }
+
+    /// Like `dispatch_typed`, with WGSL helper functions declared before the kernel.
+    pub(crate) fn dispatch_prelude(
+        &self,
+        args: &[&Value],
+        shape: Vec<usize>,
+        prelude: &str,
+        body: &str,
+        dtype: i32,
+    ) -> Result<Value> {
+        self.kernel(args, shape, prelude, body, dtype, 1, None)
     }
 
     /// Each full 64-lane workgroup executes the same barriers, including edge tiles.
@@ -540,13 +540,15 @@ impl Gpu {
         if args.iter().any(|v| v.dtype != 1) {
             return Err(Error::Unsupported("tiled kernel requires float32".into()));
         }
-        self.kernel(args, shape, body, 1, 1, Some(groups))
+        self.kernel(args, shape, "", body, 1, 1, Some(groups))
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn kernel(
         &self,
         args: &[&Value],
         shape: Vec<usize>,
+        prelude: &str,
         body: &str,
         dtype: i32,
         block: u64,
@@ -598,12 +600,16 @@ impl Gpu {
             })
         };
         if n > 0 {
-            let mut src =
-                String::from("fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }\n");
+            // Drivers may assume x==x under fast math, so NaN tests read the bits.
+            let mut src = String::from(
+                "fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }
+                fn is_nan(x:f32)->bool { return (bitcast<u32>(x)&0x7fffffffu)>0x7f800000u; }\n",
+            );
             // WGSL constant expressions cannot represent infinities and NaNs.
             let body = body.replace("bitcast<f32>(", "from_bits(");
+            src.push_str(&prelude.replace("bitcast<f32>(", "from_bits("));
             for (j, arg) in args.iter().enumerate() {
-                let word = if arg.dtype == 6 { "i32" } else { "f32" };
+                let word = layout::wgsl_type(arg.dtype);
                 src.push_str(&format!(
                     "@group(0) @binding({j}) var<storage,read> a{j}:array<{word}>;\n"
                 ));
@@ -621,7 +627,7 @@ impl Gpu {
                 @compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id:vec3<u32>,@builtin(workgroup_id) gid:vec3<u32>,@builtin(local_invocation_index) lane:u32) {{
                 let i=id.x+id.y*{}u; {guard} {body} }}",
                 args.len(),
-                if dtype == 6 { "i32" } else { "f32" },
+                layout::wgsl_type(dtype),
                 gx * 64
             ));
             let mut cache = self.pipelines.borrow_mut();
@@ -752,13 +758,19 @@ impl Gpu {
                 {
                     t.data.clone()
                 } else if let Some(ints) = &v.integers {
-                    Data::I64(ints.clone())
+                    Data::I64(ints.clone()).cast(i64::from(v.dtype))?
                 } else if range.is_empty() {
-                    Data::F32(vec![])
+                    layout::decode(v.dtype, &[])
                 } else {
-                    Data::F32(bytemuck::cast_slice(&mapped.as_ref().unwrap()[range]).to_vec())
+                    layout::decode(
+                        v.dtype,
+                        bytemuck::cast_slice(&mapped.as_ref().unwrap()[range]),
+                    )
                 };
-                tensors.push(Self::host_tensor(v, data));
+                tensors.push(Tensor {
+                    shape: v.shape.clone(),
+                    data,
+                });
             }
             drop(mapped);
             if let Some(b) = staging {
@@ -774,21 +786,6 @@ impl Gpu {
             }
         }
         Ok(tensors)
-    }
-
-    fn host_tensor(v: &Value, data: Data) -> Tensor {
-        let data = match (v.dtype, data) {
-            (6, Data::I64(x)) => Data::I32(x.into_iter().map(|v| v as i32).collect()),
-            (6, Data::F32(x)) => Data::I32(x.into_iter().map(|v| v.to_bits() as i32).collect()),
-            (10, Data::F32(x)) => Data::F16(x.into_iter().map(half::f16::from_f32).collect()),
-            (7, Data::F32(x)) => Data::I64(x.into_iter().map(|v| v as i64).collect()),
-            (9, Data::F32(x)) => Data::Bool(x.into_iter().map(|v| v != 0.).collect()),
-            (_, d) => d,
-        };
-        Tensor {
-            shape: v.shape.clone(),
-            data,
-        }
     }
 
     pub async fn run(&self, program: &Program, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
@@ -1048,6 +1045,20 @@ impl Gpu {
                     aggregate,
                     *ignore,
                     *from_logits,
+                    inst.outputs.len(),
+                )?)
+            } else if let Op::LayerNorm { axis, epsilon, rms } = &inst.op {
+                let args = inst
+                    .inputs
+                    .iter()
+                    .map(|name| &values[name])
+                    .collect::<Vec<_>>();
+                Some(crate::wgsl::layer_norm(
+                    self,
+                    &args,
+                    *axis,
+                    *epsilon,
+                    *rms,
                     inst.outputs.len(),
                 )?)
             } else {

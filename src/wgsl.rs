@@ -136,25 +136,8 @@ pub(crate) fn execute(
     tail: Option<(Unary, f32, f32)>,
 ) -> Result<Value> {
     let a = args[0];
-    if let Op::Cast(to) = op {
-        let expr = match (a.dtype, *to) {
-            (1 | 10 | 9 | 7, 6) => Some("i32(a0[i])"),
-            (6, 1) => Some("f32(a0[i])"),
-            (10, 1) => Some("a0[i]"),
-            (6, 9) => Some("select(0.,1.,a0[i]!=0)"),
-            (10, 9) => Some("select(0.,1.,a0[i]!=0.)"),
-            (1 | 6 | 7 | 9, 10) => Some("quantizeToF16(f32(a0[i]))"),
-            _ => None,
-        };
-        if let Some(expr) = expr {
-            return gpu.dispatch_typed(
-                &[a],
-                a.shape.clone(),
-                &format!("dst[i]={expr};"),
-                1,
-                *to as i32,
-            );
-        }
+    if let Some(value) = crate::gpu::typed::execute(gpu, op, args)? {
+        return Ok(value);
     }
     if a.dtype == 10
         && matches!(
@@ -178,53 +161,6 @@ pub(crate) fn execute(
         let promoted = execute(gpu, op, &values.iter().collect::<Vec<_>>(), None)?;
         return execute(gpu, &Op::Cast(10), &[&promoted], None);
     }
-    if let Op::Binary(f) = op
-        && a.dtype == 6
-        && args[1].dtype == 6
-    {
-        let shape = broadcast(&a.shape, &args[1].shape)?;
-        let x = index(&a.shape, &shape, "i")?;
-        let y = index(&args[1].shape, &shape, "i")?;
-        if matches!(f, Binary::Div | Binary::Mod { .. }) {
-            let divisors = args[1].integers.as_deref().ok_or_else(|| {
-                Error::Unsupported("device-only integer divisor validation".into())
-            })?;
-            if divisors.contains(&0) {
-                return Err(Error::Invalid("integer divisor is zero".into()));
-            }
-        }
-        let expr = match f {
-            Binary::Add => "x+y",
-            Binary::Sub => "x-y",
-            Binary::Mul => "x*y",
-            Binary::Div => "x/y",
-            Binary::Min => "min(x,y)",
-            Binary::Max => "max(x,y)",
-            Binary::Mod { fmod } => {
-                // Work with unsigned magnitudes so negative division has the
-                // same definition on every shader backend, including INT_MIN.
-                let finish = if *fmod {
-                    "r"
-                } else {
-                    "select(r,r+y,r!=0 && ((r<0)!=(y<0)))"
-                };
-                let body = format!(
-                    "let x=a0[{x}];let y=a1[{y}];let ux=u32(x);let uy=u32(y);
-                    let mx=select(ux,0u-ux,x<0);let my=select(uy,0u-uy,y<0);
-                    let mag=i32(mx%my);let r=select(mag,-mag,x<0);dst[i]={finish};"
-                );
-                return gpu.dispatch_typed(args, shape, &body, 1, 6);
-            }
-            _ => return Err(Error::Unsupported("GPU int32 binary operator".into())),
-        };
-        return gpu.dispatch_typed(
-            args,
-            shape,
-            &format!("let x=a0[{x}];let y=a1[{y}];dst[i]={expr};"),
-            1,
-            6,
-        );
-    }
     if matches!(op, Op::Unary(Unary::Erf, ..)) {
         // Abramowitz and Stegun 7.1.26.
         return gpu.dispatch(
@@ -236,20 +172,6 @@ pub(crate) fn execute(
         );
     }
     let (shape, mut body) = match op {
-        Op::Bitwise(f) if a.dtype == 6 && args[1].dtype == 6 => {
-            let shape = broadcast(&a.shape, &args[1].shape)?;
-            let x = index(&a.shape, &shape, "i")?;
-            let y = index(&args[1].shape, &shape, "i")?;
-            let op = match f {
-                crate::ir::Logical::And => "&",
-                crate::ir::Logical::Or => "|",
-                crate::ir::Logical::Xor => "^",
-            };
-            return gpu.dispatch_typed(args, shape, &format!("dst[i]=a0[{x}]{op}a1[{y}];"), 1, 6);
-        }
-        Op::BitwiseNot if a.dtype == 6 => {
-            return gpu.dispatch_typed(args, a.shape.clone(), "dst[i]=~a0[i];", 1, 6);
-        }
         Op::Unary(f, ..) if a.dtype == 6 => {
             let expr = match f {
                 Unary::Neg => "-a0[i]",
@@ -476,7 +398,8 @@ pub(crate) fn execute(
         Op::Variadic { binary, mean } => {
             if args.iter().any(|v| v.dtype != a.dtype)
                 || !(a.dtype == 1
-                    || matches!(a.dtype, 6 | 7 | 10)
+                    || (matches!(a.dtype, 7 | 10)
+                        || crate::gpu::layout::integer_bits(a.dtype).is_some())
                         && !mean
                         && matches!(binary, Binary::Min | Binary::Max))
             {
@@ -714,20 +637,6 @@ pub(crate) fn execute(
             let shape = [&a.shape[..d], &args[1].shape, &a.shape[d + 1..]].concat();
             return gpu.dispatch_typed(&[a,&buf],shape,&format!("let j=i/{inner}u;let idx=bitcast<u32>(a1[j%{count}u]);dst[i]=a0[(j/{count}u*{}u+idx)*{inner}u+i%{inner}u];",a.shape[d]),1,a.dtype);
         }
-        Op::CastLike => return execute(gpu, &Op::Cast(i64::from(args[1].dtype)), &args[..1], None),
-        Op::Cast(to) if *to == i64::from(a.dtype) => return Ok(a.clone()),
-        Op::Cast(1) if a.dtype == 9 || a.dtype == 7 => {
-            return gpu.dispatch(&[&a.words()], a.shape.clone(), "dst[i]=a0[i];");
-        }
-        Op::Cast(9) if a.dtype == 1 || a.dtype == 7 => {
-            return Ok(gpu
-                .dispatch(
-                    &[&a.words()],
-                    a.shape.clone(),
-                    "dst[i]=select(0.0,1.0,a0[i]!=0.0);",
-                )?
-                .with_dtype(9));
-        }
         Op::Compare(f) if a.dtype == args[1].dtype => {
             use crate::ir::Compare::*;
             let cmp = match f {
@@ -759,10 +668,10 @@ pub(crate) fn execute(
                 )?
                 .with_dtype(9));
         }
-        Op::IsNaN if a.dtype == 1 => {
+        Op::IsNaN if matches!(a.dtype, 1 | 10) => {
             return Ok(gpu
                 .dispatch(
-                    &[a],
+                    &[&a.words()],
                     a.shape.clone(),
                     "dst[i]=select(0.,1.,(bitcast<u32>(a0[i])&0x7fffffffu)>0x7f800000u);",
                 )?
@@ -854,37 +763,8 @@ pub(crate) fn execute(
                 .dispatch_typed(&[a], shape, &format!("dst[i]=a0[{idx}];"), 1, a.dtype)?
                 .with_dtype(a.dtype));
         }
-        Op::LayerNorm {
-            axis: d,
-            epsilon,
-            rms,
-        } => {
-            let d = crate::reduce::axis(*d, a.shape.len())?;
-            let width = volume(&a.shape[d..])?.max(1);
-            let rows = volume(&a.shape[..d])?;
-            let mean = if *rms {
-                String::new()
-            } else {
-                format!("for(var k=0u;k<{width}u;k++){{m+=a0[base+k];}}m/=f32({width}u);")
-            };
-            let stats=gpu.dispatch(&args[..1],vec![rows,2],&format!("let base=i/2u*{width}u;var m=0.0;{mean}
-                if i%2u==0u{{dst[i]=m;}}else{{var v=0.0;for(var k=0u;k<{width}u;k++){{let z=a0[base+k]-m;v+=z*z;}}dst[i]=inverseSqrt(v/f32({width}u)+bitcast<f32>({}u));}}",epsilon.to_bits()))?;
-            let scale = index(&args[1].shape, &a.shape, "i")?;
-            let bias = if args.len() == 3 {
-                format!("+a2[{}]", index(&args[2].shape, &a.shape, "i")?)
-            } else {
-                String::new()
-            };
-            let mut buffers = args.to_vec();
-            let n = buffers.len();
-            buffers.push(&stats);
-            return gpu.dispatch(
-                &buffers,
-                a.shape.clone(),
-                &format!(
-                    "let j=i/{width}u*2u;dst[i]=(a0[i]-a{n}[j])*a{n}[j+1u]*a1[{scale}]{bias};"
-                ),
-            );
+        Op::LayerNorm { axis, epsilon, rms } => {
+            return Ok(layer_norm(gpu, args, *axis, *epsilon, *rms, 1)?.remove(0));
         }
         Op::InstanceNorm(eps) => {
             let [_, channels, s @ ..] = a.shape.as_slice() else {
@@ -1175,6 +1055,50 @@ pub(crate) fn execute(
         body = format!("{{{body}}} {{let x=dst[i]; dst[i]={};}}", unary(f, a, b));
     }
     gpu.dispatch(args, shape, &body)
+}
+
+/// Layer normalization and, when the graph asks for them, the per-row mean and inverse
+/// standard deviation, shaped like the input with the normalized axes set to one.
+pub(crate) fn layer_norm(
+    gpu: &Gpu,
+    args: &[&Value],
+    axis: i64,
+    epsilon: f32,
+    rms: bool,
+    outputs: usize,
+) -> Result<Vec<Value>> {
+    let a = args[0];
+    let d = crate::reduce::axis(axis, a.shape.len())?;
+    let width = volume(&a.shape[d..])?.max(1);
+    let rows = volume(&a.shape[..d])?;
+    let mean = if rms {
+        String::new()
+    } else {
+        format!("for(var k=0u;k<{width}u;k++){{m+=a0[base+k];}}m/=f32({width}u);")
+    };
+    let stats=gpu.dispatch(&args[..1],vec![rows,2],&format!("let base=i/2u*{width}u;var m=0.0;{mean}
+        if i%2u==0u{{dst[i]=m;}}else{{var v=0.0;for(var k=0u;k<{width}u;k++){{let z=a0[base+k]-m;v+=z*z;}}dst[i]=inverseSqrt(v/f32({width}u)+bitcast<f32>({}u));}}",epsilon.to_bits()))?;
+    let scale = index(&args[1].shape, &a.shape, "i")?;
+    let bias = if args.len() == 3 {
+        format!("+a2[{}]", index(&args[2].shape, &a.shape, "i")?)
+    } else {
+        String::new()
+    };
+    let mut buffers = args.to_vec();
+    let n = buffers.len();
+    buffers.push(&stats);
+    let mut values = vec![gpu.dispatch(
+        &buffers,
+        a.shape.clone(),
+        &format!("let j=i/{width}u*2u;dst[i]=(a0[i]-a{n}[j])*a{n}[j+1u]*a1[{scale}]{bias};"),
+    )?];
+    let mut shape = a.shape.clone();
+    shape[d..].fill(1);
+    for column in 0..outputs.saturating_sub(1).min(2) {
+        let body = format!("dst[i]=a0[2u*i+{column}u];");
+        values.push(gpu.dispatch(&[&stats], shape.clone(), &body)?);
+    }
+    Ok(values)
 }
 
 pub(crate) fn spatial(
