@@ -149,7 +149,7 @@ pub(crate) fn lower(n: &Node, _version: i64) -> Result<Option<Recurrent>> {
     let alphas = attr(n, "activation_alpha", 6)?.map_or(vec![], |a| a.floats.clone());
     let betas = attr(n, "activation_beta", 6)?.map_or(vec![], |a| a.floats.clone());
     let (mut ai, mut bi) = (0, 0);
-    let mut next = |list: &[f32], i: &mut usize, default: f64| {
+    let next = |list: &[f32], i: &mut usize, default: f64| {
         let v = list.get(*i).map_or(default, |&x| f64::from(x));
         *i += 1;
         v

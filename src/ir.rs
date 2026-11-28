@@ -1,7 +1,7 @@
 use crate::reduce::Reduction;
 use crate::{
     Error, Result,
-    onnx::{Attribute, Model, Node},
+    onnx::{Attribute, Model, Node, Opset},
     tensor::Tensor,
 };
 use std::collections::{HashMap, HashSet};
@@ -392,6 +392,8 @@ pub struct Program {
     pub(crate) inputs: Vec<String>,
     pub(crate) outputs: Vec<String>,
     pub(crate) declarations: Vec<crate::onnx::Value>,
+    /// Declared types of the inputs, kept for subgraphs too.
+    pub(crate) input_types: Vec<crate::onnx::Value>,
     pub(crate) initializers: HashMap<String, Tensor>,
     pub(crate) instructions: Vec<Instruction>,
 }
@@ -427,11 +429,11 @@ fn constant(node: &Node) -> Result<Tensor> {
 }
 
 impl Instruction {
-    fn lower(n: &Node, version: i64) -> Result<Self> {
+    fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Self> {
         if !n.domain.is_empty() && n.domain != "ai.onnx" {
             return Err(Error::Unsupported(n.operator()));
         }
-        if let Some(op) = crate::extended::lower(n, version)? {
+        if let Some(op) = crate::extended::lower(n, version, opsets)? {
             // Omitted trailing inputs need no placeholder; inner ones keep their empty name.
             let mut inputs = n.inputs.clone();
             while inputs.last().is_some_and(String::is_empty) {
@@ -1001,15 +1003,25 @@ impl Program {
             .graph
             .as_ref()
             .ok_or_else(|| Error::Invalid("missing graph".into()))?;
+        Self::load_graph(graph, &model.opsets, false)
+    }
+
+    /// Load the body of If, Loop, Scan or SequenceMap. A subgraph may read values of the
+    /// enclosing graphs, so names it does not define are resolved when it runs, and its
+    /// inputs need no declared types.
+    pub(crate) fn load_subgraph(graph: &crate::onnx::Graph, opsets: &[Opset]) -> Result<Self> {
+        Self::load_graph(graph, opsets, true)
+    }
+
+    fn load_graph(graph: &crate::onnx::Graph, opsets: &[Opset], subgraph: bool) -> Result<Self> {
         let mut instructions = Vec::new();
         for n in &graph.nodes {
-            let version = model
-                .opsets
+            let version = opsets
                 .iter()
                 .find(|s| s.domain == n.domain)
                 .ok_or_else(|| Error::Invalid(format!("missing opset for {}", n.operator())))?
                 .version;
-            instructions.push(Instruction::lower(n, version)?);
+            instructions.push(Instruction::lower(n, version, opsets)?);
         }
         let mut initializers = HashMap::new();
         for p in &graph.initializers {
@@ -1020,13 +1032,12 @@ impl Program {
                 return Err(Error::Invalid("duplicate initializer".into()));
             }
         }
-        if graph
-            .inputs
-            .iter()
-            .chain(&graph.outputs)
-            .any(|v| v.ty.as_ref().is_none_or(|t| t.tensor.is_none()))
-        {
-            return Err(Error::Unsupported("non-tensor graph value".into()));
+        let typed = |v: &crate::onnx::Value| {
+            v.ty.as_ref()
+                .is_some_and(|t| t.tensor.is_some() || t.sequence.is_some() || t.optional.is_some())
+        };
+        if !subgraph && graph.inputs.iter().chain(&graph.outputs).any(|v| !typed(v)) {
+            return Err(Error::Unsupported("graph value without a type".into()));
         }
         let inputs: Vec<_> = graph
             .inputs
@@ -1041,9 +1052,8 @@ impl Program {
         }
         for n in &instructions {
             let omitted = |name: &String| name.is_empty() && matches!(n.op, Op::Extended(_));
-            if n.inputs
-                .iter()
-                .any(|name| !omitted(name) && !names.contains(name))
+            let defined = |name: &String| subgraph || names.contains(name);
+            if n.inputs.iter().any(|name| !omitted(name) && !defined(name))
                 || n.outputs
                     .iter()
                     .filter(|s| !s.is_empty())
@@ -1055,16 +1065,46 @@ impl Program {
                 )));
             }
         }
-        if outputs.iter().any(|name| !names.contains(name)) {
+        if !subgraph && outputs.iter().any(|name| !names.contains(name)) {
             return Err(Error::Invalid("undefined graph output".into()));
         }
         Ok(Self {
             gradient_shapes: Default::default(),
             inputs,
             outputs,
-            declarations: graph.inputs.clone(),
+            declarations: if subgraph {
+                vec![]
+            } else {
+                graph.inputs.clone()
+            },
+            input_types: graph.inputs.clone(),
             initializers,
             instructions,
         })
+    }
+
+    /// The declared rank of input `i`, if its declaration gives a tensor shape.
+    pub(crate) fn declared_rank(&self, i: usize) -> Option<usize> {
+        let name = self.inputs.get(i)?;
+        let value = self.input_types.iter().find(|v| &v.name == name)?;
+        Some(
+            value
+                .ty
+                .as_ref()?
+                .tensor
+                .as_ref()?
+                .shape
+                .as_ref()?
+                .dims
+                .len(),
+        )
+    }
+
+    /// True when a graph input or output is a sequence or optional, which only the CPU
+    /// interpreter supports.
+    pub fn has_composite_values(&self) -> bool {
+        self.declarations
+            .iter()
+            .any(|v| v.ty.as_ref().is_some_and(|t| t.tensor.is_none()))
     }
 }

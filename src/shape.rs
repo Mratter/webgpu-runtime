@@ -4,6 +4,14 @@ use crate::{
     tensor::{Data, Tensor, broadcast, broadcast_strides, offset, volume},
 };
 
+/// Axes for Squeeze and Unsqueeze. The reference accepts a scalar for one axis.
+pub fn axes_vector(t: &Tensor) -> Result<&[i64]> {
+    match &t.data {
+        Data::I64(v) if t.shape.is_empty() => Ok(v),
+        _ => int_vector(t),
+    }
+}
+
 pub fn int_vector(t: &Tensor) -> Result<&[i64]> {
     if let Data::I64(v) = &t.data
         && t.shape.len() == 1

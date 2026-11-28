@@ -1,7 +1,10 @@
 use crate::{
     Error, Result,
+    control::Scope,
+    extended::Extended,
     ir::{Binary, Logical, Op, Program, Unary},
     tensor::{Data, Tensor, broadcast, broadcast_strides, offset, volume},
+    value::Value,
 };
 
 impl Program {
@@ -21,20 +24,50 @@ impl Program {
         self.validate_metadata(&values)
     }
 
+    /// Check the kind of every input value, then the types and shapes of the tensors.
+    fn validate_values(&self, inputs: &[Value]) -> Result<()> {
+        if inputs.len() != self.inputs.len() {
+            return Err(Error::Invalid("graph input count".into()));
+        }
+        let mut tensors = std::collections::HashMap::new();
+        for (name, t) in &self.initializers {
+            tensors.insert(name, (t.data.dtype(), t.shape.as_slice()));
+        }
+        for (name, value) in self.inputs.iter().zip(inputs) {
+            let declared = self.declarations.iter().find(|d| &d.name == name);
+            if declared
+                .and_then(|d| d.ty.as_ref())
+                .is_some_and(|ty| !value.matches(ty))
+            {
+                return Err(Error::Invalid(format!(
+                    "{name} has the wrong kind of value"
+                )));
+            }
+            match value {
+                Value::Tensor(t) => {
+                    t.validate()?;
+                    tensors.insert(name, (t.data.dtype(), t.shape.as_slice()));
+                }
+                Value::Sequence(s) => s.iter().try_for_each(Tensor::validate)?,
+                Value::Optional(_) => (),
+            }
+        }
+        self.validate_metadata(&tensors)
+    }
+
     pub(crate) fn validate_metadata(
         &self,
         values: &std::collections::HashMap<&String, (i32, &[usize])>,
     ) -> Result<()> {
         let mut symbols = std::collections::HashMap::new();
         for declaration in &self.declarations {
+            // Sequences and optionals were checked by kind.
+            let Some(spec) = declaration.ty.as_ref().and_then(|ty| ty.tensor.as_ref()) else {
+                continue;
+            };
             let &(dtype, dims) = values
                 .get(&declaration.name)
                 .ok_or_else(|| Error::Invalid(format!("missing input {}", declaration.name)))?;
-            let spec = declaration
-                .ty
-                .as_ref()
-                .and_then(|ty| ty.tensor.as_ref())
-                .expect("validated tensor declaration");
             if spec.dtype != dtype {
                 return Err(Error::Invalid(format!(
                     "{} expects tensor type {}",
@@ -71,9 +104,17 @@ impl Program {
         }
         Ok(())
     }
+
     pub fn run(&self, inputs: Vec<Tensor>) -> Result<Vec<Tensor>> {
         self.run_traced(inputs, None)
     }
+
+    /// Run a graph whose inputs or outputs may be sequences or optionals.
+    pub fn run_values(&self, inputs: Vec<Value>) -> Result<Vec<Value>> {
+        self.validate_values(&inputs)?;
+        self.execute(inputs, None, None)
+    }
+
     pub fn trace_shapes(&self, inputs: Vec<Tensor>) -> Result<crate::ir::Shapes> {
         if let Some(shapes) = self.infer_shapes(&inputs)? {
             return Ok(shapes);
@@ -82,98 +123,133 @@ impl Program {
         self.run_traced(inputs, Some(&mut shapes))?;
         Ok(shapes)
     }
+
     fn run_traced(
         &self,
         inputs: Vec<Tensor>,
-        mut trace: Option<&mut crate::ir::Shapes>,
+        trace: Option<&mut crate::ir::Shapes>,
     ) -> Result<Vec<Tensor>> {
         self.validate_inputs(&inputs)?;
-        let mut values = self.initializers.clone();
-        values.extend(self.inputs.iter().cloned().zip(inputs));
-        for (name, v) in &values {
-            self.observe_shape(name, &v.shape, &mut trace)?;
+        let inputs = inputs.into_iter().map(Value::Tensor).collect();
+        self.execute(inputs, None, trace)?
+            .into_iter()
+            .map(Value::into_tensor)
+            .collect()
+    }
+
+    /// Interpret the graph. A subgraph passes the scope of the graph that runs it.
+    pub(crate) fn execute(
+        &self,
+        inputs: Vec<Value>,
+        outer: Option<&Scope>,
+        mut trace: Option<&mut crate::ir::Shapes>,
+    ) -> Result<Vec<Value>> {
+        if inputs.len() != self.inputs.len() {
+            return Err(Error::Invalid("graph input count".into()));
+        }
+        let mut scope = Scope {
+            values: std::collections::HashMap::new(),
+            outer,
+        };
+        for (name, t) in &self.initializers {
+            scope.values.insert(name.clone(), Value::Tensor(t.clone()));
+        }
+        scope.values.extend(self.inputs.iter().cloned().zip(inputs));
+        for (name, v) in &scope.values {
+            if let Value::Tensor(t) = v {
+                self.observe_shape(name, &t.shape, &mut trace)?;
+            }
         }
         for n in &self.instructions {
-            if let Op::Extended(op) = &n.op {
-                let args = n
-                    .inputs
-                    .iter()
-                    .map(|key| (!key.is_empty()).then(|| &values[key]))
-                    .collect::<Vec<_>>();
-                let outputs = crate::extended::evaluate(op, &args, n.outputs.len())?;
-                for (name, tensor) in n.outputs.iter().zip(outputs) {
-                    if !name.is_empty() {
-                        self.observe_shape(name, &tensor.shape, &mut trace)?;
-                        values.insert(name.clone(), tensor);
-                    }
+            let outputs = match &n.op {
+                Op::Extended(Extended::Control(c)) => c.run(&scope, &n.inputs)?,
+                Op::Extended(op) => {
+                    let args = n
+                        .inputs
+                        .iter()
+                        .map(|key| (!key.is_empty()).then(|| scope.get(key)).transpose())
+                        .collect::<Result<Vec<_>>>()?;
+                    crate::extended::evaluate(op, &args, n.outputs.len())?
                 }
-                continue;
-            }
-            let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
-            let outputs = match n.op {
-                Op::Pool {
-                    ref window,
-                    max,
-                    global,
-                    ceil,
-                    include_pad,
-                    columns,
-                } => crate::pool::pool(
-                    args[0],
-                    window,
-                    max,
-                    global,
-                    ceil,
-                    include_pad,
-                    columns,
-                    n.outputs.len() == 2,
-                )?,
-                Op::Split {
-                    axis,
-                    ref lengths,
-                    allow_tail,
-                } => {
-                    let sizes = if let Some(t) = args.get(1) {
-                        Some(crate::shape::int_vector(t)?)
-                    } else {
-                        lengths.as_deref()
-                    };
-                    crate::index::split(args[0], axis, sizes, n.outputs.len(), allow_tail)?
+                // Identity also passes sequences and optionals through.
+                Op::Identity => vec![scope.get(&n.inputs[0])?.clone()],
+                _ => {
+                    let args = n
+                        .inputs
+                        .iter()
+                        .map(|key| scope.get(key)?.tensor())
+                        .collect::<Result<Vec<_>>>()?;
+                    tensor_instruction(n, &args)?
+                        .into_iter()
+                        .map(Value::Tensor)
+                        .collect()
                 }
-                Op::Loss {
-                    ref aggregate,
-                    ignore,
-                    from_logits,
-                } => crate::loss::classification_loss(
-                    &args,
-                    aggregate,
-                    ignore,
-                    from_logits,
-                    n.outputs.len(),
-                )?,
-                Op::LayerNorm { axis, epsilon, rms } => {
-                    crate::normalize::layer(&args, axis, epsilon, rms, n.outputs.len())?
-                }
-                Op::BatchNorm {
-                    epsilon,
-                    momentum,
-                    train,
-                } => crate::normalize::batch(&args, epsilon, momentum, train)?,
-                _ => vec![evaluate(&n.op, &args)?],
             };
-            for (name, tensor) in n.outputs.iter().zip(outputs) {
+            for (name, value) in n.outputs.iter().zip(outputs) {
                 if !name.is_empty() {
-                    self.observe_shape(name, &tensor.shape, &mut trace)?;
-                    values.insert(name.clone(), tensor);
+                    if let Value::Tensor(t) = &value {
+                        self.observe_shape(name, &t.shape, &mut trace)?;
+                    }
+                    scope.values.insert(name.clone(), value);
                 }
             }
         }
-        Ok(self
-            .outputs
+        self.outputs
             .iter()
-            .map(|name| values[name].clone())
-            .collect())
+            .map(|name| scope.get(name).cloned())
+            .collect()
     }
+}
+
+/// Run one instruction whose operands and results are all tensors.
+fn tensor_instruction(n: &crate::ir::Instruction, args: &[&Tensor]) -> Result<Vec<Tensor>> {
+    Ok(match n.op {
+        Op::Pool {
+            ref window,
+            max,
+            global,
+            ceil,
+            include_pad,
+            columns,
+        } => crate::pool::pool(
+            args[0],
+            window,
+            max,
+            global,
+            ceil,
+            include_pad,
+            columns,
+            n.outputs.len() == 2,
+        )?,
+        Op::Split {
+            axis,
+            ref lengths,
+            allow_tail,
+        } => {
+            let sizes = if let Some(t) = args.get(1) {
+                Some(crate::shape::int_vector(t)?)
+            } else {
+                lengths.as_deref()
+            };
+            crate::index::split(args[0], axis, sizes, n.outputs.len(), allow_tail)?
+        }
+        Op::Loss {
+            ref aggregate,
+            ignore,
+            from_logits,
+        } => {
+            crate::loss::classification_loss(args, aggregate, ignore, from_logits, n.outputs.len())?
+        }
+        Op::LayerNorm { axis, epsilon, rms } => {
+            crate::normalize::layer(args, axis, epsilon, rms, n.outputs.len())?
+        }
+        Op::BatchNorm {
+            epsilon,
+            momentum,
+            train,
+        } => crate::normalize::batch(args, epsilon, momentum, train)?,
+        _ => vec![evaluate(&n.op, args)?],
+    })
 }
 
 #[test]
@@ -192,6 +268,7 @@ fn input_contract_is_checked_before_execution() {
                     dims: vec![dim.clone(), dim],
                 }),
             }),
+            ..Default::default()
         }),
     };
     let graph = Graph {
@@ -448,7 +525,7 @@ pub(crate) fn evaluate(op: &Op, args: &[&Tensor]) -> Result<Tensor> {
         }
         Op::Squeeze { axes, insert, .. } => {
             let axes = if let Some(t) = args.get(1) {
-                Some(crate::shape::int_vector(t)?)
+                Some(crate::shape::axes_vector(t)?)
             } else {
                 axes.as_deref()
             };

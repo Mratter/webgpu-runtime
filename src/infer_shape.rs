@@ -363,6 +363,7 @@ fn propagates_integer_shape_expressions_and_split_outputs() {
         outputs: vec!["l".into(), "r".into()],
         initializers: HashMap::new(),
         declarations: vec![],
+        input_types: vec![],
         gradient_shapes: Shapes::new(),
         instructions: vec![
             inst(

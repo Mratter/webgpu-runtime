@@ -937,6 +937,7 @@ fn failed_specialization_preserves_the_forward_graph() {
         inputs: vec!["x".into(), "vector".into()],
         outputs: vec!["y".into()],
         declarations: vec![],
+        input_types: vec![],
         gradient_shapes: Shapes::new(),
         initializers: HashMap::from([("w".into(), tensor(1.)), ("b".into(), tensor(0.))]),
         instructions: vec![

@@ -15,6 +15,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 dtype: 1,
                 shape: None,
             }),
+            ..Default::default()
         }),
     };
     let node = |op: &str, input: Vec<String>, out: String| Node {

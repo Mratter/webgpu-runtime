@@ -1,6 +1,7 @@
 mod adjoint;
 mod attention;
 mod autodiff;
+mod control;
 mod conv;
 pub mod cpu;
 mod extended;
@@ -16,11 +17,13 @@ mod quantize;
 mod recurrent;
 pub mod reduce;
 mod resize;
+mod sequence;
 pub mod shape;
 mod slice;
 mod small;
 pub mod tensor;
 pub mod train;
+pub mod value;
 
 #[derive(Debug)]
 pub enum Error {

@@ -4,7 +4,7 @@
 //!
 //! These operators may take optional inputs in any position. ONNX marks an omitted input
 //! with an empty name; the interpreter passes it to them as `None`.
-use crate::{Error, Result, onnx::Node, tensor::Tensor};
+use crate::{Error, Result, onnx::Node, onnx::Opset, tensor::Tensor, value::Value};
 
 #[derive(Debug, Clone)]
 pub enum Extended {
@@ -12,10 +12,13 @@ pub enum Extended {
     Resize(crate::resize::Resize),
     Attention(crate::attention::Attention),
     Recurrent(crate::recurrent::Recurrent),
+    Sequence(crate::sequence::Sequence),
+    /// Control flow reads the enclosing scope, so the interpreter runs it directly.
+    Control(crate::control::Control),
 }
 
 /// Lower a node if it belongs to one of the extended families.
-pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Extended>> {
+pub(crate) fn lower(n: &Node, version: i64, opsets: &[Opset]) -> Result<Option<Extended>> {
     if let Some(op) = crate::quantize::lower(n, version)? {
         return Ok(Some(Extended::Quantize(op)));
     }
@@ -28,6 +31,12 @@ pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Extended>> {
     if let Some(op) = crate::recurrent::lower(n, version)? {
         return Ok(Some(Extended::Recurrent(op)));
     }
+    if let Some(op) = crate::sequence::lower(n)? {
+        return Ok(Some(Extended::Sequence(op)));
+    }
+    if let Some(op) = crate::control::lower(n, version, opsets)? {
+        return Ok(Some(Extended::Control(op)));
+    }
     Ok(None)
 }
 
@@ -38,23 +47,35 @@ pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
         Extended::Resize(r) => r.arity(),
         Extended::Attention(a) => a.arity(),
         Extended::Recurrent(r) => r.arity(),
+        Extended::Sequence(s) => s.arity(),
+        Extended::Control(c) => c.arity(),
     }
 }
 
 pub(crate) fn evaluate(
     op: &Extended,
-    args: &[Option<&Tensor>],
+    args: &[Option<&Value>],
     outputs: usize,
-) -> Result<Vec<Tensor>> {
-    match op {
-        Extended::Quantize(q) => q.evaluate(args, outputs),
-        Extended::Resize(r) => r.evaluate(args),
-        Extended::Attention(a) => a.evaluate(args, outputs),
-        Extended::Recurrent(r) => r.evaluate(args, outputs),
+) -> Result<Vec<Value>> {
+    if let Extended::Sequence(s) = op {
+        return s.evaluate(args);
     }
+    // The remaining families take and return tensors only.
+    let tensors = args
+        .iter()
+        .map(|v| v.map(Value::tensor).transpose())
+        .collect::<Result<Vec<Option<&Tensor>>>>()?;
+    let results = match op {
+        Extended::Quantize(q) => q.evaluate(&tensors, outputs),
+        Extended::Resize(r) => r.evaluate(&tensors),
+        Extended::Attention(a) => a.evaluate(&tensors, outputs),
+        Extended::Recurrent(r) => r.evaluate(&tensors, outputs),
+        Extended::Sequence(_) | Extended::Control(_) => unreachable!("handled above"),
+    }?;
+    Ok(results.into_iter().map(Value::Tensor).collect())
 }
 
-/// Reject attributes that a lowering does not read, so that nothing is silently ignored.
+// Reject attributes that a lowering does not read, so that nothing is silently ignored.
 pub(crate) fn check_attributes(n: &Node, known: &[&str]) -> Result<()> {
     match n.attrs.iter().find(|a| !known.contains(&a.name.as_str())) {
         Some(a) => Err(Error::Unsupported(format!(

@@ -37,10 +37,47 @@ pub struct Value {
     pub ty: Option<ValueType>,
 }
 
+/// TypeProto: exactly one of the fields is set.
 #[derive(Clone, PartialEq, Message)]
 pub struct ValueType {
     #[prost(message, optional, tag = "1")]
     pub tensor: Option<TensorType>,
+    #[prost(message, optional, boxed, tag = "4")]
+    pub sequence: Option<Box<ElementType>>,
+    #[prost(message, optional, boxed, tag = "9")]
+    pub optional: Option<Box<ElementType>>,
+}
+
+/// The element type of a sequence or optional type.
+#[derive(Clone, PartialEq, Message)]
+pub struct ElementType {
+    #[prost(message, optional, tag = "1")]
+    pub element: Option<ValueType>,
+}
+
+#[derive(Clone, PartialEq, Message)]
+pub struct SequenceProto {
+    #[prost(int32, tag = "2")]
+    pub elem_type: i32,
+    #[prost(message, repeated, tag = "3")]
+    pub tensors: Vec<TensorProto>,
+    #[prost(message, repeated, tag = "5")]
+    pub sequences: Vec<SequenceProto>,
+    #[prost(message, repeated, tag = "7")]
+    pub optionals: Vec<OptionalProto>,
+}
+
+#[derive(Clone, PartialEq, Message)]
+pub struct OptionalProto {
+    /// 0 undefined (empty), 1 tensor, 3 sequence, 5 optional.
+    #[prost(int32, tag = "2")]
+    pub elem_type: i32,
+    #[prost(message, optional, tag = "3")]
+    pub tensor: Option<TensorProto>,
+    #[prost(message, optional, boxed, tag = "5")]
+    pub sequence: Option<Box<SequenceProto>>,
+    #[prost(message, optional, boxed, tag = "7")]
+    pub optional: Option<Box<OptionalProto>>,
 }
 
 #[derive(Clone, PartialEq, Message)]
@@ -100,6 +137,10 @@ pub struct Attribute {
     pub s: Vec<u8>,
     #[prost(message, optional, tag = "5")]
     pub tensor: Option<TensorProto>,
+    #[prost(message, optional, tag = "6")]
+    pub graph: Option<Graph>,
+    #[prost(message, optional, tag = "14")]
+    pub type_proto: Option<ValueType>,
     #[prost(float, repeated, tag = "7")]
     pub floats: Vec<f32>,
     #[prost(int64, repeated, tag = "8")]

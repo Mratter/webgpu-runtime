@@ -191,6 +191,7 @@ fn sgd_updates_shared_weight_once_and_rejects_a_nonfinite_step() {
                     dtype: 1,
                     shape: None,
                 }),
+                ..Default::default()
             }),
         }],
         initializers: vec![TensorProto {
@@ -220,6 +221,7 @@ fn sgd_updates_shared_weight_once_and_rejects_a_nonfinite_step() {
                     dtype: 1,
                     shape: None,
                 }),
+                ..Default::default()
             }),
         }],
         ..Default::default()
@@ -262,6 +264,7 @@ fn resident_adamw_rejects_an_infinite_gradient_and_migrates_both_moments() {
                 dtype: 1,
                 shape: None,
             }),
+            ..Default::default()
         }),
     };
     let node = |op: &str, inputs: &[&str], out: &str| Node {

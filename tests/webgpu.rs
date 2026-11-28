@@ -20,6 +20,7 @@ fn generated_graphs_agree_on_cpu_and_gpu() {
                 dtype: 1,
                 shape: None,
             }),
+            ..Default::default()
         }),
     };
     for case in 0..40 {
@@ -94,6 +95,7 @@ fn resident_int32_outputs_survive_later_runs_and_bind_as_inputs() {
                 dtype: 6,
                 shape: None,
             }),
+            ..Default::default()
         }),
     };
     let model = Model {
@@ -137,6 +139,7 @@ fn promoted_half_arithmetic_rounds_before_the_next_operator() {
         name: name.into(),
         ty: Some(ValueType {
             tensor: Some(TensorType { dtype, shape: None }),
+            ..Default::default()
         }),
     };
     let node = |op: &str, inputs: &[&str], output: &str| Node {
@@ -295,6 +298,7 @@ fn wide_integer_and_double_kernels_match_the_cpu_exactly() {
             name: name.into(),
             ty: Some(ValueType {
                 tensor: Some(TensorType { dtype, shape: None }),
+                ..Default::default()
             }),
         };
         let names = ["x", "y"];

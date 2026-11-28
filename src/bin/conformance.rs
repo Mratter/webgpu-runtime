@@ -10,8 +10,9 @@ use std::{
 use tensor_runtime::{
     gpu::Gpu,
     ir::Program,
-    onnx::{Model, TensorProto, Value},
+    onnx::{Model, OptionalProto, SequenceProto, TensorProto, Value},
     tensor::{Data, Tensor},
+    value::Value as RuntimeValue,
 };
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -108,12 +109,11 @@ fn compare(actual: &Tensor, expected: &Tensor) -> Result<()> {
     Ok(())
 }
 
-/// The ONNX v1.18.0 generator wrote bfloat16 fixtures as uint16 tensors holding the
+//// The ONNX v1.18.0 generator wrote bfloat16 fixtures as uint16 tensors holding the
 /// bfloat16 bit patterns, because NumPy has no bfloat16. When the graph declares bfloat16
 /// for that value, read the same 16 bits as bfloat16. No value changes.
-fn fixture(set: &Path, prefix: &str, i: usize, declared: Option<i32>) -> Result<Tensor> {
-    let path = set.join(format!("{prefix}_{i}.pb"));
-    let mut tensor = Tensor::decode(&TensorProto::decode(&fs::read(path)?[..])?)?;
+fn tensor_fixture(bytes: &[u8], declared: Option<i32>) -> Result<Tensor> {
+    let mut tensor = Tensor::decode(&TensorProto::decode(bytes)?)?;
     if declared == Some(BFLOAT16) {
         if let Data::U16(bits) = tensor.data {
             tensor.data = Data::Small(BFLOAT16, bits);
@@ -122,16 +122,56 @@ fn fixture(set: &Path, prefix: &str, i: usize, declared: Option<i32>) -> Result<
     Ok(tensor)
 }
 
+/// Read a fixture as the graph declares it: a tensor, a sequence or an optional.
+fn fixture(set: &Path, prefix: &str, i: usize, declared: Option<&Value>) -> Result<RuntimeValue> {
+    let bytes = fs::read(set.join(format!("{prefix}_{i}.pb")))?;
+    let ty = declared.and_then(|v| v.ty.as_ref());
+    if ty.is_some_and(|t| t.sequence.is_some()) {
+        return Ok(RuntimeValue::decode_sequence(&SequenceProto::decode(
+            &bytes[..],
+        )?)?);
+    }
+    if ty.is_some_and(|t| t.optional.is_some()) {
+        return Ok(RuntimeValue::decode_optional(&OptionalProto::decode(
+            &bytes[..],
+        )?)?);
+    }
+    let dtype = ty.and_then(|t| t.tensor.as_ref()).map(|t| t.dtype);
+    Ok(RuntimeValue::Tensor(tensor_fixture(&bytes, dtype)?))
+}
+
 const BFLOAT16: i32 = 16;
 
-fn declared_type(values: &[Value], name: &str) -> Option<i32> {
-    let value = values.iter().find(|v| v.name == name)?;
-    Some(value.ty.as_ref()?.tensor.as_ref()?.dtype)
+fn declaration<'a>(values: &'a [Value], name: &str) -> Option<&'a Value> {
+    values.iter().find(|v| v.name == name)
+}
+
+fn compare_values(actual: &RuntimeValue, expected: &RuntimeValue) -> Result<()> {
+    match (actual, expected) {
+        (RuntimeValue::Tensor(a), RuntimeValue::Tensor(b)) => compare(a, b),
+        (RuntimeValue::Sequence(a), RuntimeValue::Sequence(b)) => {
+            if a.len() != b.len() {
+                return Err(format!("sequence length {}, expected {}", a.len(), b.len()).into());
+            }
+            for (i, (x, y)) in a.iter().zip(b).enumerate() {
+                compare(x, y).map_err(|e| format!("sequence element {i}: {e}"))?;
+            }
+            Ok(())
+        }
+        (RuntimeValue::Optional(None), RuntimeValue::Optional(None)) => Ok(()),
+        (RuntimeValue::Optional(Some(a)), RuntimeValue::Optional(Some(b))) => compare_values(a, b),
+        _ => Err("value kind mismatch".into()),
+    }
 }
 
 fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
     let program = Program::load(model)?;
     let graph = model.graph.as_ref().ok_or("missing graph")?;
+    if gpu.is_some() && program.has_composite_values() {
+        return Ok(Outcome::Unsupported(
+            "GPU sequence and optional values".into(),
+        ));
+    }
     let sets = directories(dir)?;
     if sets.is_empty() || program.output_names().is_empty() {
         return Err("missing dataset or graph output".into());
@@ -144,21 +184,28 @@ fn evaluate(model: &Model, dir: &Path, gpu: Option<&Gpu>) -> Result<Outcome> {
         let inputs = (0..program.input_names().len())
             .map(|i| {
                 let name = &program.input_names()[i];
-                fixture(&set, "input", i, declared_type(&graph.inputs, name))
+                fixture(&set, "input", i, declaration(&graph.inputs, name))
             })
-            .collect::<Result<_>>()?;
+            .collect::<Result<Vec<_>>>()?;
         let outputs = if let Some(g) = gpu {
-            pollster::block_on(g.run(&program, inputs))?
+            let tensors = inputs
+                .into_iter()
+                .map(RuntimeValue::into_tensor)
+                .collect::<std::result::Result<Vec<_>, _>>()?;
+            pollster::block_on(g.run(&program, tensors))?
+                .into_iter()
+                .map(RuntimeValue::Tensor)
+                .collect()
         } else {
-            program.run(inputs)?
+            program.run_values(inputs)?
         };
         if outputs.len() != program.output_names().len() {
             return Err("output count mismatch".into());
         }
         for (i, actual) in outputs.iter().enumerate() {
             let name = &program.output_names()[i];
-            let expected = fixture(&set, "output", i, declared_type(&graph.outputs, name))?;
-            compare(actual, &expected).map_err(|err| {
+            let expected = fixture(&set, "output", i, declaration(&graph.outputs, name))?;
+            compare_values(actual, &expected).map_err(|err| {
                 format!(
                     "{} output {i}: {err}",
                     set.file_name().unwrap().to_string_lossy()
@@ -315,6 +362,7 @@ fn a_mismatch_in_the_last_dataset_and_output_fails_the_case() -> Result<()> {
                 dtype: 7,
                 shape: None,
             }),
+            ..Default::default()
         }),
     };
     let graph = Graph {
