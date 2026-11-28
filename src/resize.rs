@@ -47,6 +47,13 @@ enum AspectRatio {
     NotSmaller,
 }
 
+/// One separable interpolation: for each output position along `axis`, the source
+/// indices and weights, or None to write the extrapolation value.
+pub(crate) struct Pass {
+    pub axis: usize,
+    pub taps: Vec<Option<Vec<(usize, f64)>>>,
+}
+
 #[derive(Debug, Clone)]
 pub struct Resize {
     mode: Mode,
@@ -193,7 +200,25 @@ impl Resize {
 
     pub(crate) fn evaluate(&self, args: &[Option<&Tensor>]) -> Result<Vec<Tensor>> {
         let x = required(args, 0, "Resize")?;
-        let rank = x.shape.len();
+        let passes = self.plan(&x.shape, args)?;
+        let Data::F64(mut values) = x.data.cast(11)? else {
+            unreachable!()
+        };
+        let mut shape = x.shape.clone();
+        for p in &passes {
+            values = self.pass(&values, &shape, p);
+            shape[p.axis] = p.taps.len();
+        }
+        Ok(vec![Tensor {
+            shape,
+            data: Data::F64(values).cast(i64::from(x.data.dtype()))?,
+        }])
+    }
+
+    /// The 1-D interpolations that resize an input of this shape, innermost axis first.
+    /// `args` are the operator inputs; only the parameters after the data are read.
+    pub(crate) fn plan(&self, input: &[usize], args: &[Option<&Tensor>]) -> Result<Vec<Pass>> {
+        let rank = input.len();
         let (roi, scales, sizes) = if self.legacy_inputs {
             let scales = match &self.scales {
                 Some(s) => Some(s.iter().map(|&v| f64::from(v)).collect()),
@@ -221,7 +246,7 @@ impl Resize {
         };
         // Expand per-axis parameters to every axis of the input.
         let mut scale = vec![1f64; rank];
-        let mut size = x.shape.clone();
+        let mut size = input.to_vec();
         match (scales, sizes) {
             (Some(s), None) => {
                 if s.len() != axes.len() {
@@ -232,7 +257,7 @@ impl Resize {
                         return Err(Error::Invalid("Resize scale must be positive".into()));
                     }
                     scale[d] = v;
-                    size[d] = (v * x.shape[d] as f64) as usize;
+                    size[d] = (v * input[d] as f64) as usize;
                 }
             }
             (None, Some(s)) => {
@@ -242,7 +267,7 @@ impl Resize {
                 for (&d, &v) in axes.iter().zip(&s) {
                     size[d] = usize::try_from(v)
                         .map_err(|_| Error::Invalid("negative Resize size".into()))?;
-                    scale[d] = size[d] as f64 / x.shape[d] as f64;
+                    scale[d] = size[d] as f64 / input[d] as f64;
                 }
                 if self.policy != AspectRatio::Stretch {
                     let chosen = axes.iter().map(|&d| scale[d]);
@@ -253,7 +278,7 @@ impl Resize {
                     };
                     for &d in &axes {
                         scale[d] = s;
-                        size[d] = (s * x.shape[d] as f64 + 0.5) as usize;
+                        size[d] = (s * input[d] as f64 + 0.5) as usize;
                     }
                 }
             }
@@ -273,46 +298,32 @@ impl Resize {
                 region[d] = (roi[j], roi[axes.len() + j]);
             }
         }
-        let Data::F64(mut values) = x.data.cast(11)? else {
-            unreachable!()
-        };
-        let mut shape = x.shape.clone();
+        let mut passes = Vec::new();
         for d in (0..rank).rev() {
-            if shape[d] == size[d] && scale[d] == 1. && region[d] == (0., 1.) {
+            if input[d] == size[d] && scale[d] == 1. && region[d] == (0., 1.) {
                 continue;
             }
-            values = self.pass(&values, &shape, d, size[d], scale[d], region[d])?;
-            shape[d] = size[d];
+            if input[d] == 0 {
+                return Err(Error::Invalid("Resize of an empty axis".into()));
+            }
+            passes.push(Pass {
+                axis: d,
+                taps: (0..size[d])
+                    .map(|j| self.taps(j, input[d], size[d], scale[d], region[d]))
+                    .collect(),
+            });
         }
-        Ok(vec![Tensor {
-            shape,
-            data: Data::F64(values).cast(i64::from(x.data.dtype()))?,
-        }])
+        Ok(passes)
     }
 
-    /// Interpolate along axis `d` to `length` elements.
-    fn pass(
-        &self,
-        values: &[f64],
-        shape: &[usize],
-        d: usize,
-        length: usize,
-        scale: f64,
-        region: (f64, f64),
-    ) -> Result<Vec<f64>> {
-        let input = shape[d];
-        if input == 0 {
-            return Err(Error::Invalid("Resize of an empty axis".into()));
-        }
-        let inner = volume(&shape[d + 1..])?;
-        let outer = volume(&shape[..d])?;
-        // Weights and source indices for each output position along this axis.
-        let taps = (0..length)
-            .map(|j| self.taps(j, input, length, scale, region))
-            .collect::<Vec<_>>();
-        let mut out = Vec::with_capacity(outer * length * inner);
+    /// Apply one pass to values laid out with `shape`.
+    fn pass(&self, values: &[f64], shape: &[usize], p: &Pass) -> Vec<f64> {
+        let (d, input) = (p.axis, shape[p.axis]);
+        let inner: usize = shape[d + 1..].iter().product();
+        let outer: usize = shape[..d].iter().product();
+        let mut out = Vec::with_capacity(outer * p.taps.len() * inner);
         for o in 0..outer {
-            for tap in &taps {
+            for tap in &p.taps {
                 for k in 0..inner {
                     let at = |i: usize| values[(o * input + i) * inner + k];
                     out.push(match tap {
@@ -322,9 +333,12 @@ impl Resize {
                 }
             }
         }
-        Ok(out)
+        out
     }
 
+    pub(crate) fn extrapolation(&self) -> f64 {
+        self.extrapolation
+    }
     /// The input position of output element `x`, as the coordinate transformation gives it.
     fn source(
         &self,

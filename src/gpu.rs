@@ -275,6 +275,9 @@ pub(crate) struct Value {
     buffer: Option<Rc<Storage>>,
     pub(crate) integers: Option<Vec<i64>>,
     known: Option<std::rc::Rc<Tensor>>,
+    /// The host copy of a small uploaded tensor, for operators such as Resize whose
+    /// parameters shape the kernel. Unlike `known`, it does not enable constant folding.
+    small: Option<std::rc::Rc<Tensor>>,
 }
 
 impl Value {
@@ -285,6 +288,7 @@ impl Value {
             dtype: 1,
             integers: None,
             known: None,
+            small: None,
         }
     }
     pub fn with_dtype(mut self, dtype: i32) -> Self {
@@ -463,6 +467,7 @@ impl Gpu {
             buffer: None,
             integers: None,
             known: None,
+            small: None,
             dtype: t.data.dtype(),
         };
         // Integer tensors keep a host copy for shape arguments, indices and divisor checks.
@@ -481,6 +486,9 @@ impl Gpu {
             },
             _ => None,
         };
+        if t.shape.iter().product::<usize>() <= 64 {
+            value.small = Some(std::rc::Rc::new(t.clone()));
+        }
         let words = layout::encode(&t.data)?;
         self.check_size(value.bytes()?)?;
         #[cfg(not(target_arch = "wasm32"))]
@@ -614,6 +622,7 @@ impl Gpu {
             buffer: None,
             integers: None,
             known: None,
+            small: None,
         };
         if args.iter().any(|v| v.buffer.is_none()) {
             return Err(Error::Unsupported("operand has no device storage".into()));

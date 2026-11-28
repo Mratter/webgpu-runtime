@@ -18,8 +18,77 @@ pub(crate) fn run(
 ) -> Result<Vec<Value>> {
     match op {
         Extended::Attention(a) => attention(gpu, a, args, outputs),
+        Extended::Resize(r) => resize(gpu, r, args).map(|v| vec![v]),
         _ => Err(Error::Unsupported(format!("GPU {op:?}"))),
     }
+}
+
+/// Resize as one gather-and-weight kernel per axis. The tap tables come from the CPU
+/// plan, so the parameters (scales, sizes, region) must be known while encoding.
+fn resize(gpu: &Gpu, r: &crate::resize::Resize, args: &[Option<&Value>]) -> Result<Value> {
+    let x = args[0].ok_or_else(|| Error::Invalid("Resize input is missing".into()))?;
+    if x.dtype != 1 {
+        return Err(Error::Unsupported("GPU Resize requires float32".into()));
+    }
+    let host = args
+        .iter()
+        .skip(1)
+        .map(|a| {
+            a.map(|v| {
+                v.known.as_deref().or(v.small.as_deref()).ok_or_else(|| {
+                    Error::Unsupported("GPU Resize parameters must be known on the host".into())
+                })
+            })
+            .transpose()
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let mut params: Vec<Option<&Tensor>> = vec![None];
+    params.extend(host);
+    let mut current = x.clone();
+    let extrapolation = (r.extrapolation() as f32).to_bits();
+    for pass in r.plan(&x.shape, &params)? {
+        let d = pass.axis;
+        let (input, length) = (current.shape[d], pass.taps.len());
+        let inner: usize = current.shape[d + 1..].iter().product();
+        let taps = pass
+            .taps
+            .iter()
+            .flatten()
+            .map(Vec::len)
+            .max()
+            .unwrap_or(1)
+            .max(1);
+        // Per output position: tap indices and weights, and whether to extrapolate.
+        let mut indices = vec![0f32; length * taps];
+        let mut weights = vec![0f32; length * taps];
+        let mut keep = vec![0f32; length];
+        for (j, tap) in pass.taps.iter().enumerate() {
+            if let Some(list) = tap {
+                keep[j] = 1.;
+                for (t, &(i, w)) in list.iter().enumerate() {
+                    indices[j * taps + t] = f32::from_bits(i as u32);
+                    weights[j * taps + t] = w as f32;
+                }
+            }
+        }
+        let table = |values: Vec<f32>| {
+            gpu.upload(&Tensor {
+                shape: vec![values.len()],
+                data: Data::F32(values),
+            })
+        };
+        let (indices, weights, keep) = (table(indices)?, table(weights)?, table(keep)?);
+        let mut shape = current.shape.clone();
+        shape[d] = length;
+        let body = format!(
+            "let k=i%{inner}u;let j=i/{inner}u%{length}u;let o=i/{inner}u/{length}u;
+            if a3[j]==0. {{dst[i]=from_bits({extrapolation}u);return;}}
+            var s=0.;for(var t=0u;t<{taps}u;t++){{let at=j*{taps}u+t;
+            s+=a2[at]*a0[(o*{input}u+bitcast<u32>(a1[at]))*{inner}u+k];}}dst[i]=s;"
+        );
+        current = gpu.dispatch(&[&current, &indices, &weights, &keep], shape, &body)?;
+    }
+    Ok(current)
 }
 
 fn scalar(gpu: &Gpu, x: f32) -> Result<Value> {
