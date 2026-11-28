@@ -9,12 +9,16 @@ use crate::{Error, Result, onnx::Node, tensor::Tensor};
 #[derive(Debug, Clone)]
 pub enum Extended {
     Quantize(crate::quantize::Quantize),
+    Resize(crate::resize::Resize),
 }
 
 /// Lower a node if it belongs to one of the extended families.
 pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Extended>> {
     if let Some(op) = crate::quantize::lower(n, version)? {
         return Ok(Some(Extended::Quantize(op)));
+    }
+    if let Some(op) = crate::resize::lower(n, version)? {
+        return Ok(Some(Extended::Resize(op)));
     }
     Ok(None)
 }
@@ -23,6 +27,7 @@ pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Extended>> {
 pub(crate) fn arity(op: &Extended) -> ((usize, usize), (usize, usize)) {
     match op {
         Extended::Quantize(q) => q.arity(),
+        Extended::Resize(r) => r.arity(),
     }
 }
 
@@ -33,6 +38,7 @@ pub(crate) fn evaluate(
 ) -> Result<Vec<Tensor>> {
     match op {
         Extended::Quantize(q) => q.evaluate(args, outputs),
+        Extended::Resize(r) => r.evaluate(args),
     }
 }
 

@@ -16488,8 +16488,7 @@
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_cubic",
@@ -16497,14 +16496,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute exclude_outside",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_cubic_A_n0p5_exclude_outside",
@@ -16512,14 +16510,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute exclude_outside",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.5, antialias: false, exclude_outside: true, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_cubic_align_corners",
@@ -16527,14 +16524,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: AlignCorners, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute antialias",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_cubic_antialias",
@@ -16542,14 +16538,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute antialias",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: true, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_linear",
@@ -16557,14 +16552,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_linear_align_corners",
@@ -16572,14 +16566,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: AlignCorners, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute antialias",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_linear_antialias",
@@ -16587,14 +16580,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute antialias",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: true, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_linear_half_pixel_symmetric",
@@ -16602,14 +16594,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixelSymmetric, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_scales_nearest",
@@ -16617,14 +16608,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_cubic",
@@ -16632,14 +16622,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute antialias",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_cubic_antialias",
@@ -16647,14 +16636,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute antialias",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: true, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute antialias",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_linear_antialias",
@@ -16662,14 +16650,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute antialias",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: true, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_linear_pytorch_half_pixel",
@@ -16677,14 +16664,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: PytorchHalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_nearest",
@@ -16692,14 +16678,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_nearest_not_larger",
@@ -16707,14 +16692,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: NotLarger, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_downsample_sizes_nearest_not_smaller",
@@ -16722,14 +16706,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: NotSmaller, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_tf_crop_and_resize",
@@ -16737,14 +16720,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: CropAndResize, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_tf_crop_and_resize_axes_2_3",
@@ -16752,14 +16734,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: CropAndResize, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_tf_crop_and_resize_axes_3_2",
@@ -16767,14 +16748,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: CropAndResize, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([3, 2]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute extrapolation_value",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_tf_crop_and_resize_extrapolation_value",
@@ -16782,14 +16762,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute extrapolation_value",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: CropAndResize, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 10.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_cubic",
@@ -16797,14 +16776,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute exclude_outside",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_cubic_A_n0p5_exclude_outside",
@@ -16812,14 +16790,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute exclude_outside",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.5, antialias: false, exclude_outside: true, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_cubic_align_corners",
@@ -16827,14 +16804,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: AlignCorners, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_cubic_asymmetric",
@@ -16842,14 +16818,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: Asymmetric, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_linear",
@@ -16857,14 +16832,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_linear_align_corners",
@@ -16872,14 +16846,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: AlignCorners, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_linear_half_pixel_symmetric",
@@ -16887,14 +16860,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Linear, transform: HalfPixelSymmetric, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_nearest",
@@ -16902,14 +16874,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_nearest_axes_2_3",
@@ -16917,14 +16888,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_scales_nearest_axes_3_2",
@@ -16932,14 +16902,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([3, 2]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_cubic",
@@ -16947,14 +16916,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Cubic, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest",
@@ -16962,14 +16930,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_axes_2_3",
@@ -16977,14 +16944,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_axes_3_2",
@@ -16992,14 +16958,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: Some([3, 2]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_ceil_half_pixel",
@@ -17007,14 +16972,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: Ceil, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_floor_align_corners",
@@ -17022,14 +16986,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: AlignCorners, rounding: Floor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_not_larger",
@@ -17037,14 +17000,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: NotLarger, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize attribute axes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_not_smaller",
@@ -17052,14 +17014,13 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize attribute axes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: HalfPixel, rounding: PreferFloor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: NotSmaller, axes: Some([2, 3]), scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
     {
       "cpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_resize_upsample_sizes_nearest_round_prefer_ceil_asymmetric",
@@ -17067,7 +17028,7 @@
         "Resize"
       ],
       "webgpu": {
-        "reason": "Resize requires nearest, asymmetric, floor and sizes",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: Asymmetric, rounding: PreferCeil, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: false })",
         "status": "unsupported"
       }
     },
@@ -22409,8 +22370,7 @@
     },
     {
       "cpu": {
-        "reason": "Upsample attribute mode",
-        "status": "unsupported"
+        "status": "passed"
       },
       "dispatches": 0,
       "name": "test_upsample_nearest",
@@ -22418,7 +22378,7 @@
         "Upsample"
       ],
       "webgpu": {
-        "reason": "Upsample attribute mode",
+        "reason": "GPU Resize(Resize { mode: Nearest, transform: Asymmetric, rounding: Floor, cubic: -0.75, antialias: false, exclude_outside: false, extrapolation: 0.0, policy: Stretch, axes: None, scales: None, legacy_inputs: true })",
         "status": "unsupported"
       }
     },
@@ -22570,9 +22530,9 @@
   ],
   "cpu": {
     "failed": 5,
-    "passed": 1041,
+    "passed": 1081,
     "total": 1450,
-    "unsupported": 404
+    "unsupported": 364
   },
   "float_comparison": {
     "atol": 1e-6,
@@ -22644,7 +22604,6 @@
     "RegexFullMatch": 3,
     "Relu": 2,
     "Reshape": 4,
-    "Resize": 39,
     "ReverseSequence": 2,
     "RoiAlign": 3,
     "RotaryEmbedding": 8,
@@ -22672,7 +22631,6 @@
     "Transpose": 4,
     "Unique": 6,
     "Unsqueeze": 4,
-    "Upsample": 1,
     "ai.onnx.ml::ArrayFeatureExtractor": 1,
     "ai.onnx.ml::Binarizer": 1,
     "ai.onnx.ml::LabelEncoder": 4,

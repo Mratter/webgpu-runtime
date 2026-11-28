@@ -13,6 +13,7 @@ pub mod onnx;
 mod pool;
 mod quantize;
 pub mod reduce;
+mod resize;
 pub mod shape;
 mod slice;
 mod small;
