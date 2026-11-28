@@ -9,24 +9,24 @@ NVIDIA GeForce RTX 3050 (Vulkan, DiscreteGpu). Suite tag v1.18.0.
 
 | Check | Result |
 |---|---|
-| CPU ONNX node cases | 889/1,450 passed, 560 unsupported, 1 failed |
-| WebGPU ONNX node cases | 809/1,450 passed, 640 unsupported, 1 failed |
-| WebGPU passes without a compute dispatch | 50 |
+| CPU ONNX node cases | 1,346/1,450 passed, 98 unsupported, 6 failed |
+| WebGPU ONNX node cases | 1,087/1,450 passed, 362 unsupported, 1 failed |
+| WebGPU passes without a compute dispatch | 59 |
 | Full model graphs against ONNX Runtime CPU | 10/10 graph/backend runs passed |
 | Edge inference vs ONNX Runtime Web | 0.30–2.01× the comparator's time across 5 graph files |
 | Native inference vs PyTorch CUDA | 2.89–4.43× the comparator's time across 5 graph files |
 | Native GPT-2, two fresh-process repeats | 3.86–4.07× PyTorch CUDA time |
-| TinyLM training throughput | Native WebGPU 2,286 tokens/s · Edge WebGPU 2,407 tokens/s · PyTorch CUDA 9,002 tokens/s |
+| TinyLM training throughput | Native WebGPU 2,251 tokens/s · Edge WebGPU 2,407 tokens/s · PyTorch CUDA 9,002 tokens/s |
 | CPU gradients against PyTorch | 949/950 graphs passed |
 | WebGPU gradients against PyTorch | 949/950 graphs passed |
-| Native TinyLM, 10,573,440 parameters | 240 AdamW steps passed, largest loss difference 5.34e-05 |
+| Native TinyLM, 10,573,440 parameters | 240 AdamW steps passed, largest loss difference 4.82e-05 |
 | Edge TinyLM, 10,573,440 parameters | 240 AdamW steps passed, largest loss difference 1.96e-05 |
 
 | AdamW step | PyTorch CPU loss | Native WebGPU loss | Edge WebGPU loss |
 |---:|---:|---:|---:|
 | 1 | 7.6573439 | 7.6573415 | 7.6573415 |
-| 121 | 5.8531680 | 5.8531666 | 5.8531713 |
-| 240 | 5.3432064 | 5.3431926 | 5.3432050 |
+| 121 | 5.8531680 | 5.8531671 | 5.8531713 |
+| 240 | 5.3432064 | 5.3431940 | 5.3432050 |
 
 Each loss is checked with absolute tolerance 0.0005 and relative tolerance 0.0001.
 
@@ -45,13 +45,13 @@ Each loss is checked with absolute tolerance 0.0005 and relative tolerance 0.000
 | Does the page use real models? | `oracle/demo.py gpt2` and `oracle/demo.py whisper-tiny` | [Greedy continuation](results/browser-gpt2.json), [recorded speech](results/browser-whisper-tiny.json) |
 | How fast is inference on this machine? | `oracle/benchmark.py BACKEND`, then `python scripts/report.py` | [Model timings and compiler experiments](BENCHMARKS.md) |
 
-The node suite counts every directory in the pinned release. A pass requires every output in every dataset to match shape, type and value. Unsupported cases keep their place in the denominator. A numerical mismatch makes the check command exit nonzero after writing the report. The pinned AveragePool fixture stores four-decimal expectations. Its second channel also differs from four-place rounding of the stored input's mean. The diagnostic compares all stored values with ONNX Runtime CPU and double-precision means. [Pooling discrepancy](results/averagepool.md)
+The node suite counts every directory in the pinned release. A pass requires every output in every dataset to match shape, type and value. Unsupported cases keep their place in the denominator. A numerical mismatch makes the check command exit nonzero after writing the report. The pinned AveragePool fixture stores four-decimal expectations. Its second channel also differs from four-place rounding of the stored input's mean. The diagnostic compares all stored values with ONNX Runtime CPU and double-precision means. [Pooling discrepancy](results/averagepool.md) Two more fixtures disagree with the computed values on the CPU. Four int8 QLinearMatMul fixtures wrap out-of-range results where the operator documentation saturates. [QLinearMatMul fixtures](results/qlinearmatmul.md) The bicubic GridSample fixture stores values rounded to four decimals. [GridSample fixture](results/gridsample-bicubic.md)
 
 The model checks use seeded inputs and inspect all outputs, including decoder caches. The diffusion check covers a single denoising call. The TinyLM comparison covers the full recorded AdamW run with identical story tokens and dropout masks. The gradient ledger retains a float32 LayerNormalization discrepancy on both backends. The runtime gradient lies closer to the independent float64 derivative than the saved PyTorch target. [Exact values](results/layer-normalization.md)
 
 On both WebGPU paths, the weights, gradients and AdamW moments stay on the device. Each step reads the loss and one finite-gradient flag per parameter. Throughput includes that synchronization. The PyTorch CUDA comparison uses the original TinyLM with token IDs. The exported graph takes one-hot inputs. [Training protocol](BENCHMARKS.md#tinylm-training-throughput)
 
-The GPU supports first- and last-index ties for ArgMin and ArgMax, signed int32 bitwise operations and float32 or int32 CumSum. The conformance ledger names each unsupported case. GPU storage supports float32, signed int32 and promoted binary16. Supported binary16 arithmetic rounds the result at each operator boundary. Control flow, sequences, external tensor files and float64 GPU arithmetic remain unsupported. The timing and training results cover one RTX 3050 and the recorded inputs.
+GPU storage covers every numeric ONNX type. Narrow integers widen into 32-bit words. Bfloat16, float8, float4 and 4-bit integers keep their codes. Int64, uint64 and double keep their exact bits in two planes of 32-bit words, because WGSL has no 64-bit types. [Device layout](src/gpu/layout.rs) Their integer arithmetic, comparisons, shifts and casts use exact WGSL routines on word pairs. Doubles support comparison, negation, addition, fmod and once-rounded conversions on the GPU. Double multiplication, division and transcendental functions report as unsupported there. [64-bit routines](src/gpu/wide.rs) GPU division applies one fused residual correction to the WGSL quotient. Supported binary16 arithmetic rounds the result at each operator boundary. Strings, sequences, optionals, control flow and most operators outside the original set run only on the CPU interpreter. Attention, Resize, QuantizeLinear and DequantizeLinear also run on the GPU. [CPU-only operators](src/extended.rs) The conformance ledger names each unsupported case. External tensor files remain unsupported. The timing and training results cover one RTX 3050 and the recorded inputs.
 
 ## Run locally on Windows
 

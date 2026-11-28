@@ -6,6 +6,7 @@ use crate::{
     attention::Attention,
     extended::Extended,
     ir::{Binary, Op, Unary},
+    misc::{Misc, PadMode},
     quantize::Quantize,
     tensor::{Data, Tensor},
     wgsl::execute,
@@ -20,6 +21,9 @@ pub(crate) fn run(
     match op {
         Extended::Attention(a) => attention(gpu, a, args, outputs),
         Extended::Resize(r) => resize(gpu, r, args).map(|v| vec![v]),
+        Extended::Misc(m @ (Misc::Dropout { .. } | Misc::Pad { .. })) => {
+            misc(gpu, m, args, outputs)
+        }
         Extended::Quantize(q @ (Quantize::Quantize { .. } | Quantize::Dequantize { .. })) => {
             quantize(gpu, q, args).map(|v| vec![v])
         }
@@ -218,6 +222,138 @@ fn quantize(gpu: &Gpu, q: &Quantize, args: &[Option<&Value>]) -> Result<Value> {
     };
     let value = gpu.dispatch_prelude(&operands, x.shape.clone(), &prelude, &body, dtype)?;
     Ok(value.with_dtype(dtype))
+}
+
+/// Dropout without a random mask copies its input, and Pad copies elements with each
+/// axis index folded by the padding mode. Parameters must be known while encoding.
+fn misc(gpu: &Gpu, op: &Misc, args: &[Option<&Value>], outputs: usize) -> Result<Vec<Value>> {
+    let x = args[0].ok_or_else(|| Error::Invalid("operator input is missing".into()))?;
+    let host = |i: usize| -> Result<Option<&Tensor>> {
+        args.get(i)
+            .copied()
+            .flatten()
+            .map(|v| {
+                v.known.as_deref().or(v.small.as_deref()).ok_or_else(|| {
+                    Error::Unsupported("GPU operator parameters must be known on the host".into())
+                })
+            })
+            .transpose()
+    };
+    match op {
+        Misc::Dropout { ratio, legacy } => {
+            let training = !*legacy
+                && host(2)?.is_some_and(|t| matches!(&t.data, Data::Bool(v) if v == &[true]));
+            let ratio = match host(1)? {
+                Some(r) if !*legacy => match r.data.cast(1)? {
+                    Data::F32(v) if v.len() == 1 => v[0],
+                    _ => return Err(Error::Invalid("Dropout ratio".into())),
+                },
+                _ => *ratio,
+            };
+            if training && ratio != 0. {
+                return Err(Error::Unsupported("Dropout with a random mask".into()));
+            }
+            let mut out = vec![x.clone()];
+            if outputs > 1 {
+                out.push(gpu.constant(&Tensor {
+                    shape: x.shape.clone(),
+                    data: Data::Bool(vec![true; x.shape.iter().product()]),
+                })?);
+            }
+            Ok(out)
+        }
+        Misc::Pad { mode, pads, value } => {
+            let rank = x.shape.len();
+            let integers = |t: &Tensor| match t.data.cast(7) {
+                Ok(Data::I64(v)) => Ok(v),
+                _ => Err(Error::Invalid("Pad amounts must be integers".into())),
+            };
+            let pads = match (pads, host(1)?) {
+                (_, Some(p)) => integers(p)?,
+                (Some(p), None) => p.clone(),
+                (None, None) => return Err(Error::Invalid("Pad needs pads".into())),
+            };
+            let axes = match host(3)? {
+                Some(a) => integers(a)?
+                    .iter()
+                    .map(|&d| crate::reduce::axis(d, rank))
+                    .collect::<Result<Vec<_>>>()?,
+                None => (0..rank).collect(),
+            };
+            if pads.len() != 2 * axes.len() {
+                return Err(Error::Invalid("Pad amounts length".into()));
+            }
+            let mut begin = vec![0i64; rank];
+            let mut shape = x.shape.clone();
+            for (j, &d) in axes.iter().enumerate() {
+                begin[d] = pads[j];
+                let n = x.shape[d] as i64 + pads[j] + pads[axes.len() + j];
+                shape[d] = usize::try_from(n)
+                    .map_err(|_| Error::Invalid("Pad removes too much".into()))?;
+            }
+            if *mode != PadMode::Constant && x.shape.contains(&0) {
+                return Err(Error::Unsupported("GPU Pad of an empty axis".into()));
+            }
+            let fill = match args.get(2).copied().flatten() {
+                Some(v) if v.dtype == x.dtype && v.shape.iter().product::<usize>() == 1 => {
+                    v.clone()
+                }
+                Some(_) => return Err(Error::Invalid("Pad constant".into())),
+                None => gpu.constant(&Tensor {
+                    shape: vec![],
+                    data: Data::F32(vec![*value]).cast(i64::from(x.dtype))?,
+                })?,
+            };
+            // Fold each output coordinate onto the input; `inside` tracks constant fills.
+            let mut body = String::from("var at=0u;var inside=true;");
+            for d in 0..rank {
+                let (n, step) = (
+                    x.shape[d] as i64,
+                    shape[d + 1..].iter().product::<usize>().max(1),
+                );
+                let src = format!("(i32(i/{step}u%{}u)-({}i))", shape[d].max(1), begin[d]);
+                let folded = match mode {
+                    PadMode::Constant => {
+                        body += &format!("{{let s={src};if s<0i||s>={n}i {{inside=false;}}");
+                        "s".to_owned()
+                    }
+                    PadMode::Edge => {
+                        body += &format!("{{let s=clamp({src},0i,{}i);", n - 1);
+                        "s".to_owned()
+                    }
+                    // Remainders use unsigned operands, offset by a multiple of the
+                    // period that keeps them positive; signed `%` misbehaved here.
+                    PadMode::Wrap => {
+                        let lift = n * (begin[d].abs() / n + 2);
+                        body += &format!("{{let s=i32(u32({src}+{lift}i)%{n}u);");
+                        "s".to_owned()
+                    }
+                    PadMode::Reflect if n == 1 => {
+                        body += "{let s=0i;";
+                        "s".to_owned()
+                    }
+                    PadMode::Reflect => {
+                        let period = 2 * (n - 1);
+                        let lift = period * (begin[d].abs() / period + 2);
+                        body += &format!(
+                            "{{let r=i32(u32({src}+{lift}i)%{period}u);let s=select({period}i-r,r,r<{n}i);"
+                        );
+                        "s".to_owned()
+                    }
+                };
+                let stride = x.shape[d + 1..].iter().product::<usize>();
+                body += &format!("at+=u32(max({folded},0i))*{stride}u;}}");
+            }
+            body += "dst[i]=select(a1[0],a0[at],inside);";
+            Ok(vec![gpu.dispatch_copy(
+                &[x, &fill],
+                shape,
+                &body,
+                x.dtype,
+            )?])
+        }
+        _ => Err(Error::Unsupported(format!("GPU {op:?}"))),
+    }
 }
 
 fn scalar(gpu: &Gpu, x: f32) -> Result<Value> {
