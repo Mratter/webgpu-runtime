@@ -135,7 +135,7 @@ fn binary(gpu: &Gpu, f: Binary, a: &Value, b: &Value) -> Result<Value> {
 
 /// A WGSL expression for the f32 value of word `w` of a 32-bit or narrower ONNX type.
 /// Low precision codes decode exactly.
-fn as_float(dtype: i32, w: &str) -> Result<String> {
+pub(crate) fn as_float(dtype: i32, w: &str) -> Result<String> {
     Ok(match dtype {
         1 | 10 | 9 => w.to_owned(),
         16..=23 => format!("decode_{dtype}({w})"),
@@ -247,7 +247,7 @@ fn wide_cast(gpu: &Gpu, a: &Value, to: i32) -> Result<Value> {
 }
 
 /// Round to float16 and back. `quantizeToF16` is only defined inside the finite range.
-const F16: &str = "fn to_f16(x:f32)->f32 {
+pub(crate) const F16: &str = "fn to_f16(x:f32)->f32 {
     if is_nan(x) { return x; }
     if abs(x)<=65504. { return quantizeToF16(x); }
     if abs(x)<65520. { return select(65504.,-65504.,x<0.); }

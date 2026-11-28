@@ -6625,168 +6625,156 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 1, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_axis",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 1, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_blocked",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 1, block: 2, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_e4m3fn",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_e4m3fn_float16",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_e4m3fn_zero_point",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_e5m2",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_float4e2m1",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_int16",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 1, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_int4",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_uint16",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 1, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_dequantizelinear_uint4",
       "operators": [
         "DequantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Dequantize { axis: 0, block: 0, output_dtype: 0 })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7063,7 +7051,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 9,
+      "dispatches": 10,
       "name": "test_dynamicquantizelinear_expanded",
       "operators": [
         "Cast",
@@ -7080,8 +7068,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7102,7 +7089,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 9,
+      "dispatches": 10,
       "name": "test_dynamicquantizelinear_max_adjusted_expanded",
       "operators": [
         "Cast",
@@ -7119,8 +7106,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -7141,7 +7127,7 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 9,
+      "dispatches": 10,
       "name": "test_dynamicquantizelinear_min_adjusted_expanded",
       "operators": [
         "Cast",
@@ -7158,8 +7144,7 @@
         "Sub"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -14043,154 +14028,143 @@
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_axis",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_blocked_asymmetric",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 2, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_blocked_symmetric",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 2, output_dtype: 5, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_e4m3fn",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_e5m2",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_float4e2m1",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 0, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_int16",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_int4",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 0, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_uint16",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 1, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
       "cpu": {
         "status": "passed"
       },
-      "dispatches": 0,
+      "dispatches": 1,
       "name": "test_quantizelinear_uint4",
       "operators": [
         "QuantizeLinear"
       ],
       "webgpu": {
-        "reason": "GPU Quantize(Quantize { axis: 0, block: 0, output_dtype: 0, saturate: true })",
-        "status": "unsupported"
+        "status": "passed"
       }
     },
     {
@@ -22337,16 +22311,15 @@
     "BatchNormalization": 2,
     "Bernoulli": 3,
     "BlackmanWindow": 2,
-    "Cast": 34,
+    "Cast": 31,
     "CastLike": 15,
     "Ceil": 2,
     "Celu": 1,
     "CenterCropPad": 6,
-    "Clip": 3,
     "Col2Im": 5,
     "Compress": 4,
     "Concat": 10,
-    "Constant": 32,
+    "Constant": 29,
     "ConstantOfShape": 4,
     "ConvInteger": 2,
     "ConvTranspose": 11,
@@ -22354,9 +22327,8 @@
     "DFT": 6,
     "DeformConv": 4,
     "DepthToSpace": 2,
-    "DequantizeLinear": 12,
     "Det": 2,
-    "Div": 21,
+    "Div": 18,
     "Dropout": 12,
     "DynamicQuantizeLinear": 3,
     "Einsum": 5,
@@ -22374,7 +22346,7 @@
     "HammingWindow": 2,
     "HannWindow": 2,
     "Hardmax": 7,
-    "Identity": 5,
+    "Identity": 2,
     "If": 7,
     "ImageDecoder": 9,
     "IsInf": 4,
@@ -22385,12 +22357,11 @@
     "LpPool": 8,
     "MatMul": 4,
     "MatMulInteger": 1,
-    "Max": 9,
+    "Max": 6,
     "MaxPool": 3,
     "MaxUnpool": 2,
     "MeanVarianceNormalization": 1,
     "MelWeightMatrix": 1,
-    "Min": 3,
     "Mish": 1,
     "Mul": 17,
     "Neg": 7,
@@ -22403,13 +22374,10 @@
     "Pow": 8,
     "QLinearConv": 1,
     "QLinearMatMul": 8,
-    "QuantizeLinear": 14,
     "RNN": 4,
     "RandomUniformLike": 3,
     "Range": 12,
     "ReduceLogSumExp": 8,
-    "ReduceMax": 3,
-    "ReduceMin": 3,
     "ReduceSum": 15,
     "RegexFullMatch": 3,
     "Relu": 2,
@@ -22417,7 +22385,6 @@
     "ReverseSequence": 2,
     "RoiAlign": 3,
     "RotaryEmbedding": 8,
-    "Round": 3,
     "STFT": 2,
     "Scan": 2,
     "Scatter": 2,
@@ -22437,7 +22404,7 @@
     "StringConcat": 5,
     "StringNormalizer": 6,
     "StringSplit": 6,
-    "Sub": 24,
+    "Sub": 21,
     "TfIdfVectorizer": 7,
     "TopK": 7,
     "Transpose": 4,
@@ -22458,9 +22425,9 @@
   },
   "webgpu": {
     "failed": 1,
-    "passed": 1047,
+    "passed": 1073,
     "total": 1450,
-    "unsupported": 402
+    "unsupported": 376
   },
   "webgpu_passes_without_dispatch": 51
 }

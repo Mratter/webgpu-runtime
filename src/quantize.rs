@@ -213,23 +213,43 @@ impl Parameters {
         if zero.is_some_and(|z| count(z) != count(scale)) {
             return Err(Error::Invalid("zero point and scale shapes differ".into()));
         }
-        let n = x.shape.iter().product::<usize>();
-        let index = if scale.shape.iter().product::<usize>() == 1 && scale.shape.len() <= 1 {
+        let index = parameter_index(&x.shape, &scale.shape, axis, block)?;
+        Ok(Self {
+            scale: f64s(scale)?,
+            scale_dtype: scale.data.dtype(),
+            zero: zero.map(f64s).transpose()?,
+            zero_dtype: zero.map(|z| z.data.dtype()),
+            index,
+        })
+    }
+}
+
+/// For each input element, the index of its scale and zero point: one shared value,
+/// one per index along `axis`, or one per block of `block` indices along it.
+pub(crate) fn parameter_index(
+    x_shape: &[usize],
+    scale_shape: &[usize],
+    axis: i64,
+    block: usize,
+) -> Result<Vec<usize>> {
+    let n = x_shape.iter().product::<usize>();
+    Ok(
+        if scale_shape.iter().product::<usize>() == 1 && scale_shape.len() <= 1 {
             vec![0; n]
         } else {
-            let d = crate::reduce::axis(axis, x.shape.len())?;
-            let strides = broadcast_strides(&x.shape, &x.shape)?;
+            let d = crate::reduce::axis(axis, x_shape.len())?;
+            let strides = broadcast_strides(&x_shape, &x_shape)?;
             let inner = strides[d];
-            let along = x.shape[d];
+            let along = x_shape[d];
             if block == 0 {
-                if scale.shape != [along] {
+                if scale_shape != [along] {
                     return Err(Error::Invalid("per-axis scale length".into()));
                 }
                 (0..n).map(|i| i / inner % along).collect()
             } else {
-                let mut expected = x.shape.clone();
+                let mut expected = x_shape.to_vec();
                 expected[d] = along.div_ceil(block);
-                if scale.shape != expected {
+                if scale_shape != expected {
                     return Err(Error::Invalid("blocked scale shape".into()));
                 }
                 let scale_strides = broadcast_strides(&expected, &expected)?;
@@ -237,9 +257,9 @@ impl Parameters {
                     .map(|i| {
                         let mut at = 0;
                         let mut rest = i;
-                        for k in (0..x.shape.len()).rev() {
-                            let coordinate = rest % x.shape[k];
-                            rest /= x.shape[k];
+                        for k in (0..x_shape.len()).rev() {
+                            let coordinate = rest % x_shape[k];
+                            rest /= x_shape[k];
                             let c = if k == d {
                                 coordinate / block
                             } else {
@@ -251,15 +271,8 @@ impl Parameters {
                     })
                     .collect()
             }
-        };
-        Ok(Self {
-            scale: f64s(scale)?,
-            scale_dtype: scale.data.dtype(),
-            zero: zero.map(f64s).transpose()?,
-            zero_dtype: zero.map(|z| z.data.dtype()),
-            index,
-        })
-    }
+        },
+    )
 }
 
 /// The integer range of a quantized type.

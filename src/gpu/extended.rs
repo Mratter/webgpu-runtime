@@ -6,6 +6,7 @@ use crate::{
     attention::Attention,
     extended::Extended,
     ir::{Binary, Op, Unary},
+    quantize::Quantize,
     tensor::{Data, Tensor},
     wgsl::execute,
 };
@@ -19,6 +20,9 @@ pub(crate) fn run(
     match op {
         Extended::Attention(a) => attention(gpu, a, args, outputs),
         Extended::Resize(r) => resize(gpu, r, args).map(|v| vec![v]),
+        Extended::Quantize(q @ (Quantize::Quantize { .. } | Quantize::Dequantize { .. })) => {
+            quantize(gpu, q, args).map(|v| vec![v])
+        }
         _ => Err(Error::Unsupported(format!("GPU {op:?}"))),
     }
 }
@@ -89,6 +93,135 @@ fn resize(gpu: &Gpu, r: &crate::resize::Resize, args: &[Option<&Value>]) -> Resu
         current = gpu.dispatch(&[&current, &indices, &weights, &keep], shape, &body)?;
     }
     Ok(current)
+}
+
+/// QuantizeLinear and DequantizeLinear as elementwise kernels. A host table gives each
+/// element the index of its scale and zero point.
+fn quantize(gpu: &Gpu, q: &Quantize, args: &[Option<&Value>]) -> Result<Value> {
+    use super::typed::{F16, as_float};
+    let x = args[0].ok_or_else(|| Error::Invalid("quantization input is missing".into()))?;
+    let scale = args
+        .get(1)
+        .copied()
+        .flatten()
+        .ok_or_else(|| Error::Invalid("quantization scale is missing".into()))?;
+    let zero = args.get(2).copied().flatten();
+    let (axis, block) = match q {
+        Quantize::Quantize { axis, block, .. } | Quantize::Dequantize { axis, block, .. } => {
+            (*axis, *block)
+        }
+        _ => return Err(Error::Unsupported(format!("GPU {q:?}"))),
+    };
+    if !matches!(scale.dtype, 1 | 10)
+        || zero.is_some_and(|z| {
+            z.shape.iter().product::<usize>() != scale.shape.iter().product::<usize>()
+        })
+    {
+        return Err(Error::Unsupported(
+            "GPU quantization parameter types".into(),
+        ));
+    }
+    let index = crate::quantize::parameter_index(&x.shape, &scale.shape, axis, block)?;
+    let table = gpu.upload(&Tensor {
+        shape: vec![index.len()],
+        data: Data::F32(index.iter().map(|&j| f32::from_bits(j as u32)).collect()),
+    })?;
+    let mut prelude = F16.to_owned();
+    let mut decode = |dtype: i32| {
+        if (16..=23).contains(&dtype) && !prelude.contains(&format!("fn decode_{dtype}")) {
+            prelude += &crate::small::wgsl_decoder(dtype);
+        }
+    };
+    let mut operands = vec![x, scale, &table];
+    // Float types ignore the zero point, as the reference does, so it is not bound.
+    let target = match q {
+        Quantize::Quantize { output_dtype, .. } => zero.map_or(*output_dtype, |z| z.dtype),
+        _ => x.dtype,
+    };
+    let ignored = match q {
+        Quantize::Quantize { .. } => (17..=20).contains(&target) || target == 23,
+        _ => (17..=20).contains(&target),
+    };
+    let zero_type = zero.map(|z| z.dtype);
+    let zero = zero.filter(|_| !ignored);
+    let zero_value = match zero {
+        Some(z) => {
+            decode(z.dtype);
+            operands.push(z);
+            as_float(z.dtype, "a3[j]")?
+        }
+        None => "0.".to_owned(),
+    };
+    let (body, dtype) = match q {
+        Quantize::Dequantize { output_dtype, .. } => {
+            if !matches!(x.dtype, 2..=6 | 17..=23) || zero_type.is_some_and(|z| z != x.dtype) {
+                return Err(Error::Unsupported("GPU DequantizeLinear input type".into()));
+            }
+            decode(x.dtype);
+            let to = if *output_dtype == 0 {
+                scale.dtype
+            } else {
+                *output_dtype
+            };
+            let y = format!("({}-{zero_value})*a1[j]", as_float(x.dtype, "a0[i]")?);
+            let y = match to {
+                1 => y,
+                10 => format!("to_f16({y})"),
+                _ => {
+                    return Err(Error::Unsupported(
+                        "GPU DequantizeLinear output type".into(),
+                    ));
+                }
+            };
+            (format!("let j=bitcast<u32>(a2[i]);dst[i]={y};"), to)
+        }
+        Quantize::Quantize {
+            output_dtype,
+            saturate,
+            ..
+        } => {
+            if !matches!(x.dtype, 1 | 10) || x.dtype != scale.dtype {
+                return Err(Error::Unsupported("GPU QuantizeLinear input type".into()));
+            }
+            let to = if target == 0 { 2 } else { target };
+            // `divide` corrects the WGSL quotient, whose error rounding would amplify.
+            let quotient = if x.dtype == 10 {
+                "let q=to_f16(divide(a0[i],a1[j]));"
+            } else {
+                "let q=divide(a0[i],a1[j]);"
+            };
+            let store = match to {
+                17..=20 | 23 => {
+                    decode(to);
+                    prelude += &crate::small::wgsl_encoder(to, *saturate || to == 23);
+                    format!("dst[i]=encode_{to}(q);")
+                }
+                _ => {
+                    let (low, high, word) = match to {
+                        2 => (0., 255., "u32(v)"),
+                        3 => (-128., 127., "i32(v)"),
+                        4 => (0., 65535., "u32(v)"),
+                        5 => (-32768., 32767., "i32(v)"),
+                        21 => (0., 15., "u32(v)"),
+                        22 => (-8., 7., "bitcast<u32>(i32(v))&15u"),
+                        _ => {
+                            return Err(Error::Unsupported(
+                                "GPU QuantizeLinear output type".into(),
+                            ));
+                        }
+                    };
+                    format!(
+                        "let r=clamp(round(q),-2147483648.,2147483520.);
+                        let v=clamp(r+{zero_value},{low:?},{high:?});dst[i]={word};"
+                    )
+                }
+            };
+            (format!("let j=bitcast<u32>(a2[i]);{quotient}{store}"), to)
+        }
+        _ => unreachable!(),
+    };
+    let value = gpu.dispatch_prelude(&operands, x.shape.clone(), &prelude, &body, dtype)?;
+    Ok(value.with_dtype(dtype))
 }
 
 fn scalar(gpu: &Gpu, x: f32) -> Result<Value> {

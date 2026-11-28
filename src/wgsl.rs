@@ -49,7 +49,7 @@ fn binary_expr(f: Binary) -> Result<&'static str> {
         Binary::Add => "x+y",
         Binary::Mul => "x*y",
         Binary::Sub => "x-y",
-        Binary::Div => "x/y",
+        Binary::Div => "divide(x,y)",
         Binary::Mod { fmod: true } => "x%y",
         Binary::Mod { fmod: false } => {
             return Err(Error::Unsupported("GPU integer Mod".into()));

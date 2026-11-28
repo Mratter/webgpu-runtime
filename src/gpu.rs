@@ -663,10 +663,15 @@ impl Gpu {
             })
         };
         if n > 0 {
-            // Drivers may assume x==x under fast math, so NaN tests read the bits.
+            // Drivers may assume x==x under fast math, so NaN tests read the bits. WGSL
+            // division may be off by a few ulps; one fused residual step corrects it.
             let mut src = String::from(
                 "fn from_bits(bits:u32)->f32 { return bitcast<f32>(bits); }
-                fn is_nan(x:f32)->bool { return (bitcast<u32>(x)&0x7fffffffu)>0x7f800000u; }\n",
+                fn is_nan(x:f32)->bool { return (bitcast<u32>(x)&0x7fffffffu)>0x7f800000u; }
+                fn divide(x:f32,y:f32)->f32 {
+                    let q=x/y; let c=q+fma(-q,y,x)/y;
+                    return select(q,c,(bitcast<u32>(c)&0x7f800000u)!=0x7f800000u);
+                }\n",
             );
             // WGSL constant expressions cannot represent infinities and NaNs.
             let body = body.replace("bitcast<f32>(", "from_bits(");
