@@ -1,0 +1,50 @@
+[
+  {
+    "case": "test_qlinearmatmul_2D_int8_float16",
+    "elements_outside_int8": 1,
+    "first_outside": {
+      "index": 5,
+      "requantized": -236.0,
+      "saturated": -128,
+      "fixture": 20
+    },
+    "fixture_equals_wrapped": true,
+    "fixture_equals_saturated": false
+  },
+  {
+    "case": "test_qlinearmatmul_2D_int8_float32",
+    "elements_outside_int8": 1,
+    "first_outside": {
+      "index": 5,
+      "requantized": -236.0,
+      "saturated": -128,
+      "fixture": 20
+    },
+    "fixture_equals_wrapped": true,
+    "fixture_equals_saturated": false
+  },
+  {
+    "case": "test_qlinearmatmul_3D_int8_float16",
+    "elements_outside_int8": 4,
+    "first_outside": {
+      "index": 1,
+      "requantized": -140.0,
+      "saturated": -128,
+      "fixture": 116
+    },
+    "fixture_equals_wrapped": true,
+    "fixture_equals_saturated": false
+  },
+  {
+    "case": "test_qlinearmatmul_3D_int8_float32",
+    "elements_outside_int8": 4,
+    "first_outside": {
+      "index": 1,
+      "requantized": -139.0,
+      "saturated": -128,
+      "fixture": 117
+    },
+    "fixture_equals_wrapped": true,
+    "fixture_equals_saturated": false
+  }
+]

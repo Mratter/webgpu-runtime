@@ -89,6 +89,20 @@ fn compare(actual: &Tensor, expected: &Tensor) -> Result<()> {
             }
         }
         (a, b) if a == b => (),
+        (a, b) if a.dtype() == b.dtype() => {
+            // Report the first differing element of an exactly compared type.
+            let n = actual.shape.iter().product::<usize>();
+            let element = |d: &Data, i| d.select(std::iter::once(i));
+            if let Some(i) = (0..n).find(|&i| element(a, i) != element(b, i)) {
+                return Err(format!(
+                    "element {i}: {:?}, expected {:?}",
+                    element(a, i),
+                    element(b, i)
+                )
+                .into());
+            }
+            return Err("length mismatch".into());
+        }
         _ => return Err("data type, length or exact value mismatch".into()),
     }
     Ok(())

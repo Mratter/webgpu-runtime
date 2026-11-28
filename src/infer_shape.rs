@@ -297,6 +297,9 @@ impl Program {
             .collect();
         let mut small = HashMap::new();
         for n in &self.instructions {
+            if matches!(n.op, Op::Extended(_)) {
+                return Ok(None);
+            }
             let s: Vec<_> = n.inputs.iter().map(|key| shapes[key].as_slice()).collect();
             let values: Vec<_> = n
                 .inputs

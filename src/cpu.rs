@@ -94,6 +94,21 @@ impl Program {
             self.observe_shape(name, &v.shape, &mut trace)?;
         }
         for n in &self.instructions {
+            if let Op::Extended(op) = &n.op {
+                let args = n
+                    .inputs
+                    .iter()
+                    .map(|key| (!key.is_empty()).then(|| &values[key]))
+                    .collect::<Vec<_>>();
+                let outputs = crate::extended::evaluate(op, &args, n.outputs.len())?;
+                for (name, tensor) in n.outputs.iter().zip(outputs) {
+                    if !name.is_empty() {
+                        self.observe_shape(name, &tensor.shape, &mut trace)?;
+                        values.insert(name.clone(), tensor);
+                    }
+                }
+                continue;
+            }
             let args = n.inputs.iter().map(|key| &values[key]).collect::<Vec<_>>();
             let outputs = match n.op {
                 Op::Pool {

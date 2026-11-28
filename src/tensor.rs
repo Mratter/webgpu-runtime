@@ -182,7 +182,7 @@ impl Data {
         }
         Ok(())
     }
-    pub(crate) fn select(&self, indices: impl Iterator<Item = usize>) -> Self {
+    pub fn select(&self, indices: impl Iterator<Item = usize>) -> Self {
         match self {
             Self::F32(v) => Self::F32(indices.map(|i| v[i]).collect()),
             Self::F16(v) => Self::F16(indices.map(|i| v[i]).collect()),

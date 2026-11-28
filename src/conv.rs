@@ -187,8 +187,12 @@ impl Conv {
     }
     pub fn run(&self, args: &[&Tensor]) -> Result<Tensor> {
         let (input, weight) = (args[0], args[1]);
-        let (Data::F32(x), Data::F32(w)) = (&input.data, &weight.data) else {
-            return Err(Error::Unsupported("non-float Conv".into()));
+        // Doubles let the integer convolutions reuse this loop exactly.
+        let (x, w) = match (&input.data, &weight.data) {
+            (Data::F32(_), Data::F32(_)) | (Data::F64(_), Data::F64(_)) => {
+                (input.data.floats()?, weight.data.floats()?)
+            }
+            _ => return Err(Error::Unsupported("non-float Conv".into())),
         };
         let ([batch, channels, spatial @ ..], [filters, per_group, kernel @ ..]) =
             (input.shape.as_slice(), weight.shape.as_slice())
@@ -210,10 +214,9 @@ impl Conv {
             return Err(Error::Invalid("Conv channel groups".into()));
         }
         let bias = match args.get(2) {
-            Some(Tensor {
-                data: Data::F32(v),
-                shape,
-            }) if shape.as_slice() == [*filters] => Some(v),
+            Some(b) if b.shape.as_slice() == [*filters] && b.data.dtype() == input.data.dtype() => {
+                Some(b.data.floats()?)
+            }
             None => None,
             _ => return Err(Error::Invalid("Conv bias type or shape".into())),
         };
@@ -229,25 +232,25 @@ impl Conv {
                 for f in 0..*filters {
                     let group = f / (filters / self.groups);
                     for pos in 0..volume(&shape[2..])? {
-                        let mut sum = bias.map_or(0.0, |v| f64::from(v[f]));
+                        let mut sum = bias.as_ref().map_or(0.0, |v| v.get(f));
                         for tap in 0..window {
                             if let Some((source, _)) = window_spec.source(spatial, kernel, pos, tap)
                             {
                                 for c in 0..*per_group {
                                     let i = (n * channels + group * per_group + c) * plane + source;
                                     let j = (f * per_group + c) * window + tap;
-                                    sum += f64::from(x[i]) * f64::from(w[j]);
+                                    sum += x.get(i) * w.get(j);
                                 }
                             }
                         }
-                        out.push(sum as f32);
+                        out.push(sum);
                     }
                 }
             }
         }
         Ok(Tensor {
             shape,
-            data: Data::F32(out),
+            data: x.pack(out),
         })
     }
 }

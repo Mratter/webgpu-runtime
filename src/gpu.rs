@@ -1031,6 +1031,9 @@ impl Gpu {
             if weights.is_some_and(|w| w.contains_key(&inst.outputs[0])) {
                 continue;
             }
+            if let Op::Extended(op) = &inst.op {
+                return Err(Error::Unsupported(format!("GPU {op:?}")));
+            }
             #[cfg(not(target_arch = "wasm32"))]
             let start = self
                 .profile

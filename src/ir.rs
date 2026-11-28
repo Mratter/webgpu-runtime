@@ -244,6 +244,8 @@ impl Logical {
 }
 #[derive(Debug, Clone)]
 pub enum Op {
+    /// An operator that only the CPU backend implements; see `extended.rs`.
+    Extended(crate::extended::Extended),
     Bitwise(Logical),
     BitShift(bool),
     BitwiseNot,
@@ -428,6 +430,25 @@ impl Instruction {
     fn lower(n: &Node, version: i64) -> Result<Self> {
         if !n.domain.is_empty() && n.domain != "ai.onnx" {
             return Err(Error::Unsupported(n.operator()));
+        }
+        if let Some(op) = crate::extended::lower(n, version)? {
+            // Omitted trailing inputs need no placeholder; inner ones keep their empty name.
+            let mut inputs = n.inputs.clone();
+            while inputs.last().is_some_and(String::is_empty) {
+                inputs.pop();
+            }
+            let ((least, most), (fewest, outputs)) = crate::extended::arity(&op);
+            if !(least..=most).contains(&inputs.len())
+                || !(fewest..=outputs).contains(&n.outputs.len())
+                || n.outputs[0].is_empty()
+            {
+                return Err(Error::Invalid(format!("{} arity", n.op)));
+            }
+            return Ok(Self {
+                op: Op::Extended(op),
+                inputs,
+                outputs: n.outputs.clone(),
+            });
         }
         let (mut alpha, mut beta) = (0.0, 0.0);
         let attrs: &[&str] = match n.op.as_str() {
@@ -1019,7 +1040,10 @@ impl Program {
             return Err(Error::Invalid("duplicate graph input".into()));
         }
         for n in &instructions {
-            if n.inputs.iter().any(|name| !names.contains(name))
+            let omitted = |name: &String| name.is_empty() && matches!(n.op, Op::Extended(_));
+            if n.inputs
+                .iter()
+                .any(|name| !omitted(name) && !names.contains(name))
                 || n.outputs
                     .iter()
                     .filter(|s| !s.is_empty())
