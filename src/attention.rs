@@ -11,14 +11,14 @@ use crate::{
 
 #[derive(Debug, Clone)]
 pub struct Attention {
-    causal: bool,
-    q_heads: Option<usize>,
-    kv_heads: Option<usize>,
+    pub(crate) causal: bool,
+    pub(crate) q_heads: Option<usize>,
+    pub(crate) kv_heads: Option<usize>,
     /// Which intermediate the fourth output holds: 0 raw scores, 1 with the mask, 2 after
     /// soft capping, 3 after softmax.
-    qk_output: i64,
-    scale: Option<f64>,
-    softcap: f64,
+    pub(crate) qk_output: i64,
+    pub(crate) scale: Option<f64>,
+    pub(crate) softcap: f64,
 }
 
 pub(crate) fn lower(n: &Node, version: i64) -> Result<Option<Attention>> {

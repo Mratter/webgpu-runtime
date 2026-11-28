@@ -5,6 +5,7 @@ use crate::{
 };
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 use wgpu::util::DeviceExt;
+mod extended;
 mod fusion;
 pub(crate) mod layout;
 mod training;
@@ -1032,7 +1033,37 @@ impl Gpu {
                 continue;
             }
             if let Op::Extended(op) = &inst.op {
-                return Err(Error::Unsupported(format!("GPU {op:?}")));
+                let args = inst
+                    .inputs
+                    .iter()
+                    .map(|name| {
+                        if name.is_empty() {
+                            return Ok(None);
+                        }
+                        values
+                            .get(name)
+                            .map(Some)
+                            .ok_or_else(|| Error::Invalid(format!("undefined value {name}")))
+                    })
+                    .collect::<Result<Vec<_>>>()?;
+                let outputs = extended::run(self, op, &args, inst.outputs.len())?;
+                for (name, out) in inst.outputs.iter().zip(outputs) {
+                    if !name.is_empty() {
+                        program.observe_shape(name, &out.shape, &mut trace)?;
+                        values.insert(name, out);
+                    }
+                }
+                sample(&values, None);
+                if passes.lifetimes {
+                    for name in &inst.inputs {
+                        let left = uses.get_mut(name).unwrap();
+                        *left -= 1;
+                        if *left == 0 {
+                            values.remove(name);
+                        }
+                    }
+                }
+                continue;
             }
             #[cfg(not(target_arch = "wasm32"))]
             let start = self
