@@ -1,5 +1,5 @@
 {
-    "passed":  26,
+    "passed":  31,
     "failed":  0,
     "ignored":  0,
     "cases":  [
@@ -25,6 +25,10 @@
                   },
                   {
                       "name":  "generated_graphs_agree_on_cpu_and_gpu",
+                      "outcome":  "ok"
+                  },
+                  {
+                      "name":  "gpu::layout::every_device_type_round_trips_through_words",
                       "outcome":  "ok"
                   },
                   {
@@ -84,6 +88,18 @@
                       "outcome":  "ok"
                   },
                   {
+                      "name":  "small::codes_round_trip_and_round_to_even",
+                      "outcome":  "ok"
+                  },
+                  {
+                      "name":  "strings::regular_expressions_follow_re2",
+                      "outcome":  "ok"
+                  },
+                  {
+                      "name":  "strings::zero_width_assertions_match_once",
+                      "outcome":  "ok"
+                  },
+                  {
                       "name":  "tensor::empty_and_scalar_broadcast",
                       "outcome":  "ok"
                   },
@@ -105,6 +121,10 @@
                   },
                   {
                       "name":  "unsupported_cases_stay_in_the_denominator",
+                      "outcome":  "ok"
+                  },
+                  {
+                      "name":  "wide_integer_and_double_kernels_match_the_cpu_exactly",
                       "outcome":  "ok"
                   }
               ]

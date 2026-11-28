@@ -23,9 +23,9 @@
     "adapter": null,
     "graph_profile": null,
     "samples_seconds": [
-      0.0552199
+      0.0560925
     ],
-    "seconds": 0.0552199,
+    "seconds": 0.0560925,
     "shapes_inferred": true,
     "outputs": [
       {

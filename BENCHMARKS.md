@@ -137,7 +137,7 @@ Elapsed step time includes batch upload, forward, backward, AdamW and synchroniz
 
 | Engine | Tokens/s across the full loss curve |
 |---|---:|
-| [Native WebGPU](results/tinylm-native.json) | 2,251.4 |
+| [Native WebGPU](results/tinylm-native.json) | 2,251.0 |
 | [Edge WebGPU](results/browser-tinylm.json) | 2,407.1 |
 | [PyTorch CUDA](results/tinylm-cuda.json) | 9,002.5 |
 
